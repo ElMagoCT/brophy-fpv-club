@@ -29,12 +29,23 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   list); signed in it shows the profile panel and Sign out. `SiteNav.open()` = the sheet when
   signed out, so every page's old "pick your name" path now asks for a sign-in. The token
   (`fpv.auth.v1`) is the source of truth: `config.js` makes `fs.pilot.v1` follow it on every
-  load (cleared with no token), and `site.js follow()` writes a roster rename/merge into the
-  token too (`FPV.setPilot`), or the two flip it and Clearance reloads forever. "Shared
+  load (cleared with no token; rewritten only when the slug differs), and `site.js follow()`
+  writes a roster rename/merge into the token too (`FPV.setPilot(old, new)`, only the token
+  that is `old`'s), or the two flip it and Clearance reloads forever. "Shared
   computer" keeps the token in one tab (sessionStorage); that tab beats `fpv.shared.beat.v1`
-  every 30 s so other tabs leave its pick alone. Join = Google first (needPilot -> the usual
-  name checks, joined as First L.) plus "Already on the sims? Get a code at your school email";
-  no roster chips. Console: "School email" on a pilot's card is how a pilot gets email codes;
+  every 30 s so other tabs leave its pick alone. One signed-in pilot per browser (review
+  2026-12-01): every sign-in/out writes `fpv.auth.who.v1` {slug or null, at}; a tab drops its
+  own sessionStorage token (and outbox) when that stamp is newer and names someone else or
+  nobody (`reconcile`, at load and on `storage`), and `FPV.auth()` is the newer of the
+  sessionStorage and localStorage tokens (`at`). A tab without a token of its own says "Signed
+  in on another tab"; its Sign out signs that tab out too. `FPV.post` sends `X-Pilot-Token`
+  whenever there is a token; `FPV.authCfg()` counts only a 2xx JSON with a mode, a failure is
+  `{down:true}` and is read again next call. Join = the sign-in gate first, always (mode off
+  or a failed config read show the reason there, the read failure with Try again): Google
+  (needPilot -> the usual name checks, joined as First L.; the only way to the name form)
+  plus "Already on the sims? Get a code at your school email"; no roster chips. The site
+  bar's Sign in on Join sends `site:signin` to that gate instead of the sheet (GIS keeps one
+  callback per page). Console: "School email" on a pilot's card is how a pilot gets email codes;
   "PIN code" shows only if the API turns PINs back on. **The API must be in `AUTH_MODE=required`
   (Google + email set up) before this site is live: with mode off nobody can sign in and every
   page shows signed out.** `auth.js` is still injected by `FPV.ui()`; don't name a local function
