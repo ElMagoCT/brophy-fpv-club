@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796156285703,
-    "generatedIso":  "2026-12-01T13:18:05-07:00",
+    "generated":  1796160848297,
+    "generatedIso":  "2026-12-01T14:34:08-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  632701146,
+                   "clubMs":  632780305,
                    "pilots":  49,
                    "activePilots7":  7,
-                   "clubWeekMs":  13905762,
+                   "clubWeekMs":  13984921,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
                                     "liftoff":  461392753.73059869,
-                                    "microdrones":  168522052.2408002,
+                                    "microdrones":  168601211.2408002,
                                     "skydive":  1106661.2418999318,
                                     "fpvlabs":  817064.68240003707,
                                     "picasim":  862613.03200002015
@@ -70,7 +70,7 @@
                                     },
                        "gsPct":  15,
                        "gsLessons":  9,
-                       "lastSeen":  1796149136027,
+                       "lastSeen":  1796160831519,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
@@ -243,18 +243,18 @@
                    {
                        "name":  "Henry M.",
                        "slug":  "henry-m",
-                       "totalMs":  36632581,
-                       "weekMs":  4626594,
+                       "totalMs":  36711740,
+                       "weekMs":  4705753,
                        "perSimMs":  {
                                         "liftoff":  22452380,
-                                        "microdrones":  14180201,
+                                        "microdrones":  14259360,
                                         "skydive":  0,
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796150153019,
+                       "lastSeen":  1796160795395,
                        "badges":  [
 
                                   ],
