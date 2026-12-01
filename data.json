@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796137039672,
-    "generatedIso":  "2026-12-01T07:57:19-07:00",
+    "generated":  1796139010023,
+    "generatedIso":  "2026-12-01T08:30:10-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -58,6 +58,7 @@
     "pilots":  [
                    {
                        "name":  "Josiah T.",
+                       "slug":  "",
                        "totalMs":  74027470,
                        "weekMs":  761469,
                        "perSimMs":  {
@@ -97,6 +98,7 @@
                    },
                    {
                        "name":  "Micah T.",
+                       "slug":  "",
                        "totalMs":  60007714,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -141,6 +143,7 @@
                    },
                    {
                        "name":  "Cyrus G.",
+                       "slug":  "",
                        "totalMs":  46515432,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -160,6 +163,7 @@
                    },
                    {
                        "name":  "Bode K.",
+                       "slug":  "",
                        "totalMs":  38210553,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -183,6 +187,7 @@
                    },
                    {
                        "name":  "Jameson S.",
+                       "slug":  "",
                        "totalMs":  37916638,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -210,6 +215,7 @@
                    },
                    {
                        "name":  "Bruno A.",
+                       "slug":  "",
                        "totalMs":  36545034,
                        "weekMs":  2398169,
                        "perSimMs":  {
@@ -236,6 +242,7 @@
                    },
                    {
                        "name":  "Zane R.",
+                       "slug":  "",
                        "totalMs":  36014930,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -279,6 +286,7 @@
                    },
                    {
                        "name":  "Bryson E.",
+                       "slug":  "",
                        "totalMs":  35333326,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -304,6 +312,7 @@
                    },
                    {
                        "name":  "henry m",
+                       "slug":  "",
                        "totalMs":  34946139,
                        "weekMs":  2940152,
                        "perSimMs":  {
@@ -323,6 +332,7 @@
                    },
                    {
                        "name":  "Aeson T.",
+                       "slug":  "",
                        "totalMs":  30689429,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -349,6 +359,7 @@
                    },
                    {
                        "name":  "Henry P.",
+                       "slug":  "",
                        "totalMs":  24449695,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -368,6 +379,7 @@
                    },
                    {
                        "name":  "Colton O.",
+                       "slug":  "",
                        "totalMs":  23664610,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -388,6 +400,7 @@
                    },
                    {
                        "name":  "Marco F.",
+                       "slug":  "",
                        "totalMs":  23178639,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -430,6 +443,7 @@
                    },
                    {
                        "name":  "Micah T",
+                       "slug":  "",
                        "totalMs":  13109129,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -449,6 +463,7 @@
                    },
                    {
                        "name":  "AYAan",
+                       "slug":  "",
                        "totalMs":  11627650,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -468,6 +483,7 @@
                    },
                    {
                        "name":  "Asher B.",
+                       "slug":  "",
                        "totalMs":  11436921,
                        "weekMs":  960373,
                        "perSimMs":  {
@@ -487,6 +503,7 @@
                    },
                    {
                        "name":  "Loic B.",
+                       "slug":  "",
                        "totalMs":  10416345,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -506,6 +523,7 @@
                    },
                    {
                        "name":  "Ben H.",
+                       "slug":  "",
                        "totalMs":  10340794,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -550,6 +568,7 @@
                    },
                    {
                        "name":  "Grayson",
+                       "slug":  "",
                        "totalMs":  9242794,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -569,6 +588,7 @@
                    },
                    {
                        "name":  "Mr. Lewkowitz",
+                       "slug":  "",
                        "totalMs":  8475523,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -588,6 +608,7 @@
                    },
                    {
                        "name":  "Carter.B",
+                       "slug":  "",
                        "totalMs":  8150085,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -611,6 +632,7 @@
                    },
                    {
                        "name":  "Ari. K",
+                       "slug":  "",
                        "totalMs":  6900960,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -630,6 +652,7 @@
                    },
                    {
                        "name":  "Danny G",
+                       "slug":  "",
                        "totalMs":  5710351,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -649,6 +672,7 @@
                    },
                    {
                        "name":  "john doe",
+                       "slug":  "",
                        "totalMs":  5548555,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -668,6 +692,7 @@
                    },
                    {
                        "name":  "Miles H.",
+                       "slug":  "",
                        "totalMs":  5447541,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -687,6 +712,7 @@
                    },
                    {
                        "name":  "carson",
+                       "slug":  "",
                        "totalMs":  5015962,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -706,6 +732,7 @@
                    },
                    {
                        "name":  "Sawyer M.",
+                       "slug":  "",
                        "totalMs":  3538136,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -725,6 +752,7 @@
                    },
                    {
                        "name":  "Aaron D",
+                       "slug":  "",
                        "totalMs":  3330950,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -744,6 +772,7 @@
                    },
                    {
                        "name":  "Aled L.",
+                       "slug":  "",
                        "totalMs":  2940919,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -763,6 +792,7 @@
                    },
                    {
                        "name":  "Oscar S.",
+                       "slug":  "",
                        "totalMs":  2561753,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -782,6 +812,7 @@
                    },
                    {
                        "name":  "Will G.",
+                       "slug":  "",
                        "totalMs":  1919510,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -801,6 +832,7 @@
                    },
                    {
                        "name":  "Kellan K.",
+                       "slug":  "",
                        "totalMs":  1901490,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -820,6 +852,7 @@
                    },
                    {
                        "name":  "Benny T",
+                       "slug":  "",
                        "totalMs":  1525652,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -839,6 +872,7 @@
                    },
                    {
                        "name":  "Max F.",
+                       "slug":  "",
                        "totalMs":  1450260,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -858,6 +892,7 @@
                    },
                    {
                        "name":  "Bo W.",
+                       "slug":  "",
                        "totalMs":  1331441,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -877,6 +912,7 @@
                    },
                    {
                        "name":  "Kevin M",
+                       "slug":  "",
                        "totalMs":  1319536,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -896,6 +932,7 @@
                    },
                    {
                        "name":  "Brandon M.",
+                       "slug":  "",
                        "totalMs":  1290601,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -915,6 +952,7 @@
                    },
                    {
                        "name":  "Graham S",
+                       "slug":  "",
                        "totalMs":  1117376,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -934,6 +972,7 @@
                    },
                    {
                        "name":  "loic b",
+                       "slug":  "",
                        "totalMs":  855216,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -953,6 +992,7 @@
                    },
                    {
                        "name":  "Mr. Reasy",
+                       "slug":  "",
                        "totalMs":  813065,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -972,6 +1012,7 @@
                    },
                    {
                        "name":  "Diego O.",
+                       "slug":  "",
                        "totalMs":  746932,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -991,6 +1032,7 @@
                    },
                    {
                        "name":  "Timmy T.",
+                       "slug":  "",
                        "totalMs":  639346,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1010,6 +1052,7 @@
                    },
                    {
                        "name":  "Jack D.",
+                       "slug":  "",
                        "totalMs":  579146,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1029,6 +1072,7 @@
                    },
                    {
                        "name":  "Ryan M",
+                       "slug":  "",
                        "totalMs":  421314,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1048,6 +1092,7 @@
                    },
                    {
                        "name":  "Leo T.",
+                       "slug":  "",
                        "totalMs":  411862,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1067,6 +1112,7 @@
                    },
                    {
                        "name":  "Marco E.",
+                       "slug":  "",
                        "totalMs":  377211,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1086,6 +1132,7 @@
                    },
                    {
                        "name":  "Jaxson C.",
+                       "slug":  "",
                        "totalMs":  352792,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1105,6 +1152,7 @@
                    },
                    {
                        "name":  "Mr. Burr",
+                       "slug":  "",
                        "totalMs":  275229,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1124,6 +1172,7 @@
                    },
                    {
                        "name":  "Jack R.",
+                       "slug":  "",
                        "totalMs":  148147,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1143,6 +1192,7 @@
                    },
                    {
                        "name":  "Sklyer G.",
+                       "slug":  "",
                        "totalMs":  132708,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1162,6 +1212,7 @@
                    },
                    {
                        "name":  "Eli M",
+                       "slug":  "",
                        "totalMs":  128941,
                        "weekMs":  0,
                        "perSimMs":  {
