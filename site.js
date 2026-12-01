@@ -17,16 +17,18 @@
    types a new one here any more. New pilots add themselves on /join/, which
    puts them on the sims too. fs.pilot.v1 = {name, slug} with slug = the
    roster key. config.js and roster.js are added here when a page did not
-   load them itself. */
+   load them itself.
+
+   2026-12-01 (Micah): no picking a profile. The button says Sign in and opens the
+   sign-in sheet (auth.js: Google, or a code at the school email); signed in, it shows
+   your profile and Sign out. fs.pilot.v1 is set only by a sign-in (config.js keeps it
+   in step with the token). SiteNav.open() = the sheet when signed out, the panel when
+   signed in, so every page's "pick your name first" path now asks you to sign in. */
 (function () {
   var KEY = 'fs.pilot.v1';
   var src = (document.currentScript && document.currentScript.src) || '';
   var BASE = src.replace(/site\.js(\?.*)?$/, '');
-  var DATA = null, RAW = null, panelOpen = false, picking = false;
-  /* login (2026-11-26): the panel asks GET /api/auth/config the first time it
-     opens; Sign in / Sign out show only when the mode is not off */
-  var AUTH = null;
-  function authOn() { return !!(AUTH && AUTH.mode !== 'off'); }
+  var DATA = null, RAW = null, panelOpen = false;
   function token() { return window.FPV && FPV.auth ? FPV.auth() : null; }
 
   /* config.js + roster.js, for pages that only load site.js */
@@ -55,8 +57,8 @@
       p = window.Roster ? Roster.canon(who) : (typeof who === 'string' ? { name: who.trim(), slug: slug(who) } : { name: who.name, slug: who.slug || slug(who.name) });
       if (p && window.Roster) try { Roster.adopt(p); } catch (e) {}
     }
+    if (p && window.FPV && FPV.isShared && FPV.isShared() && FPV.auth()) p.shared = true;
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
-    picking = false;
     close();
     draw();
     document.dispatchEvent(new CustomEvent('site:pilot', { detail: p }));
@@ -101,7 +103,7 @@
     btn.innerHTML = p
       ? '<span class="av">' + esc(initials(p.name)) + '</span><span class="t"><b>My profile</b><small>' + esc(p.name) +
         (r && r.tier != null ? ' <em class="tier">Tier ' + r.tier + '</em>' : '') + '</small></span>'
-      : '<span class="av none">?</span><span class="t"><b>Select profile</b></span>';
+      : '<span class="av none">?</span><span class="t"><b>Sign in</b></span>';
     if (panelOpen) drawPanel();
   }
   function initials(n) {
@@ -111,27 +113,7 @@
 
   function drawPanel() {
     var p = get();
-    if (!p || picking) {
-      panel.innerHTML =
-        '<div class="mh">Tap your name</div>' +
-        '<input type="search" id="siteMeInput" placeholder="Find your name" aria-label="Find your name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="28">' +
-        '<div class="names" id="siteMeNames"></div>' +
-        (authOn() && !token() ? '<button type="button" class="min" data-act="signin">Sign in</button>' : '') +
-        '<a class="mjoin" href="' + BASE + 'join/">New here? <b>Join</b></a>' +
-        (p ? '<button type="button" class="mlink" data-act="back">&larr; back to ' + esc(p.name) + '</button>' : '');
-      var inp = panel.querySelector('#siteMeInput');
-      inp.addEventListener('input', drawNames);
-      inp.addEventListener('keydown', function (e) {
-        /* Enter picks the name only when exactly one is left */
-        if (e.key !== 'Enter') return;
-        var only = panel.querySelectorAll('#siteMeNames button[data-s]');
-        if (only.length === 1) only[0].click();
-      });
-      drawNames();
-      if (window.Roster) Roster.load().then(drawNames);
-      if (window.matchMedia && matchMedia('(pointer:fine)').matches) setTimeout(function () { inp.focus(); }, 0);
-      return;
-    }
+    if (!p) { close(); return; }
     var r = row(p);
     var stats = r
       ? '<div class="mstats">' +
@@ -144,8 +126,7 @@
       '<div class="mh">My profile</div>' +
       '<div class="mname">' + esc(p.name) + (r && r.tier != null ? ' <span class="mtier">Tier ' + r.tier + '</span>' : '') + '</div>' + stats +
       '<a class="mgo" href="' + BASE + 'pilot-path/">My Pilot Path &rarr;</a>' +
-      (authOn() && !token() ? '<button type="button" class="min" data-act="signin">Sign in</button>' : '') +
-      '<div class="mrow">' + (authOn() && token() ? '<span class="msign">Signed in</span>' : '<button type="button" class="mlink" data-act="switch">Switch profile</button>') +
+      '<div class="mrow"><span class="msign">Signed in</span>' +
       '<button type="button" class="mlink" data-act="out">Sign out</button></div>';
   }
   /* rank over the last 7 days, 0 = did not fly in them */
@@ -160,51 +141,30 @@
     if (window.FS && FS.BADGES && FS.counted) { bonus = {}; FS.BADGES.forEach(function (b) { if (!FS.counted(b)) bonus[b.id] = 1; }); }
     return (r.badges || []).filter(function (id) { return !bonus[id]; }).length;
   }
-  function drawNames() {
-    var box = panel.querySelector('#siteMeNames'), inp = panel.querySelector('#siteMeInput');
-    if (!box) return;
-    var q = slug(inp.value);
-    var list = window.Roster ? Roster.list() : (DATA && DATA.pilots ? DATA.pilots.map(function (x) { return { name: x.name, slug: slug(x.name) }; }) : []);
-    var hits = list.filter(function (x) { return !q || slug(x.name).indexOf(q) >= 0 || (x.aliases || []).some(function (a) { return a.indexOf(q) >= 0; }); }).slice(0, 60);
-    var me = get();
-    box.innerHTML = hits.map(function (x) {
-      return '<button type="button" data-s="' + esc(x.slug) + '"' + (me && me.slug === x.slug ? ' class="cur"' : '') + '>' + esc(x.name) + '</button>';
-    }).join('') +
-      (!hits.length ? '<span class="mhint">' + (q ? 'No one by that name yet.' : (list.length ? '' : 'Loading names&hellip;')) + '</span>' : '');
+  function signIn() {
+    close();
+    if (window.FPV && FPV.ui) FPV.ui().then(function (A) { A.sheet({}); }, function () {});
   }
-
   function open() {
+    if (!get()) { signIn(); return; }
     panelOpen = true; panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); drawPanel();
-    if (!AUTH && window.FPV && FPV.authCfg) FPV.authCfg().then(function (c) { AUTH = c; if (authOn() && panelOpen) drawPanel(); });
   }
   function close() { panelOpen = false; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
 
-  btn.addEventListener('click', function () { if (panelOpen) { close(); picking = false; } else open(); });
+  btn.addEventListener('click', function () { if (panelOpen) close(); else open(); });
   panel.addEventListener('click', function (e) {
-    /* Clicks inside the panel never reach the outside-click closer below:
-       Switch / Back redraw the panel, which detaches the button that was
-       clicked, and the closer then took it for a click outside (2026-10-10). */
+    /* clicks inside the panel never reach the outside-click closer below (2026-10-10) */
     e.stopPropagation();
     var t = e.target.closest('button');
     if (!t) return;
-    if (t.hasAttribute('data-s')) {
-      var s = t.getAttribute('data-s'), e = window.Roster && Roster.find(s);
-      /* a page that reloads on site:pilot (Flight Clearance) asks after the reload */
-      try { sessionStorage.setItem(ASK, (e && e.slug) || s); } catch (x) {}
-      set(e ? { name: e.name, slug: e.slug } : { name: t.textContent, slug: s });
-      return askConfirm(get(), true);
-    }
-    var act = t.getAttribute('data-act');
-    if (act === 'switch') { picking = true; drawPanel(); }
-    else if (act === 'back') { picking = false; drawPanel(); }
-    else if (act === 'signin') { close(); FPV.ui().then(function (A) { A.sheet({}); }, function () {}); }
-    else if (act === 'out') {
+    if (t.getAttribute('data-act') === 'out') {
       if (token()) FPV.ui().then(function (A) { A.signOut(); }, function () { FPV.signedOut(); });
+      else if (window.FPV) FPV.signedOut();
       set(null);
     }
   });
-  document.addEventListener('click', function (e) { if (panelOpen && e.target.isConnected && !bar.querySelector('.sitme').contains(e.target)) { close(); picking = false; } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panelOpen) { close(); picking = false; btn.focus(); } });
+  document.addEventListener('click', function (e) { if (panelOpen && e.target.isConnected && !bar.querySelector('.sitme').contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panelOpen) { close(); btn.focus(); } });
   /* another tab picked a name */
   window.addEventListener('storage', function (e) {
     if (e.key !== KEY) return;
@@ -223,7 +183,10 @@
      device's name in step with the roster's spelling */
   function follow() {
     var p = get(), c = p && window.Roster && Roster.entry(p);
-    if (c && (c.name !== p.name || c.slug !== p.slug)) { set({ name: c.name, slug: c.slug }); return true; }
+    if (c && (c.name !== p.name || c.slug !== p.slug)) {
+      if (window.FPV && FPV.setPilot) FPV.setPilot({ name: c.name, slug: c.slug });   /* the token says the same (2026-12-01) */
+      set({ name: c.name, slug: c.slug }); return true;
+    }
     return false;
   }
   document.addEventListener('auth:change', function () { draw(); });
@@ -231,7 +194,6 @@
     remerge();
     if (follow()) return;
     draw();
-    if (panelOpen && (picking || !get())) drawNames();
   });
   if (window.Roster) { follow(); Roster.load(); }
 
@@ -247,39 +209,6 @@
     foot.appendChild(sp);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footLinks); else footLinks();
-  /* 2026-11-27: "Is this you?" (auth.js FPVAuth.confirm) after somebody picks a
-     profile here or on Join, and once per browser session on page load for a
-     picked profile this device holds no token for. Only when login is on; the
-     panel has already read the config by the time anyone picks, and the load
-     check costs one GET /api/auth/config per session at most. Never from set()
-     itself, so the roster spelling sync, a sign-in result and other tabs don't ask. */
-  var ASK = 'fpv.confirm.ask.v1', SEEN = 'fpv.confirm.seen.v2', HOLD = 12 * 3600000;
-  function unask() { try { sessionStorage.removeItem(ASK); } catch (e) {} }
-  function askConfirm(p, pick) {
-    if (!p || !p.slug || !window.FPV || !FPV.authCfg || !FPV.ui) { unask(); return; }
-    FPV.authCfg().then(function (c) {
-      if (!c || c.mode === 'off') { unask(); return; }
-      FPV.ui().then(function (A) {
-        if (!A || !A.confirm) { unask(); return; }
-        A.confirm(p, { pick: !!pick }).then(unask, unask);
-      }, unask);
-    }, unask);
-  }
-  /* page load: a pick that a reload interrupted asks now; otherwise at most once
-     every 12 hours per profile on this device (localStorage, so tabs agree) */
-  function loadCheck() {
-    var p = get();
-    if (!p || !p.slug || page === 'join' || !window.FPV || !FPV.auth) return;
-    var asked = ''; try { asked = sessionStorage.getItem(ASK) || ''; } catch (e) {}
-    if (asked) { unask(); if (asked === p.slug) setTimeout(function () { askConfirm(get(), true); }, 600); return; }
-    var a = FPV.auth(); if (a && a.pilot && a.pilot.slug === p.slug) return;
-    try {
-      var v = JSON.parse(localStorage.getItem(SEEN) || '{}') || {};
-      if (Date.now() - (+v[p.slug] || 0) < HOLD) return;
-      v[p.slug] = Date.now(); localStorage.setItem(SEEN, JSON.stringify(v));
-    } catch (e) { return; }
-    setTimeout(function () { askConfirm(get(), false); }, 1200);
-  }
-  if (document.readyState === 'complete') loadCheck(); else window.addEventListener('load', loadCheck);
-  window.SiteNav = { pilot: get, set: set, confirm: askConfirm, open: function () { picking = false; open(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, row: row, slug: slug };
+  /* confirm() is a no-op since 2026-12-01 (nothing is picked); kept for old callers */
+  window.SiteNav = { pilot: get, set: set, confirm: function () {}, signIn: signIn, open: function () { open(); if (get()) window.scrollTo({ top: 0, behavior: 'smooth' }); }, row: row, slug: slug };
 })();

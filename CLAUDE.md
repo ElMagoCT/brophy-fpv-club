@@ -23,24 +23,24 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   pilot-side POST (it adds `X-Pilot-Token` and keeps refused writes in an outbox; sign-out clears it, a shared computer keeps it in sessionStorage, every waiting caller is settled after a replay).
   `fs.pilot.v1.slug` is the roster key; look a pilot up with
   `Roster.keys/row/awards/progress/submissions` so aliases count.
-- Login (2026-11-26): driven only by `GET /api/auth/config`. Mode off must stay byte-for-byte
-  the old site: no `auth.js`, no Google script, no header (FPV.post reads the config only
-  when a token exists). `auth.js` is injected by `FPV.ui()`. Don't name a local function
-  `google` in auth.js (it shadows the GIS global). Join is Google-first when the config has
-  Google; shapes in the API's `netlify/functions/auth.mjs`. The sign-in sheet is a
-  `<dialog>` opened with `showModal()` so it sits above the card sheets (`#dlg`); Escape
-  reaches it as `cancel` and closes only it (the pages' own Escape handlers skip while
-  `.fa-sheet` is up). The course page opened on its own (`groundschool/gs-web.js`) waits
-  for `config.js` before its first push/pull, so those go through `FPV.post` too.
-- Confirm-on-pick (2026-11-27): after somebody picks a profile in the site-bar panel or
-  taps a name on Join, `SiteNav.confirm` -> `FPVAuth.confirm` shows "Is this you?"
-  (Google claims exactly that slug, or "Email me a code" to the school address a mentor
-  stored; "Not now" in optional mode). Also once per browser session on page load for a
-  picked profile this device has no token for (`fpv.confirm.seen.v1`; dismissals in
-  `fpv.confirm.skip.v1`) - that is one GET `/api/auth/config` per session even in mode
-  off. Never from `SiteNav.set()` itself (roster spelling sync, sign-in results, other
-  tabs), never on `admin/` or over another open `<dialog>`. Closing a confirm never calls
-  `FPV.cancelled()` (no write is waiting on it). Console: "School email" on a pilot's card.
+- Sign-in only (2026-12-01, Micah: "sign in only via Google or email code, remove selecting a
+  profile"). Nobody picks a name on the site any more. The site-bar button says Sign in and opens
+  the sheet (`auth.js` `sheet()`: Google, or a school email -> 6-digit code; no PIN, no name
+  list); signed in it shows the profile panel and Sign out. `SiteNav.open()` = the sheet when
+  signed out, so every page's old "pick your name" path now asks for a sign-in. The token
+  (`fpv.auth.v1`) is the source of truth: `config.js` makes `fs.pilot.v1` follow it on every
+  load (cleared with no token), and `site.js follow()` writes a roster rename/merge into the
+  token too (`FPV.setPilot`), or the two flip it and Clearance reloads forever. "Shared
+  computer" keeps the token in one tab (sessionStorage); that tab beats `fpv.shared.beat.v1`
+  every 30 s so other tabs leave its pick alone. Join = Google first (needPilot -> the usual
+  name checks, joined as First L.) plus "Already on the sims? Get a code at your school email";
+  no roster chips. Console: "School email" on a pilot's card is how a pilot gets email codes;
+  "PIN code" shows only if the API turns PINs back on. **The API must be in `AUTH_MODE=required`
+  (Google + email set up) before this site is live: with mode off nobody can sign in and every
+  page shows signed out.** `auth.js` is still injected by `FPV.ui()`; don't name a local function
+  `google` in it (shadows the GIS global). The sheet is a `<dialog>` opened with `showModal()`
+  (above the card sheets `#dlg`; Escape closes only it). The course page opened on its own
+  (`groundschool/gs-web.js`) waits for `config.js` before its first push/pull.
 - Escape every name (open form). Pushing `main` publishes: work on a branch.
   Local test: serve the folder, set `localStorage['fpv.dev.api']` to a mock on localhost.
 - Badge cards (2026-11-26, Pilot Path + Flight Clearance): one anatomy - kind/category,

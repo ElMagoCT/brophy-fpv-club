@@ -1179,7 +1179,7 @@
   }
   function fetchAuth() {
     return api('GET', '/api/auth/config').then(function (j) {
-      AU.mode = j.mode === 'optional' || j.mode === 'required' ? j.mode : 'off'; AU.off = '';
+      AU.mode = j.mode === 'optional' || j.mode === 'required' ? j.mode : 'off'; AU.pin = !!j.pin; AU.off = '';
     }, function (e) {
       AU.mode = 'off';
       AU.off = e.status === 404 ? 'Login tools are off: this club API has no sign-in yet.' : '';
@@ -1323,7 +1323,8 @@
       bar.appendChild(btn('Same person as…', RS.mode === 'merge' ? 'on' : '', mode('merge')));
       bar.appendChild(btn('Aliases', RS.mode === 'alias' ? 'on' : '', mode('alias')));
       if (authOn()) {
-        bar.appendChild(btn('PIN code', RS.mode === 'code' ? 'on' : '', function () {
+        // 2026-12-01: sign-in is Google or an email code; the PIN code shows only if the API turns PINs back on (AUTH_PIN)
+        if (AU.pin) bar.appendChild(btn('PIN code', RS.mode === 'code' ? 'on' : '', function () {
           if (RS.mode === 'code') { mode('code')(); return; }
           RS.mode = 'code'; AU.code = null; drawRoster();
           var m2 = el('rsList').querySelector('.rrow.on .rmsg');

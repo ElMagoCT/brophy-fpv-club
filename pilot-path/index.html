@@ -219,8 +219,8 @@ footer a{color:var(--ink)}
     </div>
     <div class="pilot" id="pilot">
       <div class="k">Flying as</div>
-      <div class="who"><span class="nm none" id="pName">nobody yet</span><button class="linkbtn" id="pChange" type="button">pick a pilot</button></div>
-      <div class="next" id="pNext">Pick your name and this page remembers where you are.</div>
+      <div class="who"><span class="nm none" id="pName">nobody yet</span><button class="linkbtn" id="pChange" type="button">sign in</button></div>
+      <div class="next" id="pNext">Sign in and this page remembers where you are.</div>
     </div>
     <div class="upnext" id="upNext"></div>
     <!-- "How badges work" (GS_VIDEOS, a file in ../media/), in the header card since 2026-11-27 -->
@@ -497,7 +497,7 @@ function prereqs(i) { return FS.BADGES.filter(function (b) { return b.tier === '
 function checkpointOf(i) { return FS.BADGES.filter(function (b) { return b.tier === 't' + i && b.checkpoint; })[0]; }
 function nextStep() {
   var n = nextUp();
-  if (!n) return 'Pick your name and this page remembers where you are.';
+  if (!n) return 'Sign in and this page remembers where you are.';
   return n.line;
 }
 /* The one thing to do next: {line, badge, label, verb}. */
@@ -531,8 +531,8 @@ function nextUpRaw() {
 function drawUpNext() {
   var n = nextUp(), box = $('upNext');
   if (!n) {
-    box.innerHTML = '<div class="k">Next up</div><div class="un none">Pick your name to see your next badge.</div>' +
-      '<button type="button" class="ubtn" data-up="pick">Pick your name</button> <a class="ujoin" href="../join/">New here? Join</a>';
+    box.innerHTML = '<div class="k">Next up</div><div class="un none">Sign in to see your next badge.</div>' +
+      '<button type="button" class="ubtn" data-up="pick">Sign in</button> <a class="ujoin" href="../join/">New here? Join</a>';
     return;
   }
   var b = n.badge, s = b ? status(b) : null;
@@ -548,7 +548,7 @@ function drawUpNext() {
 function render() {
   $('pName').textContent = pilot ? pilot.name : 'nobody yet';
   $('pName').className = 'nm' + (pilot ? '' : ' none');
-  $('pChange').textContent = pilot ? 'change' : 'pick a pilot';
+  $('pChange').textContent = pilot ? 'profile' : 'sign in';
   $('pNext').innerHTML = nextStep();
   drawUpNext();
   var kp = kioskPilot();
