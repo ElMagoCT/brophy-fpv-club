@@ -130,7 +130,8 @@ h1 .a{color:var(--rust)}
 .gbtn{display:flex;justify-content:center;min-height:44px;margin:0 auto;max-width:400px}
 .gbtn .gwait{display:block;width:100%;max-width:300px;height:44px;border-radius:999px;border:1.5px dashed var(--line-hard);opacity:.6}
 .gate .msg{text-align:center}
-.gate #gpin{text-align:left;margin-top:6px}
+.gate #gmail{text-align:left;margin-top:14px}
+.gate #gmail[hidden]{display:none}
 .quiet{display:inline-block;margin-top:18px;font:inherit;font-size:15px;color:var(--ink-soft);background:none;border:0;cursor:pointer;
   text-decoration:underline;text-underline-offset:3px;padding:8px}
 .quiet[hidden],.fa-link[hidden],.fa-shared[hidden]{display:none}
@@ -193,10 +194,9 @@ footer .sitelinks{display:none}
       <p class="lede" id="glede">Use your Brophy account.</p>
       <div class="gbtn" id="gbtn"><span class="gwait"></span></div>
       <p class="msg" id="gmsg" role="alert"></p>
-      <div id="gpin"></div>
-      <button type="button" class="fa-link" id="gpinBtn" hidden>Use a PIN instead</button>
+      <button type="button" class="fa-link" id="gmailBtn">Already on the sims? Get a code at your school email</button>
+      <div id="gmail" hidden></div>
       <label class="fa-shared" id="gshared" hidden><input type="checkbox" id="gsharedBox"> Shared computer</label>
-      <button type="button" class="quiet" id="typeIt" hidden>or type your name</button>
     </section>
 
     <section class="card" id="form" aria-labelledby="h">
@@ -234,7 +234,7 @@ footer .sitelinks{display:none}
         </div>
       </form>
 
-      <div class="roster" id="roster">
+      <div class="roster" id="roster" hidden>
         <div class="k" id="rosterK">Already flying? Tap your name</div>
         <div class="chips" id="chips"></div>
       </div>
@@ -316,7 +316,7 @@ footer .sitelinks{display:none}
     }
     var m = state.match;
     Array.prototype.forEach.call(chips.querySelectorAll('button'), function (b) { b.classList.toggle('hit', !!m && b.getAttribute('data-s') === m.slug); });
-    $('roster').hidden = !list.length;
+    $('roster').hidden = true;   /* 2026-12-01: no tapping a name here; you sign in */
   }
 
   function say(t) { msg.textContent = t || ''; }
@@ -502,26 +502,24 @@ footer .sitelinks{display:none}
   function gate() {
     var cfg = state.cfg;
     $('form').hidden = true; cardIn('gate');
-    $('typeIt').hidden = cfg.mode !== 'optional';
     $('gshared').hidden = !(window.matchMedia && matchMedia('(pointer:fine)').matches);
-    $('gpinBtn').hidden = true; $('gpin').innerHTML = ''; gsay('');
-    $('gbtn').hidden = false; $('glede').textContent = 'Use your Brophy account.';
-    if (!cfg.google) { pinPath(cfg.mode === 'required' ? 'New here? A mentor gives you a code.' : ''); return; }
-    FPVAuth.google($('gbtn'), cfg, onCred).catch(function () { pinPath(FPVAuth.words.blocked); });
+    $('gmail').hidden = true; $('gmail').innerHTML = ''; $('gmailBtn').hidden = !cfg.email; gsay('');
+    $('gbtn').hidden = false; $('glede').textContent = 'Sign in with your Brophy Google account. New pilots go on the sims as First L.';
+    if (!cfg.google) { $('gbtn').hidden = true; mailPath(cfg.email ? '' : FPVAuth.words['login-off']); return; }
+    FPVAuth.google($('gbtn'), cfg, onCred).catch(function () { $('gbtn').hidden = true; mailPath(FPVAuth.words.blocked); });
   }
-  function pinPath(why) {
-    $('gbtn').hidden = true; $('gpinBtn').hidden = true;
-    $('glede').textContent = 'Sign in with your PIN.';
-    gsay(why || '');
-    FPVAuth.pin($('gpin'), function (j) { showDone(j.pilot, false); }, shared);
+  /* 2026-12-01: an existing pilot signs in with a code at the school email (no PIN, no name list) */
+  function mailPath(why) {
+    $('gmailBtn').hidden = true; gsay(why || '');
+    if (!state.cfg.email) return;
+    $('gmail').hidden = false;
+    FPVAuth.email($('gmail'), shared, function (j) { showDone(j.pilot, false); }).focus();
   }
-  $('gpinBtn').onclick = function () { pinPath(''); };
-  $('typeIt').onclick = function () { $('gate').hidden = true; cardIn('form'); first.focus(); };
+  $('gmailBtn').onclick = function () { mailPath(''); };
 
   /* one credential at a time; the button hides while the server checks it */
   function checking(on) {
     state.checking = on; $('gbtn').hidden = on;
-    if (state.cfg && state.cfg.mode === 'optional') $('typeIt').hidden = on;
     $('gmsg').classList.toggle('busy', on); gsay(on ? 'Checking…' : '');
   }
   function onCred(cred) {
@@ -533,7 +531,6 @@ footer .sitelinks{display:none}
       if (j.ok && j.needPilot) { checking(false); return needPilot(cred, j.suggest || {}); }
       checking(false);
       gsay(FPVAuth.say(j.code, j));
-      if (j.code === 'mentor' || j.code === 'google') $('gpinBtn').hidden = false;
     }, function () { checking(false); gsay(FPVAuth.words.net); });
   }
   /* a Google account with no pilot yet: the name from the account, then the usual checks */
@@ -551,7 +548,7 @@ footer .sitelinks{display:none}
     go.focus({ preventScroll: true });
   }
   function pick(p) {
-    if (!state.cred) { useMe(p, false); return; }
+    if (!state.cred) { gate(); return; }   /* 2026-12-01: a name is never picked without a sign-in */
     ask.hidden = true; say(''); busy(true);
     FPVAuth.call('google', { credential: state.cred, slug: p.slug }).then(function (res) { claimed(res, false); }, netFail);
   }
@@ -589,7 +586,7 @@ footer .sitelinks{display:none}
       var pend = null;
       try { pend = JSON.parse(sessionStorage.getItem('fpv.auth.pending') || 'null'); sessionStorage.removeItem('fpv.auth.pending'); } catch (e) {}
       if (pend && pend.credential) { $('gsharedBox').checked = !!pend.shared; needPilot(pend.credential, pend.suggest || {}); return; }
-      if (cfg.google || cfg.mode === 'required') gate();
+      gate();
     });
   }).catch(function () {});
 })();

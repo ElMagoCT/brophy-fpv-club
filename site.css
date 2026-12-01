@@ -82,7 +82,17 @@ dialog.fa-sheet::backdrop{background:transparent}
 .fa-g[hidden],.fa-link[hidden],.fa-shared[hidden],.fa-f[hidden]{display:none}
 /* 2026-11-27: the "Is this you?" confirm - the email-code box under the Google button */
 .fa-go[hidden],.fa-mailbox[hidden]{display:none}
-.fa-mailbox{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-hard,rgba(45,69,101,.42))}
+.fa-mailbox{margin-top:4px}
+/* 2026-12-01: Google, "or", then the school email code; Join underneath */
+.fa-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.fa-or::before,.fa-or::after{content:"";flex:1;height:1px;background:var(--line-hard,rgba(45,69,101,.42));opacity:.7}
+.fa-or[hidden],.fa-sent[hidden],.fa-row[hidden]{display:none}
+.fa-sent{margin:0;font-size:15.5px;color:var(--ink-soft);overflow-wrap:anywhere}
+.fa-sent b{color:var(--ink);font-weight:600}
+.fa-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.fa-row .fa-link{margin-top:0}
+.fa-join{margin:16px 0 0;text-align:center;font-size:15px;color:var(--ink-soft)}
+.fa-join a{color:var(--ink);font-weight:600}
 .fa-msg.fa-note{color:var(--ink-soft)}
 .fa-wait{width:100%;max-width:300px;height:44px;border-radius:999px;border:1.5px dashed var(--line-hard);opacity:.6}
 .fa-msg{margin:12px 0 0;font-size:15.5px;line-height:1.4;color:var(--rust)}

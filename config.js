@@ -12,7 +12,8 @@
      (Join, the profile panel, or a POST from a signed-in device). With mode
      off nothing else happens: no script, no header, no UI.
    - The token is in localStorage fpv.auth.v1 (sessionStorage on a shared
-     computer): {token, exp, pilot:{slug,name}}. FPV.post adds X-Pilot-Token
+     computer): {token, exp, pilot:{slug,name}}. Since 2026-12-01 it is also the only
+     way to be a pilot here: fs.pilot.v1 follows it (end of this file). FPV.post adds X-Pilot-Token
      only when there is a token AND the mode is on.
    - A 401 login / 403 not-you on a pilot write keeps the write in the outbox
      (fpv.outbox.v1; sessionStorage on a shared computer; cleared on sign-out), opens the sign-in sheet (auth.js, injected
@@ -174,4 +175,17 @@
 
   /* a signed-in device reads the config early, so a write sends the header right away */
   if (auth()) authCfg();
+
+  /* 2026-12-01 (Micah): nobody picks a profile any more; you sign in (Google or a code at
+     the school email). fs.pilot.v1, which every page reads, follows the token: set to the
+     signed-in pilot, and cleared when there is no token, so a pick saved before this
+     change is gone on the first load. Slug only: the roster may spell the name newer. */
+  (function follow() {
+    var a = auth(), cur = null;
+    try { cur = JSON.parse(localStorage.getItem('fs.pilot.v1') || 'null'); } catch (e) {}
+    try {
+      if (a && a.pilot && a.pilot.slug) { if (!cur || cur.slug !== a.pilot.slug) localStorage.setItem('fs.pilot.v1', JSON.stringify({ name: a.pilot.name, slug: a.pilot.slug })); }
+      else if (cur) localStorage.removeItem('fs.pilot.v1');
+    } catch (e) {}
+  })();
 })();
