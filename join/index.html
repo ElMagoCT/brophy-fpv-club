@@ -188,18 +188,20 @@ footer .sitelinks{display:none}
   <a class="mark" href="../">Brophy <b>FPV</b> Club</a>
 
   <main>
-    <!-- sign-in first, shown only when /api/auth/config has Google (auth.js) -->
-    <section class="card gate" id="gate" hidden aria-labelledby="gh">
+    <!-- sign-in first: always the first screen (review 2026-12-01); the name form below
+         opens only for a Google account with no pilot yet (needPilot) -->
+    <section class="card gate" id="gate" aria-labelledby="gh">
       <h1 id="gh">Join the <span class="a">sims</span></h1>
       <p class="lede" id="glede">Use your Brophy account.</p>
       <div class="gbtn" id="gbtn"><span class="gwait"></span></div>
       <p class="msg" id="gmsg" role="alert"></p>
-      <button type="button" class="fa-link" id="gmailBtn">Already on the sims? Get a code at your school email</button>
+      <button type="button" class="fa-link" id="gretry" hidden>Try again</button>
+      <button type="button" class="fa-link" id="gmailBtn" hidden>Already on the sims? Get a code at your school email</button>
       <div id="gmail" hidden></div>
       <label class="fa-shared" id="gshared" hidden><input type="checkbox" id="gsharedBox"> Shared computer</label>
     </section>
 
-    <section class="card" id="form" aria-labelledby="h">
+    <section class="card" id="form" hidden aria-labelledby="h">
       <h1 id="h">Join the <span class="a">sims</span></h1>
       <p class="lede" id="lede">Your name, the way the sims will show it.</p>
       <p class="signed" id="signed" hidden>Signed in with Google</p>
@@ -330,10 +332,26 @@ footer .sitelinks{display:none}
     /* 2026-11-27: "Is this you?" - Google or a code at the school email (site.js -> auth.js; only when login is on) */
     if (window.SiteNav && SiteNav.confirm) SiteNav.confirm({ name: p.name, slug: p.slug }, true);
   }
-  /* a sign-in from that sheet: the done card says "Signed in" and offers Sign out */
+  /* a sign-in or sign-out somewhere else (the site bar, another tab): signed in, the
+     done card says "Signed in" and offers Sign out; signed out, the page goes back to the
+     gate (review 2026-12-01: it kept "Signed in", and its Sign out showed the old name
+     form). Join's own sign-ins show the done card themselves. */
   document.addEventListener('auth:change', function () {
-    var p = window.SiteNav && SiteNav.pilot();
-    if (p && !$('done').hidden) showDone(p, false);
+    var a = FPV.auth();
+    if (!a || !a.pilot) { if (!$('done').hidden) { signedOutHere(); gate(); } return; }
+    if (!$('done').hidden) { showDone((window.SiteNav && SiteNav.pilot()) || a.pilot, false); return; }
+    /* on the gate: wait a beat, so a sign-in on the gate itself shows its own done card */
+    if (!$('gate').hidden && !state.checking) setTimeout(function () {
+      var b = FPV.auth();
+      if (b && b.pilot && $('done').hidden && !$('gate').hidden && !state.checking) showDone((window.SiteNav && SiteNav.pilot()) || b.pilot, false);
+    }, 0);
+  });
+  /* the site bar's Sign in on this page: the gate, with its Google button drawn again so
+     Google's one callback is this page's (review 2026-12-01: the sheet used to take it) */
+  document.addEventListener('site:signin', function () {
+    if (!$('form').hidden && state.cred) { $('form').scrollIntoView({ block: 'start', behavior: 'smooth' }); first.focus({ preventScroll: true }); return; }
+    if ($('gate').hidden || $('gmail').hidden) gate(); else drawGoogle();   /* keeps an email code that is on its way */
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   function showDone(p, fresh) {
     $('form').hidden = true; $('gate').hidden = true;
@@ -479,19 +497,31 @@ footer .sitelinks{display:none}
     var p = Roster.find(b.getAttribute('data-s'));
     if (p) pick({ name: p.name, slug: p.slug });
   });
+  /* Sign out, or Add someone else: either way the next person starts at the gate
+     (review 2026-12-01: the old name form only ever got 401 login in mode required) */
   $('again').onclick = function () {
-    if (window.FPVAuth && FPV.auth()) { FPVAuth.signOut(); if (window.SiteNav) SiteNav.set(null); state.cred = null; $('form').classList.remove('cred'); $('lede').hidden = false; $('signed').hidden = true; $('done').hidden = true; reset(); gate(); return; }
-    $('done').hidden = true; $('form').hidden = false;
-    reset(); first.focus();
+    var a = FPV.auth();
+    signedOutHere();   /* first, so the auth:change below finds the done card gone */
+    if (a) {
+      if (window.FPVAuth) FPVAuth.signOut();
+      else { FPV.signedOut(); document.dispatchEvent(new CustomEvent('auth:change', { detail: null })); }
+      if (window.SiteNav) SiteNav.set(null);
+    }
+    gate();
   };
+  function signedOutHere() {
+    state.cred = null; $('form').classList.remove('cred'); $('lede').hidden = false; $('signed').hidden = true;
+    $('done').hidden = true; reset();
+  }
   function reset() {
     first.value = ''; last.value = ''; state.lastMax = 1; last.maxLength = 1; state.newOk = null; state.notThem = {};
     $('lastBox').classList.remove('more'); $('lastLabel').textContent = 'Last initial'; last.placeholder = 'R';
     msg.style.color = ''; say(''); ask.hidden = true; $('form').classList.remove('linkme'); update();
   }
 
-  /* ---------- login (2026-11-26): only when GET /api/auth/config says so ----------
-     mode off: nothing below runs past the config read; the page is the old one.
+  /* ---------- login (2026-11-26): follows GET /api/auth/config ----------
+     The gate is the first screen whatever the config says (review 2026-12-01): mode
+     off or an unreadable config shows the reason there, never the old name form.
      Google configured: the first screen is one Sign in with Google button.
      needPilot fills the two boxes from the account and runs the same checks
      (exact match, same first name, else Add me); the answer then claims the
@@ -499,19 +529,44 @@ footer .sitelinks{display:none}
   function shared() { return $('gsharedBox').checked; }
   function cardIn(id) { var c = $(id); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
   function gsay(t) { $('gmsg').textContent = t || ''; }
+  /* the words before auth.js is here (it is not loaded with the config down or off) */
+  var NET = "Couldn't reach the club server. Try again in a minute.", OFF = 'Sign-in is off right now.';
+  /* review 2026-12-01: the gate is always the first screen. No config yet: it waits.
+     Config unreadable (cfg.down) or auth.js missing: the reason and Try again. Mode off:
+     the reason. Never the name form, and never a throw. */
   function gate() {
-    var cfg = state.cfg;
-    $('form').hidden = true; cardIn('gate');
+    var cfg = state.cfg, A = window.FPVAuth;
+    $('form').hidden = true; $('done').hidden = true; cardIn('gate');
+    $('gmail').hidden = true; $('gmail').innerHTML = ''; $('gmsg').classList.remove('busy'); gsay(''); $('gretry').hidden = true;
+    $('glede').textContent = 'Sign in with your Brophy Google account. New pilots go on the sims as First L.';
+    if (!cfg || cfg.mode === 'off' || !A) {
+      $('gbtn').hidden = !!cfg; $('gmailBtn').hidden = true; $('gshared').hidden = true;
+      if (!cfg) return;   /* the config read is still on its way; boot() draws the gate again */
+      var down = !!cfg.down || cfg.mode !== 'off';
+      gsay(down ? NET : OFF); $('gretry').hidden = !down;
+      return;
+    }
     $('gshared').hidden = !(window.matchMedia && matchMedia('(pointer:fine)').matches);
-    $('gmail').hidden = true; $('gmail').innerHTML = ''; $('gmailBtn').hidden = !cfg.email; gsay('');
-    $('gbtn').hidden = false; $('glede').textContent = 'Sign in with your Brophy Google account. New pilots go on the sims as First L.';
-    if (!cfg.google) { $('gbtn').hidden = true; mailPath(cfg.email ? '' : FPVAuth.words['login-off']); return; }
-    FPVAuth.google($('gbtn'), cfg, onCred).catch(function () { $('gbtn').hidden = true; mailPath(FPVAuth.words.blocked); });
+    $('gmailBtn').hidden = !cfg.email;
+    $('gbtn').hidden = false;
+    if (!cfg.google) { $('gbtn').hidden = true; mailPath(cfg.email ? '' : A.words['login-off']); return; }
+    drawGoogle();
   }
+  /* Join's Google button (again): Google keeps one callback per page, the last one drawn */
+  function drawGoogle() {
+    var cfg = state.cfg, A = window.FPVAuth;
+    if (!cfg || !cfg.google || !A) return;
+    $('gbtn').hidden = false;
+    A.google($('gbtn'), cfg, onCred).catch(function () { $('gbtn').hidden = true; mailPath(A.words.blocked); });
+  }
+  $('gretry').onclick = function () {
+    $('gretry').hidden = true; $('gmsg').classList.add('busy'); $('gmsg').textContent = 'Checking…';
+    boot();
+  };
   /* 2026-12-01: an existing pilot signs in with a code at the school email (no PIN, no name list) */
   function mailPath(why) {
     $('gmailBtn').hidden = true; gsay(why || '');
-    if (!state.cfg.email) return;
+    if (!state.cfg || !state.cfg.email || !window.FPVAuth) return;
     $('gmail').hidden = false;
     FPVAuth.email($('gmail'), shared, function (j) { showDone(j.pilot, false); }).focus();
   }
@@ -548,7 +603,7 @@ footer .sitelinks{display:none}
     go.focus({ preventScroll: true });
   }
   function pick(p) {
-    if (!state.cred) { gate(); return; }   /* 2026-12-01: a name is never picked without a sign-in */
+    if (!state.cred || !window.FPVAuth) { gate(); return; }   /* 2026-12-01: a name is never picked without a sign-in */
     ask.hidden = true; say(''); busy(true);
     FPVAuth.call('google', { credential: state.cred, slug: p.slug }).then(function (res) { claimed(res, false); }, netFail);
   }
@@ -576,19 +631,22 @@ footer .sitelinks{display:none}
   document.addEventListener('roster:change', function () { drawChips.last = null; update(); });
   update();
   Roster.load(true).then(function () { drawChips.last = null; update(); });
-  /* the one extra request with login off */
-  FPV.authCfg().then(function (cfg) {
-    state.cfg = cfg;
-    if (cfg.mode === 'off') return;
-    return FPV.ui().then(function () {
-      var a = FPV.auth();
-      if (a && a.pilot) { showDone(a.pilot, false); return; }
-      var pend = null;
-      try { pend = JSON.parse(sessionStorage.getItem('fpv.auth.pending') || 'null'); sessionStorage.removeItem('fpv.auth.pending'); } catch (e) {}
-      if (pend && pend.credential) { $('gsharedBox').checked = !!pend.shared; needPilot(pend.credential, pend.suggest || {}); return; }
-      gate();
-    });
-  }).catch(function () {});
+  /* the config, then auth.js; Try again runs this again (authCfg reads again after a failure) */
+  function boot() {
+    FPV.authCfg().then(function (cfg) {
+      state.cfg = cfg;
+      if (cfg.mode === 'off') { gate(); return; }
+      return FPV.ui().then(function () {
+        var a = FPV.auth();
+        if (a && a.pilot) { showDone(a.pilot, false); return; }
+        var pend = null;
+        try { pend = JSON.parse(sessionStorage.getItem('fpv.auth.pending') || 'null'); sessionStorage.removeItem('fpv.auth.pending'); } catch (e) {}
+        if (pend && pend.credential) { $('gsharedBox').checked = !!pend.shared; needPilot(pend.credential, pend.suggest || {}); return; }
+        gate();
+      }, function () { gate(); });   /* auth.js did not load: the gate says so, with Try again */
+    }).catch(function () {});
+  }
+  boot();
 })();
 </script>
 </body>

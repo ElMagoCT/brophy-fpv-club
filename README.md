@@ -60,26 +60,42 @@ themselves on `/join/` (the QR on the sims points there), which posts
   submissions, join). On localhost, `localStorage['fpv.dev.api']` points the
   site at a local mock.
 - Pilot sign-in (2026-11-26) follows `GET /api/auth/config` at run time, so
-  turning it on is an API change only (API README, "Login"). With mode `off`
-  (today) the site reads that config once on Join and when the profile panel
-  opens, and nothing else changes: no script, no header, no login UI.
+  turning it on is an API change only (API README, "Login"). The site reads
+  that config on Join and when the sign-in sheet opens. Only a 2xx JSON answer
+  with a `mode` counts (2026-12-01); a 429, a 5xx or no answer is "Couldn't
+  reach the club server" and the next read asks again. Since 2026-12-01 the
+  site is sign-in only, so with mode `off` nobody can sign in.
   With `optional` or `required`:
-  - Join opens on one Sign in with Google button (Google's script is injected
-    then, `hd` from the config, no One Tap). A new account fills the name from
-    Google and runs the usual roster checks, then claims the entry or joins and
-    claims in one tap. `optional` keeps "or type your name"; `required` has no
-    typing path. If Google's script is blocked or the account is refused, the
-    page offers the PIN path (a mentor's one-time code, then username + PIN).
-  - `auth.js` is that UI (Google button, PIN form, the sign-in sheet). config.js
-    loads it only when the mode is on.
+  - Join always opens on its sign-in gate (2026-12-01): Google (script injected
+    then, `hd` from the config, no One Tap) and "Get a code at your school
+    email". A new Google account fills the name from Google and runs the usual
+    roster checks, then claims the entry or joins and claims in one tap; that is
+    the only time the name form shows. With the config unreadable the gate says
+    so and has Try again; with mode off it says sign-in is off. The site bar's
+    Sign in on Join goes to this gate (`site:signin`), not the sheet: Google
+    keeps one callback per page.
+  - `auth.js` is that UI (Google button, email code, the sign-in sheet). config.js
+    loads it only when it is needed.
   - The token is in localStorage `fpv.auth.v1` (sessionStorage when "Shared
-    computer" is ticked, desktop only). `FPV.post` sends `X-Pilot-Token` only
-    when there is a token and the mode is on.
+    computer" is ticked, desktop only). `FPV.post` sends `X-Pilot-Token`
+    whenever there is a token (the API ignores it with mode off).
+  - One signed-in pilot per browser (2026-12-01): every sign-in and sign-out
+    writes `fpv.auth.who.v1` = `{slug or null, at}`. A tab whose own
+    sessionStorage token is older than that and for someone else (or a
+    sign-out) drops it and its outbox. So does a tab whose sessionStorage
+    token sits next to a localStorage token for someone else: that one is
+    always the newer (this also untangles a browser signed in two ways before
+    the stamp existed). Callers waiting on the dropped writes get their
+    refusal and an open sign-in sheet closes. `FPV.auth()` is the newer of the
+    tab's sessionStorage token and the localStorage one.
   - A `401 login` / `403 not-you` on a pilot write keeps the write in
     `fpv.outbox.v1` (kept a week), opens the sign-in sheet and sends it after
-    sign-in; the caller's promise gets that answer.
-  - The profile panel shows Sign in, or Signed in + Sign out, only when the
-    mode is on.
+    sign-in; the caller's promise gets that answer. A caller whose write is
+    gone by then (another tab's sign-in sent it) gets its refusal instead.
+  - The site-bar button says Sign in, or opens the profile panel with Signed in
+    + Sign out. A tab with no token of its own that shows another tab's "Shared
+    computer" pilot says "Signed in on another tab"; its Sign out signs that
+    tab out too.
 - `roster.js` loads and caches the roster (`fpv.roster.v1`). If the API cannot
   be reached it falls back to the names in `data.json`, silently. It matches
   `data.json` rows to entries by slug or alias (two rows that are one pilot
@@ -94,7 +110,7 @@ themselves on `/join/` (the QR on the sims points there), which posts
 
 | Path | What it is |
 |---|---|
-| `join/` | **Join** (2026-11-26): first name + last initial, a live preview of the name as the sims show it, the roster as tap-your-name chips (an exact match turns the button into "That's me", no write). A taken name asks "Is that you?"; "Not me" opens the box to three letters of the last name. Phone first |
+| `join/` | **Join** (2026-11-26; sign-in gate first since 2026-12-01): Google, or a code at the school email. A Google account with no pilot gets first name + last initial, a live preview of the name as the sims show it; a taken name asks "Is that you?", and "Not me" opens the box to three letters of the last name. No roster chips. Phone first |
 | `groundschool/` | the course app (same as the kiosk's), no longer a page of its own: Flight School opens one lesson at a time in a frame as `groundschool/?lesson=<id>`; the bare URL redirects to `flightschool/`. A badge quiz opens on a **Watch** tab with the badge's club video once that video is on Drive (2026-11-25). `gs-videos.js` is new and the kiosk needs it too |
 | `pilot-path/` | **Pilot Path** (was Flight School until 2026-10-10) — the whole badge curriculum (20 counted badges in three tiers plus 4 bonus badges that do not count; quiz, bench and witnessed badges; a time estimate on each), with a pilot picker so progress is per pilot. `badges.js` is the one badge catalogue the site uses; keep it in step with the kiosk's `config.json` catalogue. Progress merges the kiosk snapshot (earned badges, hours), Ground School lessons done on this device, and bench-step ticks made on the page. Since 2026-11-25 each card leads with the badge's club video (Google Drive, `groundschool/gs-videos.js`: the manifest and the one tap-to-load player every page and the course app use) and a **Take the quiz** button; the older lessons, YouTube how-tos and tips are under a closed **Resources** group. Sim Flight (`record: true`) is proven by a minute recorded on the kiosk and passed in the console |
 | `flightschool/` | redirect to `pilot-path/` for old links; **`flightschool/badges.js` stays here** - it is still the badge catalogue |

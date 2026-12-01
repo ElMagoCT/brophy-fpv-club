@@ -23,7 +23,8 @@
    sign-in sheet (auth.js: Google, or a code at the school email); signed in, it shows
    your profile and Sign out. fs.pilot.v1 is set only by a sign-in (config.js keeps it
    in step with the token). SiteNav.open() = the sheet when signed out, the panel when
-   signed in, so every page's "pick your name first" path now asks you to sign in. */
+   signed in, so every page's "pick your name first" path now asks you to sign in.
+   On Join, Sign in sends `site:signin` instead and the page shows its own gate. */
 (function () {
   var KEY = 'fs.pilot.v1';
   var src = (document.currentScript && document.currentScript.src) || '';
@@ -126,7 +127,10 @@
       '<div class="mh">My profile</div>' +
       '<div class="mname">' + esc(p.name) + (r && r.tier != null ? ' <span class="mtier">Tier ' + r.tier + '</span>' : '') + '</div>' + stats +
       '<a class="mgo" href="' + BASE + 'pilot-path/">My Pilot Path &rarr;</a>' +
-      '<div class="mrow"><span class="msign">Signed in</span>' +
+      /* review 2026-12-01: a tab with no token of its own shows a "Shared computer" pick
+         that another tab holds; its Sign out signs that tab out too (FPV.signedOut stamps
+         the sign-out, config.js in the other tab drops its token) */
+      '<div class="mrow"><span class="msign">' + (token() ? 'Signed in' : 'Signed in on another tab') + '</span>' +
       '<button type="button" class="mlink" data-act="out">Sign out</button></div>';
   }
   /* rank over the last 7 days, 0 = did not fly in them */
@@ -143,6 +147,9 @@
   }
   function signIn() {
     close();
+    /* review 2026-12-01: Join has its own Google button, and Google keeps one callback
+       per page, so the sheet would take its sign-ins. On Join this goes to the page's gate. */
+    if (page === 'join' && document.getElementById('gate')) { document.dispatchEvent(new CustomEvent('site:signin')); return; }
     if (window.FPV && FPV.ui) FPV.ui().then(function (A) { A.sheet({}); }, function () {});
   }
   function open() {
@@ -158,9 +165,9 @@
     var t = e.target.closest('button');
     if (!t) return;
     if (t.getAttribute('data-act') === 'out') {
-      if (token()) FPV.ui().then(function (A) { A.signOut(); }, function () { FPV.signedOut(); });
-      else if (window.FPV) FPV.signedOut();
-      set(null);
+      var gone = function () { FPV.signedOut(); document.dispatchEvent(new CustomEvent('auth:change', { detail: null })); };
+      if (token()) { FPV.ui().then(function (A) { A.signOut(); }, gone); set(null); }
+      else { set(null); if (window.FPV) gone(); }   /* the tab that holds the token follows (config.js) */
     }
   });
   document.addEventListener('click', function (e) { if (panelOpen && e.target.isConnected && !bar.querySelector('.sitme').contains(e.target)) close(); });
@@ -184,7 +191,7 @@
   function follow() {
     var p = get(), c = p && window.Roster && Roster.entry(p);
     if (c && (c.name !== p.name || c.slug !== p.slug)) {
-      if (window.FPV && FPV.setPilot) FPV.setPilot({ name: c.name, slug: c.slug });   /* the token says the same (2026-12-01) */
+      if (window.FPV && FPV.setPilot) FPV.setPilot(p, { name: c.name, slug: c.slug });   /* the token says the same (2026-12-01; only p's token) */
       set({ name: c.name, slug: c.slug }); return true;
     }
     return false;
