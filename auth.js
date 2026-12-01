@@ -130,11 +130,23 @@
     var msg = el('p', 'fa-msg'); msg.setAttribute('role', 'alert');
     [wa, send, sentTo, wc, go, row, msg].forEach(function (n) { f.appendChild(n); });
     var tick = 0, lastOk = false, addr = '', step = 'email';
+    /* Only a school address (or the bare username) ever leaves this page. A browser's
+       password manager can drop a saved secret into this field (seen 2026-12-01: a token
+       autofilled on the live site); a value that cannot be a school address is wiped on
+       sight and is never sent. */
+    var OK = /^[a-z0-9][a-z0-9._-]{1,39}(@(brophybroncos|brophyprep)\.org)?$/;
     function address() {
       var v = ia.value.trim().toLowerCase().replace(/\s+/g, '');
-      if (v && v.indexOf('@') < 0) v += '@' + DOMAIN;
+      if (!OK.test(v)) return '';
+      if (v.indexOf('@') < 0) v += '@' + DOMAIN;
       return v;
     }
+    function scrub() {
+      var v = ia.value.trim();
+      if (v.length > 40 && (v.indexOf('@') < 0 || v.length > 70 || !OK.test(v.toLowerCase()))) ia.value = '';
+    }
+    ['input', 'change', 'focus', 'blur'].forEach(function (ev) { ia.addEventListener(ev, scrub); });
+    [300, 1200, 3000].forEach(function (ms) { setTimeout(scrub, ms); });
     function cool(sec) {
       clearInterval(tick);
       var left = Math.max(1, Math.min(120, Math.round(sec) || 60));
@@ -161,7 +173,7 @@
     function doSend() {
       if (step === 'email') {
         addr = address();
-        if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(addr)) { msg.className = 'fa-msg'; msg.textContent = 'Type your school email.'; ia.focus(); return; }
+        if (!addr) { msg.className = 'fa-msg'; msg.textContent = 'Type your school email (it ends in @' + DOMAIN + ').'; ia.focus(); return; }
       }
       send.disabled = true; again.disabled = true;
       msg.className = 'fa-msg fa-busy'; msg.textContent = 'Sending…';
