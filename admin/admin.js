@@ -1152,7 +1152,7 @@
   function rosterError(e) {
     var p = e.body && e.body.pilot;
     switch (e.code) {
-      case 'slug-change': return 'That is a different name. Have them join under the new name, then use Same person as.';
+      case 'slug-change': return 'That changes who it is, so it cannot be a rename. Add the new name under Aliases first and then rename, or add the new name as a pilot and use Same person as.';
       case 'taken': return 'Already on the roster' + (p && p.name ? ' as ' + p.name : '') + '.';
       case 'removed': return 'A removed pilot has that name. Show removed and restore them instead.';
       case 'bad-name': return 'That name will not work: 2 to 28 characters, no quotes or < > &.';
@@ -1406,7 +1406,7 @@
         var big = document.createElement('span'); big.className = 'pincode'; big.textContent = AU.code.code.replace(/^(\d{3})(\d{3})$/, '$1 $2');
         var ex = document.createElement('span'); ex.className = 'small rsay';
         ex.textContent = 'For ' + p.name + ', once, until ' + new Date(AU.code.exp).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) +
-          '. They type it on the site with a username and PIN they pick.';
+          '. PIN sign-in is not on the website any more: use School email or Link account instead.';
         sub.appendChild(big); sub.appendChild(ex);
       }
     } else if (RS.mode === 'link') {
