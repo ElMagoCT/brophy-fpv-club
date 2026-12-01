@@ -57,6 +57,7 @@
       p = window.Roster ? Roster.canon(who) : (typeof who === 'string' ? { name: who.trim(), slug: slug(who) } : { name: who.name, slug: who.slug || slug(who.name) });
       if (p && window.Roster) try { Roster.adopt(p); } catch (e) {}
     }
+    if (p && window.FPV && FPV.isShared && FPV.isShared() && FPV.auth()) p.shared = true;
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
     close();
     draw();
@@ -182,7 +183,10 @@
      device's name in step with the roster's spelling */
   function follow() {
     var p = get(), c = p && window.Roster && Roster.entry(p);
-    if (c && (c.name !== p.name || c.slug !== p.slug)) { set({ name: c.name, slug: c.slug }); return true; }
+    if (c && (c.name !== p.name || c.slug !== p.slug)) {
+      if (window.FPV && FPV.setPilot) FPV.setPilot({ name: c.name, slug: c.slug });   /* the token says the same (2026-12-01) */
+      set({ name: c.name, slug: c.slug }); return true;
+    }
     return false;
   }
   document.addEventListener('auth:change', function () { draw(); });

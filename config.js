@@ -29,7 +29,7 @@
       if (dev && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(dev)) API = dev;
     }
   } catch (e) {}
-  var AKEY = 'fpv.auth.v1', OKEY = 'fpv.outbox.v1';
+  var AKEY = 'fpv.auth.v1', OKEY = 'fpv.outbox.v1', BEAT = 'fpv.shared.beat.v1';
   var cfgP = null, cfgNow = null, waiting = {};
 
   window.FPV = {
@@ -40,7 +40,7 @@
     JOIN_URL: 'https://elmagoct.github.io/brophy-fpv-club/join/',
     post: post,
     authCfg: authCfg,
-    auth: auth, setAuth: setAuth, signedOut: signedOut,
+    auth: auth, setAuth: setAuth, signedOut: signedOut, setPilot: setPilot, isShared: function () { return shared(); },
     ui: ui, flush: flush, cancelled: cancelled,
     outbox: function () { return box(); }
   };
@@ -50,7 +50,7 @@
     if (!cfgP) cfgP = fetch(API + '/api/auth/config', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && (j.mode === 'optional' || j.mode === 'required') ? j : { mode: 'off', google: null, pin: false }; })
-      .catch(function () { return { mode: 'off', google: null, pin: false }; })
+      .catch(function () { return { mode: 'off', google: null, pin: false, down: true }; })
       .then(function (c) { cfgNow = c; return c; });
     return cfgP;
   }
@@ -65,9 +65,19 @@
     var v = JSON.stringify({ token: res.token, exp: res.exp || 0, pilot: res.pilot || null });
     try { (shared ? sessionStorage : localStorage).setItem(AKEY, v); } catch (e) {}
     var b = box(); if (b.length) saveBox(b); /* moves the outbox to match */
+    pulse();
+  }
+  /* the roster spells the pilot newer (rename, or a merge into another entry): the saved
+     sign-in shows the same pilot, so config.js and site.js agree on every load (review
+     2026-12-01: they used to flip fs.pilot.v1 back and forth, and Clearance reloads on that) */
+  function setPilot(p) {
+    if (!p || !p.slug) return;
+    [sessionStorage, localStorage].forEach(function (st) {
+      try { var v = read(st); if (v) { v.pilot = { slug: p.slug, name: p.name }; st.setItem(AKEY, JSON.stringify(v)); } } catch (e) {}
+    });
   }
   /* sign-out: the next pilot on this computer must not send these */
-  function signedOut() { setAuth(null); clearBox(); cancelled(); }
+  function signedOut() { setAuth(null); clearBox(); cancelled(); try { localStorage.removeItem(BEAT); } catch (e) {} }
 
   /* auth.js (the sign-in UI) is loaded only when it is needed */
   var uiP = null;
@@ -179,13 +189,30 @@
   /* 2026-12-01 (Micah): nobody picks a profile any more; you sign in (Google or a code at
      the school email). fs.pilot.v1, which every page reads, follows the token: set to the
      signed-in pilot, and cleared when there is no token, so a pick saved before this
-     change is gone on the first load. Slug only: the roster may spell the name newer. */
+     change is gone on the first load. Slug only: the roster may spell the name newer.
+     A "Shared computer" sign-in keeps its token in ONE tab (sessionStorage) while
+     fs.pilot.v1 is shared by all tabs: that tab beats every 30 s (BEAT), and a tab
+     without a token leaves a shared pick alone while the beat is fresh, so opening a
+     second tab does not sign the first one out; once the browser is closed the beat
+     goes stale and the next load clears it. Writes from a tab with no token are refused
+     by the API (mode required) and open the sign-in sheet. */
+  function pulse() { try { if (shared() && auth()) localStorage.setItem(BEAT, String(Date.now())); } catch (e) {} }
+  setInterval(pulse, 30000);
   (function follow() {
-    var a = auth(), cur = null;
+    var a = auth(), cur = null, sh = shared();
     try { cur = JSON.parse(localStorage.getItem('fs.pilot.v1') || 'null'); } catch (e) {}
     try {
-      if (a && a.pilot && a.pilot.slug) { if (!cur || cur.slug !== a.pilot.slug) localStorage.setItem('fs.pilot.v1', JSON.stringify({ name: a.pilot.name, slug: a.pilot.slug })); }
-      else if (cur) localStorage.removeItem('fs.pilot.v1');
+      if (a && a.pilot && a.pilot.slug) {
+        if (!cur || cur.slug !== a.pilot.slug || !!cur.shared !== sh) {
+          var v = { name: (cur && cur.slug === a.pilot.slug && cur.name) || a.pilot.name, slug: a.pilot.slug };
+          if (sh) v.shared = true;
+          localStorage.setItem('fs.pilot.v1', JSON.stringify(v));
+        }
+        pulse();
+      } else if (cur) {
+        var beat = +localStorage.getItem(BEAT) || 0;
+        if (!(cur.shared && Date.now() - beat < 90000)) localStorage.removeItem('fs.pilot.v1');
+      }
     } catch (e) {}
   })();
 })();

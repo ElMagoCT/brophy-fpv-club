@@ -235,7 +235,7 @@
     cur = { close: close };
     function finish() { done = true; close(true); if (opt.onDone) try { opt.onDone(F.auth()); } catch (e) {} }
     F.authCfg().then(function (cfg) {
-      if (!cfg || cfg.mode === 'off' || !(cfg.google || cfg.email)) { g.hidden = true; msg.textContent = WORDS['login-off']; return; }
+      if (!cfg || cfg.mode === 'off' || !(cfg.google || cfg.email)) { g.hidden = true; msg.textContent = cfg && cfg.down ? WORDS.net : WORDS['login-off']; return; }
       var mail = null;
       if (cfg.email) { mailBox.hidden = false; mail = emailCode(mailBox, function () { return cb.checked; }, finish); }
       if (!cfg.google) { g.hidden = true; if (mail) mail.focus(); return; }
