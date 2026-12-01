@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796139010023,
-    "generatedIso":  "2026-12-01T08:30:10-07:00",
+    "generated":  1796139880763,
+    "generatedIso":  "2026-12-01T08:44:41-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  643031752,
-                   "pilots":  51,
-                   "activePilots7":  9,
+                   "clubMs":  625855547,
+                   "pilots":  49,
+                   "activePilots7":  8,
                    "clubWeekMs":  7060163,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  475370161.80709863,
-                                    "microdrones":  165470622.99380022,
+                                    "liftoff":  458573529.80709863,
+                                    "microdrones":  165091049.72780025,
                                     "skydive":  854755.44699993171,
                                     "fpvlabs":  479174.44610003708,
                                     "picasim":  857036.99810002092
@@ -58,7 +58,7 @@
     "pilots":  [
                    {
                        "name":  "Josiah T.",
-                       "slug":  "",
+                       "slug":  "josiah-t",
                        "totalMs":  74027470,
                        "weekMs":  761469,
                        "perSimMs":  {
@@ -68,7 +68,7 @@
                                         "fpvlabs":  62030,
                                         "picasim":  0
                                     },
-                       "gsPct":  18,
+                       "gsPct":  15,
                        "gsLessons":  9,
                        "lastSeen":  1796062673281,
                        "badges":  [
@@ -98,7 +98,7 @@
                    },
                    {
                        "name":  "Micah T.",
-                       "slug":  "",
+                       "slug":  "micah-t",
                        "totalMs":  60007714,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -108,7 +108,7 @@
                                         "fpvlabs":  254749,
                                         "picasim":  760076
                                     },
-                       "gsPct":  41,
+                       "gsPct":  34,
                        "gsLessons":  26,
                        "lastSeen":  1794588084408,
                        "badges":  [
@@ -143,7 +143,7 @@
                    },
                    {
                        "name":  "Cyrus G.",
-                       "slug":  "",
+                       "slug":  "cyrus-g",
                        "totalMs":  46515432,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -163,7 +163,7 @@
                    },
                    {
                        "name":  "Bode K.",
-                       "slug":  "",
+                       "slug":  "bode-k",
                        "totalMs":  38210553,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -173,7 +173,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  33137
                                     },
-                       "gsPct":  27,
+                       "gsPct":  23,
                        "gsLessons":  21,
                        "lastSeen":  1794588013758,
                        "badges":  [
@@ -187,7 +187,7 @@
                    },
                    {
                        "name":  "Jameson S.",
-                       "slug":  "",
+                       "slug":  "jameson-s",
                        "totalMs":  37916638,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -197,7 +197,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  9793
                                     },
-                       "gsPct":  100,
+                       "gsPct":  82,
                        "gsLessons":  51,
                        "lastSeen":  1795204210480,
                        "badges":  [
@@ -215,7 +215,7 @@
                    },
                    {
                        "name":  "Bruno A.",
-                       "slug":  "",
+                       "slug":  "bruno-a",
                        "totalMs":  36545034,
                        "weekMs":  2398169,
                        "perSimMs":  {
@@ -225,7 +225,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  90,
+                       "gsPct":  74,
                        "gsLessons":  46,
                        "lastSeen":  1796136943086,
                        "badges":  [
@@ -242,7 +242,7 @@
                    },
                    {
                        "name":  "Zane R.",
-                       "slug":  "",
+                       "slug":  "zane-r",
                        "totalMs":  36014930,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -252,7 +252,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  84,
+                       "gsPct":  69,
                        "gsLessons":  54,
                        "lastSeen":  1794519109404,
                        "badges":  [
@@ -286,7 +286,7 @@
                    },
                    {
                        "name":  "Bryson E.",
-                       "slug":  "",
+                       "slug":  "bryson-e",
                        "totalMs":  35333326,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -296,7 +296,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  39,
+                       "gsPct":  32,
                        "gsLessons":  20,
                        "lastSeen":  1793903013487,
                        "badges":  [
@@ -311,8 +311,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "henry m",
-                       "slug":  "",
+                       "name":  "Henry M.",
+                       "slug":  "henry-m",
                        "totalMs":  34946139,
                        "weekMs":  2940152,
                        "perSimMs":  {
@@ -332,7 +332,7 @@
                    },
                    {
                        "name":  "Aeson T.",
-                       "slug":  "",
+                       "slug":  "aeson-t",
                        "totalMs":  30689429,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -342,8 +342,8 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  35,
-                       "gsLessons":  18,
+                       "gsPct":  31,
+                       "gsLessons":  19,
                        "lastSeen":  1795532107866,
                        "badges":  [
                                       "proficient-flight",
@@ -359,7 +359,7 @@
                    },
                    {
                        "name":  "Henry P.",
-                       "slug":  "",
+                       "slug":  "henry-p",
                        "totalMs":  24449695,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -379,7 +379,7 @@
                    },
                    {
                        "name":  "Colton O.",
-                       "slug":  "",
+                       "slug":  "colton-o",
                        "totalMs":  23664610,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -389,7 +389,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  8,
+                       "gsPct":  6,
                        "gsLessons":  4,
                        "lastSeen":  1793903019759,
                        "badges":  [
@@ -400,7 +400,7 @@
                    },
                    {
                        "name":  "Marco F.",
-                       "slug":  "",
+                       "slug":  "marco-f",
                        "totalMs":  23178639,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -442,8 +442,8 @@
                        "tier":  2
                    },
                    {
-                       "name":  "Micah T",
-                       "slug":  "",
+                       "name":  "Micah T.",
+                       "slug":  "micah-t",
                        "totalMs":  13109129,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -462,28 +462,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "AYAan",
-                       "slug":  "",
-                       "totalMs":  11627650,
-                       "weekMs":  0,
-                       "perSimMs":  {
-                                        "liftoff":  11248077,
-                                        "microdrones":  379573,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1793919600565,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
                        "name":  "Asher B.",
-                       "slug":  "",
+                       "slug":  "asher-b",
                        "totalMs":  11436921,
                        "weekMs":  960373,
                        "perSimMs":  {
@@ -503,7 +483,7 @@
                    },
                    {
                        "name":  "Loic B.",
-                       "slug":  "",
+                       "slug":  "loic-b",
                        "totalMs":  10416345,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -523,7 +503,7 @@
                    },
                    {
                        "name":  "Ben H.",
-                       "slug":  "",
+                       "slug":  "ben-h",
                        "totalMs":  10340794,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -533,7 +513,7 @@
                                         "fpvlabs":  60579,
                                         "picasim":  0
                                     },
-                       "gsPct":  4,
+                       "gsPct":  3,
                        "gsLessons":  2,
                        "lastSeen":  1793036876094,
                        "badges":  [
@@ -568,7 +548,7 @@
                    },
                    {
                        "name":  "Grayson",
-                       "slug":  "",
+                       "slug":  "grayson",
                        "totalMs":  9242794,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -588,7 +568,7 @@
                    },
                    {
                        "name":  "Mr. Lewkowitz",
-                       "slug":  "",
+                       "slug":  "mr-lewkowitz",
                        "totalMs":  8475523,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -607,8 +587,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Carter.B",
-                       "slug":  "",
+                       "name":  "Carter B.",
+                       "slug":  "carter-b",
                        "totalMs":  8150085,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -618,7 +598,7 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  27,
+                       "gsPct":  23,
                        "gsLessons":  14,
                        "lastSeen":  1795039979153,
                        "badges":  [
@@ -631,8 +611,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Ari. K",
-                       "slug":  "",
+                       "name":  "Ari K.",
+                       "slug":  "ari-k",
                        "totalMs":  6900960,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -651,8 +631,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Danny G",
-                       "slug":  "",
+                       "name":  "Danny G.",
+                       "slug":  "danny-g",
                        "totalMs":  5710351,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -671,28 +651,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "john doe",
-                       "slug":  "",
-                       "totalMs":  5548555,
-                       "weekMs":  0,
-                       "perSimMs":  {
-                                        "liftoff":  5548555,
-                                        "microdrones":  0,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1795581827101,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
                        "name":  "Miles H.",
-                       "slug":  "",
+                       "slug":  "miles-h",
                        "totalMs":  5447541,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -711,8 +671,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "carson",
-                       "slug":  "",
+                       "name":  "Carson B.",
+                       "slug":  "carson",
                        "totalMs":  5015962,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -732,7 +692,7 @@
                    },
                    {
                        "name":  "Sawyer M.",
-                       "slug":  "",
+                       "slug":  "sawyer-m",
                        "totalMs":  3538136,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -742,17 +702,18 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  0,
-                       "gsLessons":  0,
+                       "gsPct":  6,
+                       "gsLessons":  4,
                        "lastSeen":  1792518568287,
                        "badges":  [
-
+                                      "safe-flight",
+                                      "faa-trust"
                                   ],
                        "tier":  0
                    },
                    {
-                       "name":  "Aaron D",
-                       "slug":  "",
+                       "name":  "Aaron D.",
+                       "slug":  "aaron-d",
                        "totalMs":  3330950,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -772,7 +733,7 @@
                    },
                    {
                        "name":  "Aled L.",
-                       "slug":  "",
+                       "slug":  "aled-l",
                        "totalMs":  2940919,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -792,7 +753,7 @@
                    },
                    {
                        "name":  "Oscar S.",
-                       "slug":  "",
+                       "slug":  "oscar-s",
                        "totalMs":  2561753,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -812,7 +773,7 @@
                    },
                    {
                        "name":  "Will G.",
-                       "slug":  "",
+                       "slug":  "will-g",
                        "totalMs":  1919510,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -832,7 +793,7 @@
                    },
                    {
                        "name":  "Kellan K.",
-                       "slug":  "",
+                       "slug":  "kellan-k",
                        "totalMs":  1901490,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -851,8 +812,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Benny T",
-                       "slug":  "",
+                       "name":  "Benny T.",
+                       "slug":  "benny-t",
                        "totalMs":  1525652,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -872,7 +833,7 @@
                    },
                    {
                        "name":  "Max F.",
-                       "slug":  "",
+                       "slug":  "max-f",
                        "totalMs":  1450260,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -892,7 +853,7 @@
                    },
                    {
                        "name":  "Bo W.",
-                       "slug":  "",
+                       "slug":  "bo-w",
                        "totalMs":  1331441,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -911,8 +872,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Kevin M",
-                       "slug":  "",
+                       "name":  "Kevin M.",
+                       "slug":  "kevin-m",
                        "totalMs":  1319536,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -932,7 +893,7 @@
                    },
                    {
                        "name":  "Brandon M.",
-                       "slug":  "",
+                       "slug":  "brandon-m",
                        "totalMs":  1290601,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -951,8 +912,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Graham S",
-                       "slug":  "",
+                       "name":  "Graham S.",
+                       "slug":  "graham-s",
                        "totalMs":  1117376,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -971,8 +932,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "loic b",
-                       "slug":  "",
+                       "name":  "Loic B.",
+                       "slug":  "loic-b",
                        "totalMs":  855216,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -992,7 +953,7 @@
                    },
                    {
                        "name":  "Mr. Reasy",
-                       "slug":  "",
+                       "slug":  "mr-reasy",
                        "totalMs":  813065,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1012,7 +973,7 @@
                    },
                    {
                        "name":  "Diego O.",
-                       "slug":  "",
+                       "slug":  "diego-o",
                        "totalMs":  746932,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1032,7 +993,7 @@
                    },
                    {
                        "name":  "Timmy T.",
-                       "slug":  "",
+                       "slug":  "timmy-t",
                        "totalMs":  639346,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1052,7 +1013,7 @@
                    },
                    {
                        "name":  "Jack D.",
-                       "slug":  "",
+                       "slug":  "jack-d",
                        "totalMs":  579146,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1071,8 +1032,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Ryan M",
-                       "slug":  "",
+                       "name":  "Ryan M.",
+                       "slug":  "ryan-m",
                        "totalMs":  421314,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1082,17 +1043,20 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  0,
-                       "gsLessons":  0,
+                       "gsPct":  50,
+                       "gsLessons":  31,
                        "lastSeen":  1795126847345,
                        "badges":  [
-
+                                      "battery-care",
+                                      "electrical-components",
+                                      "radio-protocol",
+                                      "spotter"
                                   ],
                        "tier":  0
                    },
                    {
                        "name":  "Leo T.",
-                       "slug":  "",
+                       "slug":  "leo-t",
                        "totalMs":  411862,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1112,7 +1076,7 @@
                    },
                    {
                        "name":  "Marco E.",
-                       "slug":  "",
+                       "slug":  "marco-e",
                        "totalMs":  377211,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1132,7 +1096,7 @@
                    },
                    {
                        "name":  "Jaxson C.",
-                       "slug":  "",
+                       "slug":  "jaxson-c",
                        "totalMs":  352792,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1152,7 +1116,7 @@
                    },
                    {
                        "name":  "Mr. Burr",
-                       "slug":  "",
+                       "slug":  "mr-burr",
                        "totalMs":  275229,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1172,7 +1136,7 @@
                    },
                    {
                        "name":  "Jack R.",
-                       "slug":  "",
+                       "slug":  "jack-r",
                        "totalMs":  148147,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1191,8 +1155,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Sklyer G.",
-                       "slug":  "",
+                       "name":  "Skyler G.",
+                       "slug":  "sklyer-g",
                        "totalMs":  132708,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1211,8 +1175,8 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Eli M",
-                       "slug":  "",
+                       "name":  "Eli M.",
+                       "slug":  "eli-m",
                        "totalMs":  128941,
                        "weekMs":  0,
                        "perSimMs":  {
@@ -1225,6 +1189,47 @@
                        "gsPct":  0,
                        "gsLessons":  0,
                        "lastSeen":  1792619069773,
+                       "badges":  [
+
+                                  ],
+                       "tier":  0
+                   },
+                   {
+                       "name":  "Test Pilot",
+                       "slug":  "test-pilot",
+                       "totalMs":  0,
+                       "weekMs":  0,
+                       "perSimMs":  {
+                                        "liftoff":  0,
+                                        "microdrones":  0,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0
+                                    },
+                       "gsPct":  3,
+                       "gsLessons":  2,
+                       "lastSeen":  0,
+                       "badges":  [
+                                      "safe-flight",
+                                      "battery-care"
+                                  ],
+                       "tier":  0
+                   },
+                   {
+                       "name":  "Testing T.",
+                       "slug":  "testing-t",
+                       "totalMs":  0,
+                       "weekMs":  0,
+                       "perSimMs":  {
+                                        "liftoff":  0,
+                                        "microdrones":  0,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0
+                                    },
+                       "gsPct":  0,
+                       "gsLessons":  0,
+                       "lastSeen":  0,
                        "badges":  [
 
                                   ],
