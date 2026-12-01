@@ -119,7 +119,9 @@
     var sentTo = el('p', 'fa-sent'); sentTo.hidden = true;
     var wc = el('label', 'fa-f'), i = document.createElement('input');
     wc.appendChild(el('span', null, 'Code from your email'));
-    i.id = 'faEcode'; i.type = 'text'; i.maxLength = 6; i.placeholder = '6 digits';
+    /* 20, not 6 (review 2026-12-01): the browser cuts a paste to maxLength before the
+       input handler keeps the digits, so ' 123456' lost its last digit */
+    i.id = 'faEcode'; i.type = 'text'; i.maxLength = 20; i.placeholder = '6 digits';
     i.setAttribute('inputmode', 'numeric'); i.setAttribute('pattern', '[0-9]*'); i.setAttribute('autocomplete', 'one-time-code');
     wc.appendChild(i); wc.hidden = true;
     var go = el('button', 'fa-go', 'Sign in'); go.type = 'submit'; go.hidden = true;
@@ -133,17 +135,23 @@
     /* Only a school address (or the bare username) ever leaves this page. A browser's
        password manager can drop a saved secret into this field (seen 2026-12-01: a token
        autofilled on the live site); a value that cannot be a school address is wiped on
-       sight and is never sent. */
-    var OK = /^[a-z0-9][a-z0-9._-]{1,39}(@(brophybroncos|brophyprep)\.org)?$/;
+       sight and is never sent.
+       OK mirrors the API's mailUser (review 2026-12-01): a username of 2 to 40, or a
+       brophyprep.org address whose part before the @ is 1 to 29 (the API makes it
+       '<that>.brophyprep', which must be a username too). */
+    var OK = /^([a-z0-9][a-z0-9._-]{1,39}(@brophybroncos\.org)?|[a-z0-9][a-z0-9._-]{0,28}@brophyprep\.org)$/;
     function address() {
       var v = ia.value.trim().toLowerCase().replace(/\s+/g, '');
       if (!OK.test(v)) return '';
       if (v.indexOf('@') < 0) v += '@' + DOMAIN;
       return v;
     }
+    /* wipe only what cannot be a school address on its way in (review 2026-12-01: a long
+       address was wiped while it was being typed, once it passed 40 characters). A school
+       address is at most 40 + '@brophybroncos.org'; ordinary typing is never wiped. */
     function scrub() {
-      var v = ia.value.trim();
-      if (v.length > 40 && (v.indexOf('@') < 0 || v.length > 70 || !OK.test(v.toLowerCase()))) ia.value = '';
+      var v = ia.value.trim(), at = v.indexOf('@');
+      if (v.length > 70 || (at < 0 && v.length > 40) || at > 40) ia.value = '';
     }
     ['input', 'change', 'focus', 'blur'].forEach(function (ev) { ia.addEventListener(ev, scrub); });
     [300, 1200, 3000].forEach(function (ms) { setTimeout(scrub, ms); });
@@ -233,9 +241,13 @@
     wrap.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
     wrap.addEventListener('close', function () { close(); });   /* closed by the browser itself (no cancel without a user gesture) */
     try { wrap.showModal(); } catch (e) { wrap.setAttribute('open', ''); }
-    var done = false;
+    var done = false, shut = false;
+    /* close() before remove() (review 2026-12-01): the dialog's own close steps put focus
+       back where it was. The 'close' event that follows finds the sheet gone (no-op). */
     function close(quiet) {
-      if (!wrap.isConnected) return;
+      if (shut || !wrap.isConnected) return;
+      shut = true;
+      try { wrap.close(); } catch (e) {}
       wrap.remove(); cur = null; document.removeEventListener('keydown', esc);
       if (!done && !quiet) F.cancelled();
     }
@@ -243,7 +255,11 @@
     function esc(e) { if (e.key === 'Escape' && !modal()) close(); }
     document.addEventListener('keydown', esc);
     x.onclick = function () { close(); };
-    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    /* the backdrop closes it only when the press started there too: a drag-select that
+       ends outside the card is not a backdrop click (review 2026-12-01) */
+    var downOn = null;
+    wrap.addEventListener('pointerdown', function (e) { downOn = e.target; });
+    wrap.addEventListener('click', function (e) { var d = downOn; downOn = null; if (e.target === wrap && d === wrap) close(); });
     cur = { close: close };
     function finish() { done = true; close(true); if (opt.onDone) try { opt.onDone(F.auth()); } catch (e) {} }
     F.authCfg().then(function (cfg) {
