@@ -36,9 +36,13 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   every 30 s so other tabs leave its pick alone. One signed-in pilot per browser (review
   2026-12-01): every sign-in/out writes `fpv.auth.who.v1` {slug or null, at}; a tab drops its
   own sessionStorage token (and outbox) when that stamp is newer and names someone else or
-  nobody (`reconcile`, at load and on `storage`), and `FPV.auth()` is the newer of the
-  sessionStorage and localStorage tokens (`at`). A tab without a token of its own says "Signed
-  in on another tab"; its Sign out signs that tab out too. `FPV.post` sends `X-Pilot-Token`
+  nobody, or when a localStorage token for someone else sits beside it (always the newer one:
+  a browser signed in two ways before the change has no stamp). That is `reconcile`, at load
+  and on `storage`; it settles callers waiting on the dropped writes and closes an open sheet
+  (`FPVAuth.close`), and `flush()` settles any waiting caller whose write is gone (another
+  tab sent it). `FPV.auth()` is the newer of the sessionStorage and localStorage tokens (`at`).
+  A tab without a token of its own says "Signed in on another tab"; its Sign out signs that
+  tab out too. `FPV.post` sends `X-Pilot-Token`
   whenever there is a token; `FPV.authCfg()` counts only a 2xx JSON with a mode, a failure is
   `{down:true}` and is read again next call. Join = the sign-in gate first, always (mode off
   or a failed config read show the reason there, the read failure with Try again): Google

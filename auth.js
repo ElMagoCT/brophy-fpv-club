@@ -296,5 +296,9 @@
      old cached page that still calls it gets a harmless answer. */
   function confirm() { return Promise.resolve(null); }
 
-  window.FPVAuth = { google: googleBtn, call: call, signedIn: signedIn, signOut: signOut, email: emailCode, sheet: sheet, confirm: confirm, say: say, words: WORDS };
+  /* close the open sheet, if any, without settling callers (config.js reconcile has
+     already done that when another tab's sign-in dropped this tab's token, 2026-12-01) */
+  function closeSheet() { if (cur) cur.close(true); }
+
+  window.FPVAuth = { google: googleBtn, call: call, signedIn: signedIn, signOut: signOut, email: emailCode, sheet: sheet, close: closeSheet, confirm: confirm, say: say, words: WORDS };
 })();

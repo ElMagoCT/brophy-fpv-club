@@ -82,11 +82,16 @@ themselves on `/join/` (the QR on the sims points there), which posts
   - One signed-in pilot per browser (2026-12-01): every sign-in and sign-out
     writes `fpv.auth.who.v1` = `{slug or null, at}`. A tab whose own
     sessionStorage token is older than that and for someone else (or a
-    sign-out) drops it and its outbox, and `FPV.auth()` is the newer of the
+    sign-out) drops it and its outbox. So does a tab whose sessionStorage
+    token sits next to a localStorage token for someone else: that one is
+    always the newer (this also untangles a browser signed in two ways before
+    the stamp existed). Callers waiting on the dropped writes get their
+    refusal and an open sign-in sheet closes. `FPV.auth()` is the newer of the
     tab's sessionStorage token and the localStorage one.
   - A `401 login` / `403 not-you` on a pilot write keeps the write in
     `fpv.outbox.v1` (kept a week), opens the sign-in sheet and sends it after
-    sign-in; the caller's promise gets that answer.
+    sign-in; the caller's promise gets that answer. A caller whose write is
+    gone by then (another tab's sign-in sent it) gets its refusal instead.
   - The site-bar button says Sign in, or opens the profile panel with Signed in
     + Sign out. A tab with no token of its own that shows another tab's "Shared
     computer" pilot says "Signed in on another tab"; its Sign out signs that

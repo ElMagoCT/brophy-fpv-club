@@ -17,7 +17,8 @@
      X-Pilot-Token whenever there is a token (the API ignores it with the mode off).
    - One signed-in pilot per browser (review 2026-12-01): every sign-in and sign-out
      stamps localStorage fpv.auth.who.v1 = {slug or null, at}, and a tab whose own
-     sessionStorage token is older and for someone else drops it (reconcile below).
+     sessionStorage token is older and for someone else drops it (reconcile below), as
+     it does when a localStorage token for someone else sits next to it.
    - A 401 login / 403 not-you on a pilot write keeps the write in the outbox
      (fpv.outbox.v1; sessionStorage on a shared computer; cleared on sign-out), opens the sign-in sheet (auth.js, injected
      then), and the caller's promise waits: after sign-in the write is sent
@@ -191,6 +192,11 @@
     var items = box(); for (var k in mem) items.push(mem[k]);
     function drop(id) { saveBox(box().filter(function (x) { return x.id !== id; })); delete mem[id]; }
     function settle(id, fn) { var ws = waiting[id] || []; delete waiting[id]; ws.forEach(fn); }
+    /* a caller whose write is no longer kept here (another tab's sign-in sent it, or this
+       tab's token was dropped with its outbox) gets its refusal now: there is nothing left
+       to send for it, and it must not sit at "Saving..." (review 2026-12-01) */
+    var have = {}; items.forEach(function (it) { have[it.id] = true; });
+    Object.keys(waiting).forEach(function (id) { if (!have[id]) settle(id, function (w) { w.ok(w.r); }); });
     return items.reduce(function (p, it) {
       return p.then(function () {
         return send(it.path, it.body, false, true).then(function (r) {
@@ -225,19 +231,36 @@
      Clearance tabs reloaded each other forever; and a Sign out in a tab with no token left
      the token tab signed in. Now there is one signed-in pilot per browser: WHO says who
      signed in or out last, and a tab whose own sessionStorage token is older than that and
-     for someone else (or for nobody: a sign-out) drops it with its outbox. fs.pilot.v1 is
+     for someone else (or for nobody: a sign-out) drops it with its outbox, and so does a
+     tab with a localStorage token for someone else beside its own (that one is always the
+     newer). Callers waiting on the dropped writes get their refusal. fs.pilot.v1 is
      rewritten only when the slug differs. */
   function pulse() { try { if (shared() && auth()) localStorage.setItem(BEAT, String(Date.now())); } catch (e) {} }
   setInterval(pulse, 30000);
   function reconcile() {
-    var s = null, w = null;
+    var s = null, w = null, l = null;
     try { s = JSON.parse(sessionStorage.getItem(AKEY) || 'null'); } catch (e) {}
+    if (!s) return false;
     try { w = JSON.parse(localStorage.getItem(WHO) || 'null'); } catch (e) {}
-    if (!s || !w || !((w.at || 0) > (s.at || 0))) return false;
-    if (w.slug && s.pilot && s.pilot.slug === w.slug) return false;
+    try { l = read(localStorage); } catch (e) {}
+    var me = (s.pilot && s.pilot.slug) || null;
+    /* WHO is newer than this tab's token and names someone else, or nobody (a sign-out) */
+    var byWho = !!w && (w.at || 0) > (s.at || 0) && !(w.slug && w.slug === me);
+    /* review 2026-12-01: a browser signed in two ways before this change has no WHO and no
+       `at`, so the check above never fired and mine() kept this tab's token on the tie: two
+       Clearance tabs went on reloading each other after the deploy. setAuth always clears
+       localStorage, so a localStorage token next to this tab's is the newer one; when it is
+       someone else's, it wins here too. */
+    var byLocal = !!l && ((l.pilot && l.pilot.slug) || null) !== me;
+    if (!byWho && !byLocal) return false;
     try { sessionStorage.removeItem(AKEY); } catch (e) {}
     try { sessionStorage.removeItem(OKEY); } catch (e) {}
     mem = {};
+    /* review 2026-12-01: a caller waiting on a sign-in had its write dropped just now, so
+       nothing would ever settle it; it gets its refusal, as on a sign-out, and a sheet still
+       open for it closes (the page redraws on the auth:change that follows) */
+    cancelled();
+    try { var A = window.FPVAuth; if (A && A.close) A.close(); } catch (e) {}
     return true;
   }
   reconcile();
