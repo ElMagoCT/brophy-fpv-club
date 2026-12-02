@@ -628,7 +628,7 @@ function actions(b, s) {
 }
 /* the one line a badge truly needs on its card */
 function oneLine(b) {
-  if (b.record) return '<div class="one">Sign in on a sim, pick <b>Liftoff</b>, tap <b>Record flight</b>. One recording a day.</div>';
+  if (b.record) return '<div class="one">On a sim, tap <b>Record flight</b> on Liftoff or Liftoff: Micro Drones, then <b>REC</b> in the menu at the bottom of the screen. Two recordings a day.</div>';
   return '';
 }
 function statusLine(b, s) {
@@ -765,7 +765,8 @@ function instrBody(b) {
   /* how it gets approved */
   var how;
   if (s.earned) how = 'Done: this badge is yours.';
-  else if (b.record) how = 'Record it on a sim: sign in, pick Liftoff, tap Record flight. A mentor passes the clip and it shows here within a minute.';
+  else if (b.record) how = 'Record it on a sim: sign in, tap Record flight on Liftoff or Liftoff: Micro Drones, then REC in the menu at the bottom of the screen. A mentor passes the clip and it shows here within a minute.';
+  else if (b.pdf) how = 'Submit a photo or PDF of the certificate and a mentor checks it. A pass shows here within a minute.';
   else if (b.type === 'bench') how = 'Submit a photo of your work and a mentor checks it. A pass shows here within a minute.';
   else if (b.drive) how = 'Submit your clip\'s Google Drive link; a mentor watches it and signs it off.';
   else how = ((b.minTier != null || b.minHours) && s.detail ? s.detail + '. ' : '') + 'A mentor who holds this badge watches you, then signs it off.';
@@ -1081,7 +1082,10 @@ function camOpen(badgeId) {
   if (!pilot) { SiteNav.open(); return; }
   var b = FS.BADGES.filter(function (x) { return x.id === badgeId; })[0]; if (!b) return;
   cam.badge = b; cam.data = null;
-  $('camTitle').textContent = 'Photo for ' + b.name; $('camNote').value = ''; $('camMsg').textContent = '';
+  /* 2026-12-01: a pdf badge (Part 107) takes a photo or a PDF, like TRUST on Flight Clearance */
+  $('camFile').accept = b.pdf ? 'image/*,application/pdf,.pdf' : 'image/*';
+  if (b.pdf) $('camFile').removeAttribute('capture'); else $('camFile').setAttribute('capture', 'environment');
+  $('camTitle').textContent = b.pdf ? 'Your ' + b.name + ' certificate (photo or PDF)' : 'Photo for ' + b.name; $('camNote').value = ''; $('camMsg').textContent = '';
   $('cam').classList.add('open');
   camLive();
 }
@@ -1123,6 +1127,17 @@ $('camShoot').onclick = function () {
 $('camPick').onclick = function () { $('camFile').click(); };
 $('camFile').onchange = function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  if (cam.badge && cam.badge.pdf && (/pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name || ''))) {   /* the same limit as Flight Clearance's */
+    if (f.size > 1400000) { $('camMsg').textContent = 'That PDF is too big (over 1.4 MB) - a photo of it works too.'; return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      cam.data = String(fr.result).replace(/^data:[^;]*;/, 'data:application/pdf;'); camStop();
+      $('camView').textContent = 'PDF ready to send.';
+      camShow(['camSend', 'camRetake']); $('camMsg').textContent = 'Happy with it? Submit it for review.';
+    };
+    fr.onerror = function () { $('camMsg').textContent = 'Could not read that PDF.'; };
+    fr.readAsDataURL(f); return;
+  }
   var img = new Image(), url = URL.createObjectURL(f);
   img.onload = function () { camUse(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
   img.onerror = function () { $('camMsg').textContent = 'That file is not a photo this browser can read.'; };

@@ -85,8 +85,8 @@
        new WATCH box at the top doesn't shift old ticks onto other boxes
        (fs.progress.v1 and /api/progress `steps` keep their old keys; nothing
        is migrated). New boxes take k 10 and up. FS.tickKey(r, i) reads it.
-   qn: questions per quiz attempt when it is not 10 (FAA Event Exam: 20);
-   must match the quiz lesson's qn in gs-content.js.
+   qn: questions per quiz attempt when it is not 10 (FAA Event Exam: 25 since
+   2026-12-01, was 20); must match the quiz lesson's qn in gs-content.js.
 
    2026-12-01 (Micah): Spotter MOVED to Flight Clearance (tier 'cl', after Safe Flight;
    five parts now). It is NOT a Meteor prerequisite ("Safe Flight is"): the Meteor still
@@ -95,6 +95,15 @@
    Event Pilot's path is five badges.
    Badge ids, quiz ids and earned badges are unchanged; Spotter is no longer counted
    toward a pilot's total, like every clearance part.
+
+   2026-12-01 (Micah, rules): every flight checkride is "2 attempts a day" (ONE_GO, ONE_REC;
+   the club API and the sims allow two recorded flights a day). FAA Event Exam: 25
+   questions, and events and races don't need Part 107 ("for event, it's just a more in
+   depth 25 question quiz"). New bonus badge Part 107 ("submit part 107 license"): a photo
+   or PDF of the certificate (pdf: true), checked by a mentor. Safe Flight's Go / No-Go
+   drill became quiz questions (no longer a resource). Two sim computers in the IC, five
+   simulator programs. Sim Flight is recorded in Liftoff or Liftoff: Micro Drones, in acro
+   mode, smooth and natural.
 
    type: 'knowledge'  video + quiz at 80 %, earned by the kiosk itself
          'bench'      step checklist, a photo submitted here, a mentor reviews it
@@ -114,11 +123,12 @@
    steps:   the checklist a bench badge walks through: 'text', { t, v } or
             { t, v, link } (2026-11-25: link = { t, u, l } shown on the step)
    standard: what the mentor is watching for
+   pdf:     (2026-12-01) the submission may be a PDF as well as a photo (Part 107)
    short:   (2026-11-26) the one line a badge card shows when `do` is too long
             for it; `do` stays the full description (console, posters) */
 (function () {
   var TIERS = [
-    { id: 't0', n: 0, name: 'Simulator',   gear: 'The five FPV sims in the IC',                     color: 'var(--sky)',    gate: 'Checkpoint: Meteor 75 Pro Certification' },
+    { id: 't0', n: 0, name: 'Simulator',   gear: 'Five FPV simulators on the two sim computers in the IC', color: 'var(--sky)',    gate: 'Checkpoint: Meteor 75 Pro Certification' },
     { id: 't1', n: 1, name: 'Meteor 75 Pro Certification',  gear: 'Meteor 75 Pro · sub-250 g',                       color: 'var(--violet)', gate: 'Checkpoint: Pavo 20 Pro Flight · unlocks full-size' },
     { id: 't2', n: 2, name: 'Full-size',   gear: 'Pavo 20 Pro · larger drones at Brophy',          color: 'var(--rust)',   gate: 'Checkpoint: Event Pilot' },
     { id: 't3', n: 3, name: 'Event Pilot', gear: 'Any Tier 2 airframe at a school event, with a spotter', color: 'var(--green)', gate: 'The top' },
@@ -141,10 +151,11 @@
   var DRIVE_HELP = { t: 'Google Drive: share a file with a link', u: 'https://support.google.com/drive/answer/2494822', l: 'how' };
   var PHOTO = 'Take a photo of your work with "Submit a photo" below and a mentor checks it.';
   /* 2026-10-10 (Micah): every flight checkride is judged IN PERSON, all of
-     it in ONE flight, ONE attempt per day. Shown on each flight badge. */
-  var ONE_GO = 'In person with a mentor, everything in one flight, one attempt per day.';
+     it in ONE flight. Shown on each flight badge. 2026-12-01 (Micah): "2
+     attempts a day" (was one). */
+  var ONE_GO = 'In person with a mentor, everything in one flight, two attempts per day.';
   /* 2026-11-25: Sim Flight is recorded on the kiosk instead (record: true). */
-  var ONE_REC = 'Recorded on the kiosk: everything in one minute, one recording a day.';
+  var ONE_REC = 'Recorded on a sim: everything in one minute, two recordings a day.';
   /* 2026-11-25: the first box on every flight and witnessed badge. It ticks
      itself when the quiz is passed; pages word it by FS.reqText (no video
      yet: "Pass the quiz") and give it no link of its own (the card's quiz
@@ -194,13 +205,14 @@
     // part of Flight Clearance now.
     /* 2026-11-25: recorded on the kiosk (record: true), reviewed in the console - no photo, no live checkride */
     { id: 'proficient-flight', quiz: 'gs-fly-quiz', record: true, tier: 't0', track: 'flight', type: 'witnessed', name: 'Sim Flight', est: 'one recorded minute · about 5 h of sim practice first is typical', rule: ONE_REC,
-      do: 'Record one minute in Liftoff on the kiosk: an orbit, a Split-S, three gaps.', short: 'An orbit, a Split-S and three gaps, all in one recorded minute.', why: 'Acro muscle memory where crashes are free.',
-      standard: 'Rate mode, all in one flight.',
+      do: 'Record one minute in Liftoff or Liftoff: Micro Drones on a sim, in acro mode: an orbit, a Split-S, three gaps.', short: 'An orbit, a Split-S and three gaps, all in one recorded minute.', why: 'Acro muscle memory where crashes are free.',
+      /* 2026-12-01 (Micah): Micro Drones too; all three clean, smooth and natural ("jerky won't earn the badge") */
+      standard: 'Acro mode, all in one flight. All three moves clean, and the flying smooth and natural: jerky flying won\'t earn the badge.',
       reqs: [WATCH('gs-fly-quiz'),
              { t: 'A clean orbit around a gate', d: 'nose and camera on the gate the whole way', k: 1 },
              { t: 'A Split-S', k: 2 },
              { t: 'Three gaps without a crash', k: 3 }],
-      resources: [{ id: 'gs-fly-01', t: 'Four channels, two sticks', drill: true }, { id: 'gs-fly-02', t: 'Rate mode against angle mode', drill: true }, { id: 'gs-fly-03', t: 'Hover Trainer', drill: true }, { id: 'gs-fly-04', t: 'Throttle discipline', drill: true }, { id: 'gs-trk-02', t: 'The Split-S' },
+      resources: [{ id: 'gs-fly-01', t: 'Four channels, two sticks', drill: true }, { id: 'gs-fly-02', t: 'Acro mode against angle mode', drill: true }, { id: 'gs-fly-03', t: 'Hover Trainer', drill: true }, { id: 'gs-fly-04', t: 'Throttle discipline', drill: true }, { id: 'gs-trk-02', t: 'The Split-S' },
                   { v: VID.liftoff }, { v: VID.orbit }, { v: VID.splitS }, { v: VID.gaps }] },
     { id: 'battery-care', quiz: 'gs-bat-quiz', tier: 't0', track: 'build', type: 'knowledge', name: 'Battery Care', est: 'about 10 min',
       do: 'Charging, storage, puffed packs and disposal.', why: 'LiPos are the biggest real fire risk in the hobby.',
@@ -309,11 +321,12 @@
       resources: [{ v: VID.lines }, { v: VID.faster }] },
     /* 2026-10-26 (Micah): an in-depth FAA test before Event Pilot, plus
        standard race-day / game-day practice. 2026-10-27: about the FAA's drone
-       rules in general as they apply to the club, not stadiums, and Event
-       Pilots always fly by Part 107. Twenty questions (qn on the quiz lesson). */
-    { id: 'faa-event-exam', quiz: 'gs-faa-quiz', qn: 20, tier: 't2', track: 'know', type: 'knowledge', name: 'FAA Event Exam', est: 'about 25 min',
-      short: 'The in-depth FAA test: Part 107 and how events run. Twenty questions.',
-      do: 'The in-depth FAA test. Event Pilots always fly by Part 107: the pilot in command, limits, airspace, people, preflight, reporting, and how races and games are run. Twenty questions.', why: 'Every event flight is a Part 107 flight, often near a lot of people. This is the rulebook it runs on.',
+       rules in general as they apply to the club, not stadiums. 2026-12-01
+       (Micah): "event's and races don't need a part 107 ... for event, it's just a
+       more in depth 25 question quiz. keep that called FAA Event Exam." (qn 25) */
+    { id: 'faa-event-exam', quiz: 'gs-faa-quiz', qn: 25, tier: 't2', track: 'know', type: 'knowledge', name: 'FAA Event Exam', est: 'about 25 min',
+      short: 'The in-depth FAA test: the FAA\'s drone rules and how events run. Twenty-five questions.',
+      do: 'The in-depth FAA test, deeper than TRUST: Part 107, the pilot in command, limits, airspace, people, preflight, reporting, and how races and games are run. Twenty-five questions. Events and races don\'t need a Part 107 certificate.', why: 'Event flights are often near a lot of people, so an Event Pilot knows the FAA\'s rules in more depth than TRUST covers.',
       resources: [{ id: 'gs-faa-01', t: 'Part 107: who\'s in command' }, { id: 'gs-faa-02', t: 'The limits, the airspace and the aircraft' }, { id: 'gs-faa-03', t: 'People, preflight and reporting' }, { id: 'gs-faa-04', t: 'Race day and game day' }] },
     { id: 'event-pilot', quiz: 'gs-evp-quiz', tier: 't2', track: 'flight', type: 'witnessed', name: 'Event Pilot', checkpoint: true, est: 'one event',
       do: 'Checkpoint into Tier 3: fly at a school event or a race.', why: 'The top of the path: flying for the school.',
@@ -330,7 +343,8 @@
       steps: [{ t: 'Take the free TRUST test (about 20 min, can\'t be failed)', v: VID.trust, link: TRUST_TEST }, 'Submit a photo or PDF of the certificate, name readable'] },
     { id: 'safe-flight', quiz: 'gs-saf-quiz', tier: 'cl', track: 'know', type: 'knowledge', name: 'Safe Flight', est: 'about 10 min',
       do: 'Know and follow the Brophy FPV safe-flight rules.', why: 'The rules everyone flies by once there\'s real hardware involved.',
-      resources: [{ id: 'gs-saf-01', t: "Who's flying, who's watching" }, { id: 'gs-saf-02', t: 'The Brophy FPV rules sheet' }, { id: 'gs-saf-03', t: 'Go / No-Go', drill: true }] },
+      /* 2026-12-01 (Micah): Go / No-Go (gs-saf-03) is part of the quiz now, not a resource */
+      resources: [{ id: 'gs-saf-01', t: "Who's flying, who's watching" }, { id: 'gs-saf-02', t: 'The Brophy FPV rules sheet' }] },
     { id: 'spotter', quiz: 'gs-spt-quiz', tier: 'cl', track: 'crew', type: 'knowledge', name: 'Spotter', est: 'about 5 min',
       do: 'Video and quiz: the spotter’s job and the calls.', why: 'Every flight at Brophy has a spotter, and in the club you’ll spot more often than you fly.',
       resources: [{ id: 'gs-spt-01', t: 'The spotter’s job' }, { id: 'gs-spt-02', t: 'What to call' }] },
@@ -358,6 +372,11 @@
       reqs: [{ t: 'Check-in/out sheet, every session' },
              { t: 'A maintenance log' },
              { t: 'A full semester, reviewed by a mentor' }] },
+    /* 2026-12-01 (Micah): "Part 107": "submit part 107 license". Like FAA TRUST's certificate
+       step: a photo or PDF (pdf: true), a mentor checks it in the console. Never counted. */
+    { id: 'part-107', tier: 'el', track: 'know', type: 'bench', pdf: true, name: 'Part 107', est: 'a few minutes, once you hold the certificate',
+      do: 'Send a photo or PDF of your FAA Part 107 Remote Pilot Certificate.', why: 'The FAA certificate for commercial drone flying. Club events and races don\'t need it.',
+      steps: ['Submit a photo or PDF of your Part 107 certificate, name readable'] },
     /* 2026-10-26 (Micah): Event Pilot first (minTier 3), at most MENTOR_CAP
        mentors at a time, and a new one must clearly outdo an active mentor. */
     { id: 'mentor', tier: 'el', track: 'crew', type: 'witnessed', name: 'Mentor', est: 'about a month', minTier: 3,
@@ -385,7 +404,7 @@
     'building': [{ tip: 'Lay the parts out in order on a tray first; tiny screws love carpet.' }, { tip: 'Prop direction: the leading edge - the thicker, rounded edge of each blade - goes first in the direction the motor spins. Diagonal props match; neighbors are mirror images. A prop on backwards makes the quad flip on takeoff.' }, { tip: 'Take a photo before you unplug anything - it\'s your wiring diagram.' }, { t: 'BetaFPV Meteor75 Pro (manual and parts)', u: 'https://betafpv.com/products/meteor75-pro-brushless-whoop-quadcopter' }, { t: 'Oscar Liang: how to build an FPV drone', u: 'https://oscarliang.com/how-to-build-fpv-drone/' }],
     'betaflight-intro': [{ tip: 'Calibrate on a flat table, drone still - the goggles horizon depends on it.' }, { t: 'BetaFPV: binding the Meteor', u: 'https://support.betafpv.com/hc/en-us' }],
     'betaflight': [{ tip: 'Save a backup ("diff all") before you change anything.' }, BF, { t: 'Betaflight in the browser (app.betaflight.com)', u: 'https://app.betaflight.com' }, { t: 'Oscar Liang: Betaflight OSD setup', u: 'https://oscarliang.com/betaflight-osd/' }],
-    'line-of-sight': [{ tip: 'Keep the nose pointed away from you at first, so left is left.' }, { tip: 'Small stick moves; a whoop answers fast.' }, { t: 'Oscar Liang: from angle mode to acro', u: 'https://oscarliang.com/tiny-whoop/' }],
+    'line-of-sight': [{ tip: 'Keep the nose pointed away from you at first, so left is left.' }, { tip: 'Small stick moves; a whoop answers fast.' }, { tip: 'On the sims, press B for the line-of-sight view and practice there first.' }, { t: 'Oscar Liang: from angle mode to acro', u: 'https://oscarliang.com/tiny-whoop/' }],
     'tiny-whoop': [{ tip: 'Fly the same figure-eight in the sim the day before.' }, { tip: 'If it goes wrong, disarm - a whoop falling is fine.' }, LEARN],
     'soldering': [{ tip: 'Clean, tinned tip; heat the pad and the wire together for 2-3 seconds.' }, { tip: 'A good joint is shiny and shaped like a little volcano.' }, { t: 'Oscar Liang: soldering for FPV drones', u: 'https://oscarliang.com/soldering-guide/' }],
     'electrical-components': [{ tip: 'Start with the battery voltage and prop size; everything else follows.' }, { t: 'Oscar Liang: choosing FPV motors', u: 'https://oscarliang.com/motors/' }, { t: 'Oscar Liang: propellers', u: 'https://oscarliang.com/propellers/' }],
@@ -400,7 +419,8 @@
     'cinematography': [{ tip: 'Smooth beats fast: slow throttle changes, wide gentle turns.' }, { tip: 'In Drive: Share > General access > Anyone with the link. The page checks the link before you send it.' }, { t: 'Oscar Liang: making FPV video cinematic', u: 'https://oscarliang.com/cinematic-fpv/' }],
     'indoor-proximity': [{ tip: 'Lower your rates for tight spaces.' }, { tip: 'Fly the hallway course in the sim first.' }],
     'racing': [{ tip: 'Smooth is fast: clean lines beat full throttle.' }, { t: 'MultiGP (drone racing league)', u: 'https://www.multigp.com' }],
-    'faa-event-exam': [{ tip: 'If nobody can say who the remote pilot in command is, it doesn\'t fly.' }, { t: 'FAA: Part 107, certificated remote pilots', u: 'https://www.faa.gov/uas/commercial_operators' }, { t: 'The rules themselves: 14 CFR Part 107', u: 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107' }, { t: 'FAA: Remote ID', u: 'https://www.faa.gov/uas/getting_started/remote_id' }, { t: 'AMA: FPV racing recommendations (setbacks, netting)', u: 'https://www.modelaircraft.org/system/files/documents/540-E.pdf' }],
+    'faa-event-exam': [{ tip: 'Check the airspace the morning of an event, and again on site before the first flight.' }, { t: 'FAA: Part 107, certificated remote pilots', u: 'https://www.faa.gov/uas/commercial_operators' }, { t: 'The rules themselves: 14 CFR Part 107', u: 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107' }, { t: 'FAA: Remote ID', u: 'https://www.faa.gov/uas/getting_started/remote_id' }, { t: 'AMA: FPV racing recommendations (setbacks, netting)', u: 'https://www.modelaircraft.org/system/files/documents/540-E.pdf' }],
+    'part-107': [{ t: 'FAA: Part 107, certificated remote pilots', u: 'https://www.faa.gov/uas/commercial_operators' }],
     'event-pilot': [{ tip: 'Fly a practice battery at the venue before people arrive.' }, { tip: 'Agree the LAND call with your spotter before takeoff.' }],
     'editing': [{ tip: 'Cut on the action; 30 seconds of the best beats 3 minutes of everything.' }, { t: 'DaVinci Resolve (free editor)', u: 'https://www.blackmagicdesign.com/products/davinciresolve' }],
     'tuning': [{ tip: 'Change one thing at a time and fly the same line after each change.' }, { t: 'Betaflight PID tuning guide', u: 'https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide' }, { t: 'Oscar Liang: Blackbox', u: 'https://oscarliang.com/blackbox/' }],
@@ -413,7 +433,7 @@
     'gs-rul-01': "Who's flying, who's watching", 'gs-rul-02': 'Where you may fly', 'gs-rul-03': 'Go / No-Go',
     'gs-ele-01': 'The six parts', 'gs-ele-02': 'Motors, props and thrust', 'gs-ele-03': 'LiPo batteries', 'gs-ele-04': 'Battery math',
     'gs-vid-01': 'Analog against digital', 'gs-vid-02': 'Bands, channels and racing', 'gs-vid-03': 'Antennas and diversity',
-    'gs-fly-01': 'Four channels, two sticks', 'gs-fly-02': 'Rate mode against angle mode', 'gs-fly-03': 'Hover Trainer', 'gs-fly-04': 'Throttle discipline',
+    'gs-fly-01': 'Four channels, two sticks', 'gs-fly-02': 'Acro mode against angle mode', 'gs-fly-03': 'Hover Trainer', 'gs-fly-04': 'Throttle discipline',
     'gs-los-01': 'Which way is left?', 'gs-los-02': 'Gate Run', 'gs-los-03': 'Lost orientation recovery',
     'gs-trk-01': 'Your first flip and roll', 'gs-trk-02': 'The Split-S', 'gs-trk-03': 'The Power Loop', 'gs-trk-04': 'The Matty Flip'
   };
@@ -440,7 +460,7 @@
     photoOk: function (b) { return (b.type === 'bench' || b.type === 'witnessed') && !b.drive && !b.record; },
     /* proven by a flight recorded on the kiosk, reviewed in the console (2026-11-25) */
     recordOk: function (b) { return !!b.record; },
-    /* questions per quiz attempt (2026-11-25): 10 unless the badge says (FAA Event Exam 20) */
+    /* questions per quiz attempt (2026-11-25): 10 unless the badge says (FAA Event Exam 25) */
     qn: function (b) { return (b && b.qn) || 10; },
     /* the badge's optional Ground School lessons, kept as resources (2026-11-25) */
     resLessons: function (b) { return ((b && b.resources) || []).filter(function (r) { return r && r.id; }); },

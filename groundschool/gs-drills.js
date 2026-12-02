@@ -511,7 +511,7 @@ var GSDrills = (function(){
     var wrap = h('div','drill'); root.appendChild(wrap);
     var sv = makeSticks();
     brief(wrap, 'Feel the difference',
-      'Keep it level. <b>Angle mode first:</b> let go and it recovers by itself. Then <b>rate mode:</b> let go and it keeps whatever bank you left it at. Twenty seconds each.',
+      'Keep it level. <b>Angle mode first:</b> let go and it recovers by itself. Then <b>acro mode:</b> let go and it keeps whatever bank you left it at. Twenty seconds each.',
       sv.el);
 
     var hud = makeHud(wrap, [
@@ -532,7 +532,7 @@ var GSDrills = (function(){
       hideOver(stage);
       ctx.hint(phase === 0
         ? 'ANGLE mode - center the stick and it levels itself'
-        : 'RATE mode - centering the stick only stops the rotation');
+        : 'ACRO mode - centering the stick only stops the rotation');
     }
 
     function endPhase(){
@@ -543,13 +543,13 @@ var GSDrills = (function(){
         showOver(stage, {
           title:'Angle mode: ' + pct + '% level',
           sub:'Now the same thing with no self-leveling. Centering the stick will stop it rotating - it won\'t bring it back.',
-          buttons:[{ label:'Switch to rate mode', cls:'go', onClick:function(){ phase=1; startPhase(); } }]
+          buttons:[{ label:'Switch to acro mode', cls:'go', onClick:function(){ phase=1; startPhase(); } }]
         });
       } else {
         var score = Math.round(results[0]*0.35 + results[1]*0.65);
         showOver(stage, {
           title:'Both modes flown', cls:'win', big:score,
-          sub:'Angle ' + results[0] + '% level, rate ' + results[1] + '% level. Rate is weighted higher because it\'s the one that needs the practice.',
+          sub:'Angle ' + results[0] + '% level, acro ' + results[1] + '% level. Acro is weighted higher because it\'s the one that needs the practice.',
           buttons:[
             { label:'Finish lesson', cls:'go', onClick:function(){
                 ctx.finish(score, { anglePct:results[0], ratePct:results[1] });
@@ -572,7 +572,7 @@ var GSDrills = (function(){
           var want = a.roll * 0.7;
           roll += (want - roll) * Math.min(1, dt * 5.5);
         } else {
-          /* rate mode: the stick asks for a rotation speed. Plus a slow bias,
+          /* acro mode: the stick asks for a rotation speed. Plus a slow bias,
              so "do nothing" isn\'t a winning strategy. */
           roll += a.roll * 2.6 * dt;
           roll += 0.13 * dt;
@@ -580,7 +580,7 @@ var GSDrills = (function(){
         }
         var level = Math.abs(roll) < 0.19;
         if(level) inBand += dt;
-        hud.set('mode', phase === 0 ? 'ANGLE' : 'RATE', phase === 0 ? 'good' : 'warn');
+        hud.set('mode', phase === 0 ? 'ANGLE' : 'ACRO', phase === 0 ? 'good' : 'warn');
         hud.set('time', Math.max(0, Math.ceil(PHASE_SECS - t)));
         hud.set('lvl', Math.round(inBand / Math.max(0.001,t) * 100) + '%', level ? 'good' : '');
         hud.set('bank', Math.round(roll * 57.3) + '°', level ? 'good' : 'bad');
@@ -629,7 +629,7 @@ var GSDrills = (function(){
     var LEVELS = opt.levels || [
       { n:1, wind:0,    rate:false, xbox:false, brief:'Throttle only. Hold the altitude band - roll is locked out.' },
       { n:2, wind:0.85, rate:false, xbox:true,  brief:'Roll unlocked and the wind is on. Hold the box, not just the height.' },
-      { n:3, wind:0.85, rate:true,  xbox:true,  brief:'Same box, rate mode. Nothing levels itself now.' }
+      { n:3, wind:0.85, rate:true,  xbox:true,  brief:'Same box, acro mode. Nothing levels itself now.' }
     ];
 
     var wrap = h('div','drill'); root.appendChild(wrap);

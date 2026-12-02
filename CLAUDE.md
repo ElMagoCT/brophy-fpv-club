@@ -78,3 +78,13 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   (`clCard`/`clStatus`, links to ../clearance/, not a badge id), and as one box in the checkpoint's
   prerequisite panel. Home's certified list (`certified`, `CERT_PARTS`) needs Spotter too. Ids are
   unchanged; the kiosk's config.json still says tier 2 for Spotter (it never reads badge tiers).
+- Rules 2026-12-01 (Micah, branch `rules-2026-12-01`): every flight checkride is two attempts
+  a day (`ONE_GO`/`ONE_REC`; the API's `PER_DAY` and the sims' `$RecPerDay` match). FAA Event
+  Exam = 25 questions (`qn` in badges.js AND gs-faa-quiz) and no event or race needs Part 107
+  (the lessons keep Part 107 as FAA content). Bonus badge `part-107` (bench, `pdf: true`: Pilot
+  Path's camera takes a photo or a PDF for it, like TRUST on Clearance). Safe Flight's Go / No-Go
+  drill is quiz questions now; lesson `gs-saf-03` is `retired` (unlisted, id kept). Two sim
+  computers in the IC, five simulator programs; "acro mode", never "rate mode". Sim Flight is
+  recorded in Liftoff or Liftoff: Micro Drones. Posters were hand-edited only for these strings;
+  `gen_map.py` output has drifted from badges.js (sheets 03/04) and still hard-codes a "Part 107"
+  card on sheet 4, so regenerate + rebuild deliberately.

@@ -70,7 +70,8 @@ var GSApp = (function(){
     return null;
   }
   function moduleLessons(code){
-    return GS_COURSE.filter(function(l){ return l.mod === code; })
+    /* a retired lesson (2026-12-01: gs-saf-03) keeps its id and records but is not listed */
+    return GS_COURSE.filter(function(l){ return l.mod === code && !l.retired; })
                     .sort(function(a,b){ return (a.ord || 0) - (b.ord || 0); });
   }
   function moduleQuiz(code){
@@ -889,7 +890,7 @@ var GSApp = (function(){
     el('lNext').style.display = 'none';
     el('lPrev').style.display = 'none';
     /* A badge quiz (lesson.pool set) is ten questions (or lesson.qn: the FAA
-       Event Exam is twenty, 2026-10-26) from one pool, scored
+       Event Exam is twenty-five since 2026-12-01, was twenty) from one pool, scored
        out of 100 with no live drills. The old checkride shape (16 questions
        + hover + orientation) is kept for any quiz lesson without a pool. */
     var POOL = S.lesson && S.lesson.def && S.lesson.def.pool;

@@ -616,7 +616,7 @@ var GS_ART = {
       '<path d="M-46 0 L46 0" stroke="rgba(31,51,80,.30)" stroke-width="1.4" stroke-dasharray="4 4"/>' +
       '<g transform="rotate(-58)"><path d="M-30 0 L30 0" stroke="var(--ink)" stroke-width="3"/>' +
       '<path d="M-30 0 L-30 -7 M30 0 L30 -7" stroke="var(--ink)" stroke-width="2.4"/></g>' +
-      '<text x="0" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--rust)" letter-spacing="1.6">RATE</text>' +
+      '<text x="0" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--rust)" letter-spacing="1.6">ACRO</text>' +
       '<text x="0" y="72" text-anchor="middle" font-family="var(--font-hand)" font-size="14" fill="var(--ink-soft)">let go &rarr; it stays</text>' +
     '</g>' +
     '<text x="160" y="150" text-anchor="middle" font-family="var(--font-hand)" font-size="16" fill="var(--rust)">the stick asks for an angle, or for a speed.</text>' +
@@ -785,8 +785,8 @@ var GS_MODULES = [
   { code:'SPT', badge:'spotter',               tier:'cl', name:'Spotter',               mins:5,
     blurb:'The spotter\'s job, the check before the battery goes in, and what to call. Pass the quiz and you have the badge.' },
   { code:'FLY', badge:'proficient-flight', tier:0, name:'Sim Flight', mins:22, signoff:true,
-    blurb:'Sticks, angle against rate, throttle and nose-in, then the three moves the recording needs: an orbit, a Split-S and three gaps. The stick, hover and orientation drills and the trick lessons are under Resources. Line of Sight and Freestyle Flight use them too.',
-    after:'Quiz passed. Now record your minute in Liftoff on the kiosk, and a mentor passes the clip in the console.' },
+    blurb:'Sticks, angle against acro, throttle and nose-in, then the three moves the recording needs: an orbit, a Split-S and three gaps. The stick, hover and orientation drills and the trick lessons are under Resources. Line of Sight and Freestyle Flight use them too.',
+    after:'Quiz passed. Now record your minute in Liftoff or Liftoff: Micro Drones on a sim, and a mentor passes the clip in the console.' },
   { code:'BAT', badge:'battery-care',          tier:0, name:'Battery Care',          mins:12,
     blurb:'The part that hurts people: voltages, the math, charging and storage, and what to do when a pack goes bad.' },
   { code:'BFI', badge:'betaflight-intro', tier:0, name:'Betaflight Intro', mins:10,
@@ -815,9 +815,9 @@ var GS_MODULES = [
   { code:'RAC', badge:'racing', tier:2, name:'Racing', mins:6, signoff:true,
     blurb:'Three clean laps under the posted time: race lines, wide-apex-wide, channels on the ground, the pits and race day. Pass the quiz, then race it for a mentor.' },
   { code:'FAA', badge:'faa-event-exam',        tier:2, name:'FAA Event Exam',        mins:25,
-    blurb:'The in-depth FAA test before Event Pilot. Event flights are always Part 107: the remote pilot in command, line of sight in goggles, the limits, airspace, registration and Remote ID, people, the preflight, fitness, reporting, then how races and games are run. Twenty questions; pass and you have the badge.' },
+    blurb:'The in-depth FAA test before Event Pilot, deeper than TRUST: Part 107 and the remote pilot in command, line of sight in goggles, the limits, airspace, registration and Remote ID, people, the preflight, fitness, reporting, then how races and games are run. Events and races don\'t need a Part 107 certificate. Twenty-five questions; pass and you have the badge.' },
   { code:'EVP', badge:'event-pilot', tier:2, name:'Event Pilot', mins:6, signoff:true,
-    blurb:'The top checkpoint: the five badges first, always Part 107, the Cinebot, the box, your spotter and the calls. Pass the quiz, then fly a real event with a mentor on site.',
+    blurb:'The top checkpoint: the five badges first, the Cinebot, the box, your spotter and the calls. Pass the quiz, then fly a real event with a mentor on site.',
     after:'Quiz passed. The badge itself is a real event: fly it with a spotter, and the mentor on site signs it off.' }
 ];
 
@@ -919,7 +919,10 @@ var GS_COURSE = [
   ]
 },
 {
-  id:'gs-saf-03', mod:'SAF', ord:30, title:'Go / No-Go', mins:2, kind:'drill', drill:'goNoGo',
+  /* 2026-12-01 (Micah): the sorting is "just a part of the quiz" now (Go / No-Go questions in
+     the SAF pool). retired: no longer listed in the course or the badge's resources; the id,
+     the drill and anyone's record of it stay. */
+  id:'gs-saf-03', mod:'SAF', ord:30, title:'Go / No-Go', mins:2, kind:'drill', drill:'goNoGo', retired:true,
   cards:[
     { h:'Two answers: fly, or not yet', tab:'Two piles',
       p:['NOT YET is the pile people get wrong, because it isn\'t only about broken parts. Swapping a nicked prop is "not yet". So is waiting for somebody to walk off the field, or for a gust to die down. None of these end your session, they just stop you launching this second.'],
@@ -1135,16 +1138,16 @@ var GS_COURSE = [
   ]
 },
 {
-  id:'gs-fly-02', mod:'FLY', ord:20, title:'Rate mode against angle mode', mins:2, kind:'drill', drill:'rateAngle',
+  id:'gs-fly-02', mod:'FLY', ord:20, title:'Acro mode against angle mode', mins:2, kind:'drill', drill:'rateAngle',
   cards:[
     { h:'One toggle, two aircraft', tab:'Two modes',
       p:['The stick asks for an <b>angle</b>, or for a <b>speed</b>. That\'s the whole difference, and it decides how the quad behaves when you let go.'],
-      cols:{ tone:'vs', ha:'Angle (self-level)', hb:'Rate (acro)',
+      cols:{ tone:'vs', ha:'Angle (self-level)', hb:'Acro',
         a:['Stick asks for a lean angle','Let go and it levels itself','Hard limit - can\'t flip or go inverted','Forgiving. Where everyone starts'],
         b:['Stick asks for a rotation speed','Let go and it stays where you left it','Every flip, roll and dive lives here','Harder for two weeks, then it\'s all you want'] },
       art:'rateAngle', cap:'an angle, or a speed' },
     { h:'Feel the difference',
-      p:['Same aircraft, one toggle. Hold it level in angle mode - let go and it recovers by itself. Now switch to rate and try again.',
+      p:['Same aircraft, one toggle. Hold it level in angle mode - let go and it recovers by itself. Now switch to acro and try again.',
          'Reading about it won\'t teach you this, but twenty seconds of each will.'] }
   ]
 },
@@ -1156,7 +1159,7 @@ var GS_COURSE = [
       steps:[
         { t:'Altitude', d:'hold a band, throttle alone' },
         { t:'The box',  d:'now with wind pushing you' },
-        { t:'Rate mode', d:'nothing levels itself any more' }
+        { t:'Acro mode', d:'nothing levels itself any more' }
       ],
       note:'Small and early beats big and late.' }
   ]
@@ -1218,7 +1221,7 @@ var GS_COURSE = [
   id:'gs-trk-01', mod:'FLY', ord:80, title:'Your first flip and roll', mins:2, kind:'read',
   cards:[
     { h:'Every trick is the same three beats', tab:'Three beats',
-      p:['A <b>roll</b> spins you around the nose (right stick, left-right). A <b>flip</b> tumbles you over the top (right stick, up-down). Same trick, different stick - and both are rate mode only.'],
+      p:['A <b>roll</b> spins you around the nose (right stick, left-right). A <b>flip</b> tumbles you over the top (right stick, up-down). Same trick, different stick - and both are acro mode only.'],
       steps:[
         { t:'Punch', d:'a burst of throttle to buy height' },
         { t:'Snap',  d:'stick hard over, throttle LOW while inverted' },
@@ -1226,7 +1229,7 @@ var GS_COURSE = [
       ],
       facts:[
         { n:'★', l:'difficulty', c:'green' },
-        { n:'RATE', l:'mode required' },
+        { n:'ACRO', l:'mode required' },
         { n:'3+', l:'mistakes of height', c:'amber' }
       ],
       art:'trickFlip', cap:'punch. snap. catch.' },
@@ -1826,20 +1829,22 @@ var GS_COURSE = [
 /* ============================ FAA EVENT EXAM (2026-10-26, reworked 2026-10-27) ===
    Micah: an in-depth FAA test before Event Pilot. 2026-10-27: the focus is
    the FAA's drone rules in general, as they apply to what the club does -
-   not stadiums - and an Event Pilot ALWAYS flies by Part 107. Knowledge badge
-   on the Tier 2 path, so the Event Pilot checkpoint needs it. The quiz is
-   twenty questions (qn), not ten.
+   not stadiums. Knowledge badge on the Tier 2 path, so the Event Pilot
+   checkpoint needs it. 2026-12-01 (Micah): "event's and races don't need a
+   part 107 ... it's just a more in depth 25 question quiz": no event needs a
+   Part 107 certificate, and the quiz is twenty-five questions (qn). Part 107
+   stays in the lessons as the FAA's full rulebook.
    Facts: 14 CFR Part 107 (107.7, .9, .12, .15, .17, .19, .23, .25, .27, .29,
    .31, .33, .35, .37, .39, .49, .51, .65, .145), the Remote ID and
    registration rules, AMA FPV racing recommendations (540-E). */
 {
   id:'gs-faa-01', mod:'FAA', ord:10, title:'Part 107: who\'s in command', mins:3, kind:'read',
   cards:[
-    { h:'Every event flight is Part 107', tab:'Part 107',
-      p:['The club flies every event flight by the FAA\'s <b>Part 107</b> rules, the ones for anyone who isn\'t flying purely for fun. A shot for the school, a promo clip, a race the club runs: all Part 107, paid or not. No guessing which rules apply.'],
-      cols:{ tone:'vs', ha:'Fun flying (TRUST)', hb:'Event flying (Part 107)',
+    { h:'Two sets of FAA rules', tab:'Part 107',
+      p:['Flying for fun uses the FAA\'s recreational rules and TRUST. <b>Part 107</b> is the FAA\'s full rulebook for small drones, flown by a pilot with a Remote Pilot Certificate. Club events and races don\'t need a Part 107 certificate. This exam uses Part 107 to go deeper into the FAA\'s rules than TRUST does.'],
+      cols:{ tone:'vs', ha:'Recreational (TRUST)', hb:'Part 107',
         a:['Purely for your own enjoyment','TRUST certificate','A club safety code'],
-        b:['Anything flown for the club or the school','A Remote Pilot Certificate in charge','Every rule in this course'] } },
+        b:['Commercial flying','A Remote Pilot Certificate in charge','Every rule in this course'] } },
     { h:'The remote pilot in command', tab:'The RPIC',
       p:['Every Part 107 flight has one <b>remote pilot in command</b> (RPIC) with a <b>Remote Pilot Certificate</b>. The RPIC is responsible for the whole flight and has the final say on it.'],
       facts:[
@@ -1851,7 +1856,7 @@ var GS_COURSE = [
     { h:'Flying without a certificate', tab:'Supervised',
       p:['Someone without a certificate may be on the sticks only under the <b>direct supervision</b> of a certificated RPIC who can <b>immediately take control</b>. Standing nearby isn\'t enough: the RPIC needs a way to take over, right now.'],
       steps:[
-        { t:'Name the RPIC', d:'before the event, with their certificate' },
+        { t:'Name the RPIC', d:'before the flight, with their certificate' },
         { t:'Takeover',  d:'agreed and tested: how the RPIC takes control at once' },
         { t:'Approved', d:'Mr. Burr\'s form, 24 h ahead, answered yes' }
       ],
@@ -1972,10 +1977,10 @@ var GS_COURSE = [
   ]
 },
 {
-  id:'gs-faa-quiz', mod:'FAA', ord:90, title:'FAA Event Exam', mins:8, kind:'quiz', pool:'FAA', qn:20,
+  id:'gs-faa-quiz', mod:'FAA', ord:90, title:'FAA Event Exam', mins:10, kind:'quiz', pool:'FAA', qn:25,
   cards:[
-    { h:'Twenty questions. Sixteen to pass.', tab:'How it works',
-      p:['Twenty questions from the FAA Event pool, reshuffled every time: Part 107 and the RPIC, line of sight, the limits, airspace, the aircraft, people, the preflight, fitness, reporting, race day and game day. <b>80 to pass</b> earns the badge, and the Event Pilot checkpoint needs it. Unlimited retakes, best score kept.'] }
+    { h:'Twenty-five questions. Twenty to pass.', tab:'How it works',
+      p:['Twenty-five questions from the FAA Event pool, reshuffled every time: Part 107 and the RPIC, line of sight, the limits, airspace, the aircraft, people, the preflight, fitness, reporting, race day and game day. <b>80 to pass</b> earns the badge, and the Event Pilot checkpoint needs it. Unlimited retakes, best score kept.'] }
   ]
 },
 /* ======================= THE VIDEO QUIZZES (2026-11-25) =================
@@ -1994,7 +1999,7 @@ var GS_COURSE = [
   id:'gs-fly-quiz', mod:'FLY', ord:120, title:'Sim Flight quiz', mins:4, kind:'quiz', pool:'FLY', qn:10,
   cards:[
     { h:'Ten questions. Eight to pass.', tab:'How it works',
-      p:['Ten questions from the Sim Flight pool, reshuffled every time. <b>80 to pass</b>, then record your minute in Liftoff on the kiosk and a mentor passes the clip. Unlimited retakes, and your best score is kept.'] }
+      p:['Ten questions from the Sim Flight pool, reshuffled every time. <b>80 to pass</b>, then record your minute in Liftoff or Liftoff: Micro Drones on a sim and a mentor passes the clip. Unlimited retakes, and your best score is kept.'] }
   ]
 },
 {
@@ -2169,15 +2174,15 @@ var GS_QUIZ = [
 { mod:'FLY', q:'Which channel does NOT spring back to center?',
   opts:['Roll','Pitch','Yaw','Throttle'], a:3,
   why:'Throttle stays where you put it, because that\'s the one setting you want held.' },
-{ mod:'FLY', q:'You center the sticks in rate mode while banked over. What happens?',
+{ mod:'FLY', q:'You center the sticks in acro mode while banked over. What happens?',
   opts:['It levels itself','It stops rotating but stays banked over','It continues rolling','It drops to angle mode'], a:1,
-  why:'In rate mode the stick commands rotation speed. Center means "stop rotating", not "return to level".' },
+  why:'In acro mode the stick commands rotation speed. Center means "stop rotating", not "return to level".' },
 { mod:'FLY', q:'You center the sticks in angle mode while banked over. What happens?',
   opts:['It stays banked','It returns to level by itself','It keeps rolling','It descends'], a:1,
   why:'In angle mode the stick asks for a lean angle. Zero stick means zero lean, so it levels.' },
 { mod:'FLY', q:'Which mode can fly inverted?',
-  opts:['Angle','Rate','Both','Neither'], a:1,
-  why:'Angle mode has a hard lean limit, so it can\'t go past it. Every flip and roll in FPV is rate mode.' },
+  opts:['Angle','Acro','Both','Neither'], a:1,
+  why:'Angle mode has a hard lean limit, so it can\'t go past it. Every flip and roll in FPV is acro mode.' },
 { mod:'FLY', q:'What is the sign of a beginner on the throttle?',
   opts:['Holding a constant mid-throttle','Large, late, on-off corrections','Using the throttle trim','Flying in angle mode'], a:1,
   why:'Full-nothing-full is the beginner sawtooth. Good throttle work is small, early and continuous.' },
@@ -2226,6 +2231,36 @@ var GS_QUIZ = [
 { mod:'SAF', q:'You aren\'t sure whether something is allowed. What is the rule?',
   opts:['If nobody says no, it\'s fine','Ask first','Try it once and see','Check the website later'], a:1,
   why:'Not being sure is your answer. Ask a mentor before you do it.' },
+/* --- Go / No-Go (2026-12-01, Micah: the sorting drill is "just a part of the quiz"): the
+   drill's scenarios (gs-panels.js SCENARIOS, lesson gs-saf-03) as questions. FLY = nothing
+   needs to change; NOT YET = one thing changes first. --- */
+{ mod:'SAF', q:'Before a flight you find a pack in the bag visibly swollen, the wrap tight and domed. You:',
+  opts:['Fly it, since it\'s fully charged','Swap to a good pack, and that one never flies again','Fly one short battery on it, then retire it','Balance-charge it, then fly it'], a:1,
+  why:'Not yet: swap the pack, then go. A puffed cell has already vented gas inside itself.' },
+{ mod:'SAF', q:'You\'re about to fly a whoop outside, and the flags on the field are moving in a steady breeze. You:',
+  opts:['Fly, but stay low','Wait for it to drop, or ask a mentor if it\'s fine for what you\'re flying','Fly, a breeze is good practice','Fly with the wind behind you'], a:1,
+  why:'A steady breeze is not yet for a whoop. Wait for it to drop, or ask a mentor.' },
+{ mod:'SAF', q:'Two pilots are flying on Raceband R1 and R5. You\'re set to R8. Fly, or not yet?',
+  opts:['Fly: your nearest neighbor is 111 MHz away','Not yet: three pilots can never share the air','Not yet: switch to R5 to match them','Not yet: wait until one of them lands'], a:0,
+  why:'R8 is 5917 MHz, R5 is 5806 and R1 is 5658. Your nearest neighbor is 111 MHz away, which is plenty. Go.' },
+{ mod:'SAF', q:'Your pack is charged, the props are clean, your spotter is ready and the area is clear. You:',
+  opts:['Call TAKEOFF and go','Check everything again first','Wait for a mentor to say go','Fly the sim first'], a:0,
+  why:'Nothing needs to change. Part of the pre-flight is being able to say "this is fine" and mean it.' },
+{ mod:'SAF', q:'One of your props has a small nick out of the trailing edge. You:',
+  opts:['Fly, a small nick doesn\'t matter','Swap the prop, then fly','Fly gently and swap it afterwards','Sand the nick smooth, then fly'], a:1,
+  why:'Two minutes to swap it, rather than fly a vibration into your gyro. Then go.' },
+{ mod:'SAF', q:'Before takeoff, somebody starts walking a dog across the flying area. You:',
+  opts:['Take off and fly around them','Wait until they\'re out of the area, then go','Take off and climb above them','Take off, they\'ll be gone in a minute'], a:1,
+  why:'You don\'t fly over people, and you don\'t launch while someone is in the area.' },
+{ mod:'SAF', q:'Another pilot has just landed and is walking out to collect their quad. You:',
+  opts:['Take off, you\'re on a different channel','Wait until they\'re back, then go','Take off and stay on the other side','Take off low and slow'], a:1,
+  why:'Nobody flies while somebody is out there.' },
+{ mod:'SAF', q:'An aircraft you don\'t recognize is circling low over the field. You:',
+  opts:['Fly, but stay under 100 ft','Wait on the ground until it has gone','Fly up for a closer look','Fly, it can see you'], a:1,
+  why:'Crewed aircraft always get the air.' },
+{ mod:'SAF', q:'Your goggles have fogged and you can see about half the picture. You:',
+  opts:['Fly, half is enough to hover','Wipe them, then go','Fly slowly until they clear','Lift them and fly by eye'], a:1,
+  why:'Flying on half a picture is how people fly into whatever was in the other half.' },
 /* ---- Spotter (2026-10-10) ---- */
 { mod:'SPT', q:'Your pilot is in goggles. What are you watching?',
   opts:['The video feed over their shoulder','The aircraft itself, the whole battery','Your phone, for the timer','The pilot\'s hands'], a:1,
@@ -2375,10 +2410,11 @@ var GS_QUIZ = [
   opts:['LANDING','BATTERY','PERSON','CLEAR'], a:1,
   why:'BATTERY tells the spotter the quad is coming home now, before the LANDING call.' }
 ,
-/* --- FAA Event Exam (2026-10-26, reworked 2026-10-27 around Part 107): twenty drawn per attempt --- */
-{ mod:'FAA', q:'Which FAA rules does a club event flight use?',
-  opts:['Recreational, it\'s a student club','Part 107, every time','Whichever the pilot picks','None, it\'s on school property'], a:1,
-  why:'Every event flight is flown by Part 107. No guessing which rules apply.' },
+/* --- FAA Event Exam (2026-10-26, reworked 2026-10-27 around Part 107): twenty-five drawn per attempt
+   since 2026-12-01, when the event-flights-are-Part-107 questions were rewritten (events don't need it) --- */
+{ mod:'FAA', q:'Do you need a Part 107 certificate to fly at a club event or race?',
+  opts:['Yes, for every event flight','No, club events and races don\'t need one','Only for races','Only after dark'], a:1,
+  why:'Club events and races don\'t need a Part 107 certificate. This exam still covers Part 107, the FAA\'s full rulebook for small drones.' },
 { mod:'FAA', q:'A clip for the school\'s Instagram, nobody paid. Which rules?',
   opts:['Recreational, there\'s no money','Part 107','None, it\'s a school','TRUST only'], a:1,
   why:'Purpose decides, not money. A flight for the school isn\'t purely for fun.' },
@@ -2388,8 +2424,8 @@ var GS_QUIZ = [
 { mod:'FAA', q:'How often does a certificated pilot do the recurrent training?',
   opts:['Never, it lasts forever','Every 24 calendar months, free online','Every year at a testing center','Only after an accident'], a:1,
   why:'The recurrent training keeps the certificate current: every 24 calendar months.' },
-{ mod:'FAA', q:'A pilot without a certificate wants to fly at an event. When can they?',
-  opts:['Never','Under the direct supervision of a certificated RPIC who can immediately take control','If an RPIC is somewhere at the event','If they\'ve passed TRUST'], a:1,
+{ mod:'FAA', q:'A pilot without a certificate wants to fly a Part 107 flight. When can they?',
+  opts:['Never','Under the direct supervision of a certificated RPIC who can immediately take control','If an RPIC is somewhere nearby','If they\'ve passed TRUST'], a:1,
   why:'Direct supervision, and the RPIC has to be able to take over right away. Nearby isn\'t enough.' },
 { mod:'FAA', q:'An FAA inspector or a police officer asks for your certificate. You:',
   opts:['Refuse, it\'s private','Show it - you\'re required to have it on you and show it when asked','Say you\'ll email it next week','Land and leave'], a:1,
@@ -2451,7 +2487,7 @@ var GS_QUIZ = [
 { mod:'FAA', q:'Fit to fly - which one is a no-go?',
   opts:['You ate lunch an hour ago','You took allergy medicine that makes you drowsy','You flew the sim this morning','You\'re wearing a jacket'], a:1,
   why:'Part 107 bars flying with any condition that affects safe flight. Check yourself like you check the drone.' },
-{ mod:'FAA', q:'A flight at an event breaks a parent\'s car mirror, $650 to fix. Nobody is hurt. What happens?',
+{ mod:'FAA', q:'A Part 107 flight breaks a parent\'s car mirror, $650 to fix. Nobody is hurt. What happens?',
   opts:['Nothing, nobody was hurt','The RPIC reports it to the FAA within 10 days, and the club report goes in the same day','Only the parent needs to know','Report it within a year'], a:1,
   why:'Property damage over $500, or a serious injury, is reported to the FAA within 10 days.' },
 { mod:'FAA', q:'On race day, who has the final call on the course?',
@@ -2501,8 +2537,8 @@ var GS_QUIZ = [
   opts:['Flip it and watch the marker slide into the arm range','Push the throttle up and listen for the motors to beep','Spin a motor in the Motors tab and see if it responds','Flip it and check for a green light on the receiver'], a:0,
   why:'The marker shows where the switch is right now. When it\'s inside the arm range, the range lights up. On the bench it lights red, not green, because it won\'t arm while the Configurator is connected.' },
 { mod:'BFI', q:'Angle mode is switched off. How does Betaflight fly?',
-  opts:['It levels itself as soon as you let go of the sticks','It refuses to take off until angle mode is back on','In rate mode, or acro: let go and it holds its angle','It holds its height and position like a camera drone'], a:2,
-  why:'Angle mode levels itself when you let go. With angle off, Betaflight flies in rate mode, also called acro, and it holds whatever angle you left it at.' },
+  opts:['It levels itself as soon as you let go of the sticks','It refuses to take off until angle mode is back on','In acro mode: let go and it holds its angle','It holds its height and position like a camera drone'], a:2,
+  why:'Angle mode levels itself when you let go. With angle off, Betaflight flies in acro mode, and it holds whatever angle you left it at.' },
 { mod:'BFI', q:'What must be true before you raise a slider in the Motors tab?',
   opts:['Props on, battery in, so you can see which way they spin','Props off, battery out: USB alone powers the motors','Props off, battery in, and the props-removed switch on','Props off, battery in, and the arm switch flipped on'], a:2,
   why:'The Motors tab spins motors without arming. Props stay off. USB alone can\'t spin the motors, so the battery goes in, and the props-removed switch confirms the props are off.' },
@@ -2523,25 +2559,25 @@ var GS_QUIZ = [
   why:'Every stick, pushed up or right, should grow its bar. A bar that moves the wrong way means that channel is reversed, and the drone would roll the opposite way to your stick. It doesn\'t fly until a mentor fixes it.' },
 { mod:'FLY', q:'Your Sim Flight recording is one minute, in one flight. What has to be in it?',
   opts:['An orbit around a gate, a Split-S, and three gaps without a crash','A flip, a roll, and a landing on the pad','Twenty seconds of steady hover in angle mode','Three clean race laps under the posted time'], a:0,
-  why:'That is the Sim Flight standard: a clean orbit around a gate, a Split-S, and three gaps without a crash, all in the one recorded flight.' },
+  why:'That is the Sim Flight standard: a clean orbit around a gate, a Split-S, and three gaps without a crash, all in the one recorded flight, in acro mode. The flying has to be smooth and natural: jerky flying won\'t earn the badge.' },
 { mod:'FLY', q:'How do you fly a Split-S?',
   opts:['Pull up into a half loop, then half-roll upright at the top and fly on, higher than you started','Half-roll to inverted with the throttle low, pull through a half loop, then throttle on, flying back the way you came','Yaw a slow 180 degrees in place at the same height, then pitch forward and fly back','Hold full throttle and pull back through a full loop until you are level where you started'], a:1,
   why:'A U-turn that spends height: roll inverted, pull through the bottom, throttle on. Enter with double the height you think you need, and if it feels wrong at the top, keep pulling.' },
 { mod:'FLY', q:'How is the Sim Flight badge earned?',
   opts:['It unlocks by itself once the kiosk logs five hours of sim time','The kiosk scores your recorded flight and awards the badge when you pass','You record one minute on the kiosk, and a mentor approves the clip in the club console','A mentor watches you fly the club Meteor 75 Pro in person'], a:2,
-  why:'Pick your sim on the kiosk (Liftoff for this badge), press Record and fly one minute. The kiosk uploads the clip and a mentor approves it in the club console. About five hours of practice is suggested, not required, and hours alone never earn it.' },
+  why:'Pick Liftoff or Liftoff: Micro Drones on a sim, press Record in the menu at the bottom of the screen and fly one minute. The sim uploads the clip and a mentor approves it in the club console. About five hours of practice is suggested, not required, and hours alone never earn it.' },
 { mod:'LOS', q:'What does the Line of Sight badge ask you to fly?',
-  opts:['A whoop in goggles, with a spotter watching it','A recorded sim lap in rate mode, at the kiosk','The Pavo 20 Pro in goggles, with a mentor beside you','A whoop in angle mode, no goggles, watched by eye'], a:3,
+  opts:['A whoop in goggles, with a spotter watching it','A recorded sim lap in acro mode, at the kiosk','The Pavo 20 Pro in goggles, with a mentor beside you','A whoop in angle mode, no goggles, watched by eye'], a:3,
   why:'Line of Sight means no goggles: a whoop like the club\'s Meteor, in angle mode, flown by eye.' },
 { mod:'LOS', q:'Why does the club teach line-of-sight flying?',
   opts:['So you can still land if the video cuts','So you never need a spotter beside you','The FAA bans goggles for brand-new pilots','It makes your recorded footage smoother'], a:0,
   why:'If the video cuts, a whoop you can see is one you can still land. You still fly with a spotter, every flight.' },
 { mod:'LOS', q:'Which four boxes make up the Line of Sight checkride?',
-  opts:['Head-height takeoff, 20-second steady hover, lap around a tree, smooth landing','Controlled takeoff, figure-eight through two gates, an orbit, landing on the pad','An orbit around a gate, a Split-S, three gaps in a row, then a landing','Takeoff, a 20-second hover in rate mode, a flip and a roll, landing'], a:0,
+  opts:['Head-height takeoff, 20-second steady hover, lap around a tree, smooth landing','Controlled takeoff, figure-eight through two gates, an orbit, landing on the pad','An orbit around a gate, a Split-S, three gaps in a row, then a landing','Takeoff, a 20-second hover in acro mode, a flip and a roll, landing'], a:0,
   why:'Takeoff to head height, a 20-second steady hover, a lap around a tree, a smooth landing. The figure-eight and orbit belong to the Meteor 75 Pro Certification, and angle mode can\'t flip.' },
 { mod:'LOS', q:'How is the Line of Sight checkride judged?',
-  opts:['A mentor approves a one-minute clip you record at the kiosk','A mentor, in person: all four in one flight, once a day','A mentor, in person: one box per flight, over several days','A mentor, in person: as many tries as you have batteries'], a:1,
-  why:'A mentor who holds the badge watches in person. All four boxes in one flight, one attempt per day. The recorded clip is how Sim Flight is proved, not this badge.' },
+  opts:['A mentor approves a one-minute clip you record at the kiosk','A mentor, in person: all four in one flight, two attempts a day','A mentor, in person: one box per flight, over several days','A mentor, in person: as many tries as you have batteries'], a:1,
+  why:'A mentor who holds the badge watches in person. All four boxes in one flight, two attempts per day. The recorded clip is how Sim Flight is proved, not this badge.' },
 { mod:'LOS', q:'In angle mode, you let go of the right stick while the whoop is leaning. What happens?',
   opts:['It stays leaning','It keeps rolling','It levels itself','It drops straight down'], a:2,
   why:'In angle mode the stick asks for a lean angle. Let go and that\'s zero lean, so it levels itself. It can\'t flip.' },
@@ -2583,7 +2619,7 @@ var GS_QUIZ = [
   why:'The five Tier 0 badges: Sim Flight, Battery Care, Building, Betaflight Intro and Line of Sight. Soldering, Betaflight, Electrical Components, Radio Protocol and Freestyle Flight are Tier 1 badges on the road to the Pavo checkpoint.' },
 { mod:'MET', q:'Which Flight Clearance parts must you hold before your checkride flight?',
   opts:['FAA TRUST, Safe Flight, and the signed Pilot Agreement','None, because Flight Clearance only starts once you reach Tier 1','A Part 107 Remote Pilot certificate from the FAA','Only FAA TRUST, since Safe Flight and the Agreement come with Tier 1'], a:0,
-  why:'TRUST, Safe Flight and the Pilot Agreement (signed by you and a parent) come first, with the five Tier 0 badges ticked. Passing the flight adds the club Meteor to your Drone Portfolio, the last part of your Brophy Drone Certification. Spotter, the other part, isn\'t needed for this flight. Part 107 is for event flights.' },
+  why:'TRUST, Safe Flight and the Pilot Agreement (signed by you and a parent) come first, with the five Tier 0 badges ticked. Passing the flight adds the club Meteor to your Drone Portfolio, the last part of your Brophy Drone Certification. Spotter, the other part, isn\'t needed for this flight.' },
 { mod:'MET', q:'Which four items make up the Meteor checkride?',
   opts:['Stick basics, a clean orbit around a gate, a Split-S, and three gaps without a crash','A takeoff to head height, a 20-second steady hover, a lap around a tree, and a smooth landing','Three tiny gaps, a powerloop, a Matty flip, and a wildcard move the mentor picks','A controlled takeoff, a figure-eight through two gates, an orbit, a pad landing with no wall contact'], a:3,
   why:'Takeoff, figure-eight through two gates, orbit, and a landing on the pad with no wall contact. The other lists come from the Sim Flight, Line of Sight and Freestyle Flight checkrides.' },
@@ -2591,8 +2627,8 @@ var GS_QUIZ = [
   opts:['The kiosk, from a one-minute recording','A mentor, in person, watching you fly','An officer, from a photo you submit','Nobody - you tick the boxes yourself on Pilot Path'], a:1,
   why:'Real-drone checkrides are judged in person by a mentor. Recording a minute on the kiosk is how Sim Flight is proved, not this one.' },
 { mod:'MET', q:'Your orbit doesn\'t meet the standard today. What happens next?',
-  opts:['You fly just the orbit again on a fresh pack, while the mentor is still there','You try the whole flight again straight away, as long as the pack is still good','You come back another day and fly all four items again in one flight','The other three items count, and you only owe the orbit on your next visit'], a:2,
-  why:'Everything goes in one flight, and there\'s one attempt per day.' },
+  opts:['You fly just the orbit again on a fresh pack, while the mentor is still there','You fly all four items again in one flight: your second attempt that day, or another day','You try again as many times as you like until the orbit is clean','The other three items count, and you only owe the orbit on your next visit'], a:1,
+  why:'Everything goes in one flight, and there are two attempts per day.' },
 { mod:'MET', q:'You fly the checkride in goggles. Who has to keep eyes on the Meteor itself?',
   opts:['A spotter beside you, the whole battery','Nobody - the goggles show where it is','You, by lifting the goggles now and then','The mentor, only for the landing'], a:0,
   why:'In goggles you can\'t see the drone yourself, so a spotter watches it the whole battery. On a club drone a mentor is also there all session.' },
@@ -2705,8 +2741,8 @@ var GS_QUIZ = [
   opts:['The real spot, as low as you dare','A real drone indoors, near the kiosk','Open grass, three mistakes high','Anywhere outdoors: the sim proved it'], a:2,
   why:'The ladder: ten clean in a row in the sim, then open grass three mistakes high, then eventually the real spot. Never a first try outdoors, low, or near people.' },
 { mod:'FRS', q:'How is the Freestyle Flight checkride run?',
-  opts:['One item per sim flight over several days, each signed off by a mentor, retakes any time','One real flight on the club Pavo 20 Pro, judged in person by a mentor, with a spotter','Three flights in a club sim, best one counts, judged by a mentor, retakes any time','One sim flight with all six boxes, judged in person by a mentor, one attempt per day'], a:3,
-  why:'Everything in one sim flight, judged in person by a mentor, one attempt per day. The six boxes are smooth lines, three tiny gaps, a power loop, a trippy spin, a Matty flip and a wildcard.' },
+  opts:['One item per sim flight over several days, each signed off by a mentor, retakes any time','One real flight on the club Pavo 20 Pro, judged in person by a mentor, with a spotter','Three flights in a club sim, best one counts, judged by a mentor, retakes any time','One sim flight with all six boxes, judged in person by a mentor, two attempts per day'], a:3,
+  why:'Everything in one sim flight, judged in person by a mentor, two attempts per day. The six boxes are smooth lines, three tiny gaps, a power loop, a trippy spin, a Matty flip and a wildcard.' },
 { mod:'FRS', q:'You can power loop in the sim. What do you need before trying it on a real drone at Brophy?',
   opts:['Your Flight Clearance, a spotter, and a yes on the school\'s flight request form, filed 24 hours ahead','Your Freestyle Flight badge and a mentor watching closely, with no form needed for a short hop','Your Flight Clearance and a mentor\'s verbal OK on the day, so no flight request form is needed','A spotter and a yes on the school\'s flight request form, filed on the morning of the day you fly'], a:0,
   why:'Every goggle flight with a real drone needs a spotter: that\'s the law. On campus you also need your Flight Clearance and a yes on the school\'s flight request form, linked on the club website\'s Fly page, filed 24 hours ahead. A badge is never permission. The sims never need a form.' },
@@ -2745,7 +2781,7 @@ var GS_QUIZ = [
   why:'Takeoff with a spotter, a figure-eight, an orbit, through a gate, and a clean landing on the pad touching nothing else. The list with two gates and no wall contact is close to the Meteor checkride; the powerloop list is from Freestyle Flight; the tree-lap list is close to Line of Sight.' },
 { mod:'PAV', q:'How is the Pavo checkride judged?',
   opts:['By the kiosk, from a one-minute flight recording you upload','By you, ticking each item off on Pilot Path','In person, by a mentor who holds the badge, in one flight','By an officer, from a flight video on Google Drive'], a:2,
-  why:'Real-drone checkrides are judged in person by a mentor who holds the badge: all five items in one flight, one attempt a day. Miss one and you fly all five again another day. A one-minute kiosk recording is how Sim Flight is proved, not this one.' },
+  why:'Real-drone checkrides are judged in person by a mentor who holds the badge: all five items in one flight, two attempts a day. Miss one and you fly all five again on your next attempt. A one-minute kiosk recording is how Sim Flight is proved, not this one.' },
 { mod:'PAV', q:'You fly the checkride in goggles. Who keeps eyes on the Pavo itself?',
   opts:['A spotter beside you, the whole battery','Nobody - the goggles show where it is','You, by lifting the goggles now and then','The mentor, only for the landing'], a:0,
   why:'In goggles you can\'t see the drone, so a spotter beside you watches it the whole battery. On a club drone a mentor is also there all session.' },
@@ -2804,16 +2840,16 @@ var GS_QUIZ = [
   opts:['Three clean laps of the club race course under the posted time','The hallway course on one battery, with zero wall contact','A takeoff, a figure-eight and two orbits in the gym','The hallway course in the sim, then a photo for a mentor'], a:1,
   why:'The club hallway course on one battery, and zero wall contact. Three laps under the posted time is the Racing badge.' },
 { mod:'IND', q:'How is the Indoor Proximity checkride judged?',
-  opts:['A mentor with the badge, in person: one flight, one attempt a day','You record a minute with the kiosk\'s Record Flight and a mentor approves the clip','A mentor watches three runs on the same day and counts your best two','You send a Google Drive link of your run and a mentor reviews it later'], a:0,
-  why:'Like every real-drone flight badge, it\'s judged in person by a mentor: everything in one flight, one attempt per day.' },
+  opts:['A mentor with the badge, in person: one flight, two attempts a day','You record a minute with the kiosk\'s Record Flight and a mentor approves the clip','A mentor watches three runs on the same day and counts your best two','You send a Google Drive link of your run and a mentor reviews it later'], a:0,
+  why:'Like every real-drone flight badge, it\'s judged in person by a mentor: everything in one flight, two attempts per day.' },
 { mod:'IND', q:'On your checkride, your duct brushes a wall once, and the rest of the run is perfect. What happens?',
-  opts:['It passes - the ducts are there to take bumps like that','The mentor lets you restart the course from that spot','Attempt over; fly the whole course again another day','It passes, as long as nothing on the drone broke'], a:2,
-  why:'Zero wall contact means zero, and a duct is part of the drone. One attempt a day, so the next try is another day, the whole course in one flight.' },
+  opts:['It passes - the ducts are there to take bumps like that','The mentor lets you restart the course from that spot','Attempt over; fly the whole course again on your next attempt','It passes, as long as nothing on the drone broke'], a:2,
+  why:'Zero wall contact means zero, and a duct is part of the drone. Two attempts a day, and each one is the whole course in one flight.' },
 { mod:'IND', q:'On your checkride, your pack is running low two-thirds of the way down the course. What now?',
   opts:['Land, swap packs, and finish the course','Push on - you\'re nearly at the end','Speed up to finish before it dies','Land, and that attempt is over'], a:3,
   why:'The whole course is flown on one battery, so start on a full pack. A low pack means you land, and no swapping packs to finish.' },
 { mod:'IND', q:'Why lower your rates for tight spaces?',
-  opts:['It makes the pack last longer, so the course fits on one battery','A small stick nudge turns it slower, so mistakes stay small','It stops the quad from ever flipping, even in rate mode','It raises the quad\'s top speed down the long straights'], a:1,
+  opts:['It makes the pack last longer, so the course fits on one battery','A small stick nudge turns it slower, so mistakes stay small','It stops the quad from ever flipping, even in acro mode','It raises the quad\'s top speed down the long straights'], a:1,
   why:'Rates set how fast the quad rotates for how far you move the stick. Lower rates make every nudge gentler.' },
 { mod:'IND', q:'Where does the badge suggest you fly the hallway course first?',
   opts:['At the rally race','In a netted cage','Outside on the field','In the sim'], a:3,
@@ -2852,8 +2888,8 @@ var GS_QUIZ = [
   opts:['Every gate in order, the right way through, no crash','Every gate in any order, as long as you don\'t crash','Every gate in order, through whichever side is quicker','Any lap under the posted time, whatever happened on it'], a:0,
   why:'Clean means every gate, in order, the right way through, with no crash and no missed gate.' },
 { mod:'RAC', q:'How is the Racing checkride judged?',
-  opts:['From a lap video you upload to the club console','From your three best laps across that week\'s flights','In person by a mentor, in one flight, one try a day','By the race director, during a heat at the rally race'], a:2,
-  why:'Every flight checkride is judged in person by a mentor who holds the badge: all three boxes in one flight, one attempt a day. Miss one, and try again another day.' },
+  opts:['From a lap video you upload to the club console','From your three best laps across that week\'s flights','In person by a mentor, in one flight, two tries a day','By the race director, during a heat at the rally race'], a:2,
+  why:'Every flight checkride is judged in person by a mentor who holds the badge: all three boxes in one flight, two attempts a day. Miss one, and fly all three again on your next attempt.' },
 { mod:'RAC', q:'What does passing the Racing badge give you?',
   opts:['It lets you fly race days without the flight request form','It lets you fly the club course any day, without a mentor there','It moves you straight up to Tier 3, with no Event Pilot checkpoint','It\'s one of the rally race badges, and counts toward Event Pilot'], a:3,
   why:'It\'s one of the badges you need for the rally race, and one of the Tier 2 badges on the way to the Event Pilot checkpoint, the step into Tier 3. It never says you may fly: every campus flight still needs a yes on the school\'s flight request form, at least 24 hours ahead.' },
@@ -2896,27 +2932,18 @@ var GS_QUIZ = [
 { mod:'EVP', q:'Which five badges come before the Event Pilot checkpoint?',
   opts:['Soldering, Betaflight, Electrical Components, Radio Protocol and Freestyle Flight','FAA TRUST, Safe Flight, Spotter, the Pilot Agreement and the Drone Portfolio','Battery Care, Building, Betaflight Intro, Line of Sight and Event Ops','Event Ops, Cinematography, Indoor Proximity, Racing and the FAA Event Exam'], a:3,
   why:'The five Tier 2 badges: Event Ops, Cinematography, Indoor Proximity, Racing and the FAA Event Exam. TRUST, Safe Flight, Spotter, the Pilot Agreement and the Drone Portfolio are Flight Clearance; Soldering, Betaflight and the rest are the Tier 1 road to the Pavo flight.' },
-{ mod:'EVP', q:'Which FAA rules does every Event Pilot flight use?',
-  opts:['Recreational rules, as long as nobody is paid','Part 107, every time, paid or not','Part 107, but only for flights after dark','None, because school events are exempt'], a:1,
-  why:'Every event flight is a Part 107 flight, paid or not. Flying for the school is never purely for your own fun.' },
-{ mod:'EVP', q:'You don\'t hold a Remote Pilot Certificate. How can you fly at an event?',
-  opts:['Under your TRUST certificate, as a recreational flight','With a spotter beside you, in place of the certificate','Under the direct supervision of a certificated RPIC','You can\'t: only certificated pilots fly at events'], a:2,
-  why:'An event flight has one remote pilot in command with a Remote Pilot Certificate. Without one, you fly under that RPIC\'s direct supervision, and they must be able to take control at once.' },
-{ mod:'EVP', q:'What does the RPIC\'s direct supervision need, beyond being at the event?',
-  opts:['A takeover agreed and tested before the event','The RPIC watching your goggle feed on a screen','The RPIC flying the first battery to show you the zone','Nothing more, because standing nearby is enough'], a:0,
-  why:'Nearby isn\'t enough. The RPIC must be able to take control at once, with a takeover the two of you agreed and tested before the event.' },
-{ mod:'EVP', q:'At an event, nobody can say who the remote pilot in command is. What happens?',
-  opts:['The most experienced pilot on the crew becomes the RPIC','Nothing flies: no named RPIC means no flight','It flies, and the mentor names the RPIC afterwards','It flies, as long as the spotter agrees to it'], a:1,
-  why:'If nobody can say who the RPIC is, it doesn\'t fly. The RPIC holds the certificate and has the final say, so someone has to be named before anything arms.' },
+{ mod:'EVP', q:'Do you need a Part 107 certificate to fly at a school event or a race?',
+  opts:['Yes, every event flight needs one','No, events and races don\'t need one','Only when the flight is after dark','Only for races, not for games'], a:1,
+  why:'Events and races don\'t need a Part 107 certificate. What they need is the Event Pilot path, your spotter, a mentor on site and a yes on the school\'s flight request form.' },
 { mod:'EVP', q:'Which drone does the club fly at events?',
   opts:['The Cinebot 35, a ducted cinewhoop with LED strips','A 5-inch freestyle quad, for speed and range','The Meteor 75 Pro, because it\'s the lightest','Any drone that\'s listed in the pilot\'s Drone Portfolio'], a:0,
   why:'Events fly the Cinebot 35 with its LED strips. A 5-inch is never flown at an event.' },
-{ mod:'EVP', q:'Before a night game, what lighting does Part 107 require?',
+{ mod:'EVP', q:'Before a night game, what lighting do the FAA\'s rules require?',
   opts:['A flashing anti-collision light visible for 3 statute miles','LED strips on the arms, bright enough to see from the stands','A steady white light, visible from the crowd line','None, since a spotter watches it the whole time'], a:0,
-  why:'Part 107 allows flying at night or in twilight only with a lit anti-collision light visible for at least 3 statute miles, flashing fast enough to avoid a collision. It\'s on and checked before a night game. The Cinebot\'s LED strips help the spotter see it, but strips that don\'t flash or reach 3 statute miles don\'t meet the rule.' },
+  why:'The FAA allows flying at night or in twilight only with a lit anti-collision light visible for at least 3 statute miles, flashing fast enough to avoid a collision. It\'s on and checked before a night game. The Cinebot\'s LED strips help the spotter see it, but strips that don\'t flash or reach 3 statute miles don\'t meet the rule.' },
 { mod:'EVP', q:'You fly the Cinebot in goggles at an event. Who keeps it in sight?',
   opts:['The RPIC, watching your goggle feed on a screen','You, by keeping an eye on the OSD in your goggles','Your spotter, beside you, for the whole battery','The people standing along the crowd line'], a:2,
-  why:'In goggles you can\'t see the drone, so Part 107 needs a visual observer: your spotter, beside you, watching the aircraft itself the whole battery. A goggle feed or the OSD doesn\'t count.' },
+  why:'In goggles you can\'t see the drone, so the FAA\'s rules need a visual observer: your spotter, beside you, watching the aircraft itself the whole battery. A goggle feed or the OSD doesn\'t count.' },
 { mod:'EVP', q:'What does CLEAR from your spotter mean?',
   opts:['Stop and land now, the flight is over','The zone is empty, and you may arm','The video channel is free to use','The battery is charged and ready'], a:1,
   why:'CLEAR is the spotter\'s call that the zone is empty. Then, and only then, you may arm.' },
@@ -2931,7 +2958,7 @@ var GS_QUIZ = [
   why:'Closer than the line allows is the mentor on site\'s call. If the answer is no, the shot changes, not the line. Nothing flies over anyone who isn\'t crew.' },
 { mod:'EVP', q:'How is the Event Pilot checkpoint judged?',
   opts:['In one flight at a real event, signed off by a mentor on site','By this quiz alone, scored at 80 percent on the kiosk','With a one-minute sim flight recorded on the IC kiosk','With a photo of your flight zone, submitted on the club website'], a:0,
-  why:'The checkride is a real school event or race. Your zone is set up and briefed, your spotter is beside you, and a mentor on site watches in person and signs it off: one flight, one attempt a day. The quiz is the knowledge part, done first.' },
+  why:'The checkride is a real school event or race. Your zone is set up and briefed, your spotter is beside you, and a mentor on site watches in person and signs it off: one flight, two attempts a day. The quiz is the knowledge part, done first.' },
 { mod:'EVP', q:'You passed Event Pilot last week. May you fly at tonight\'s game on campus?',
   opts:['Yes, Tier 3 is standing permission for every school event','Only with a yes on the school\'s flight request form','Yes, as long as a mentor is on site to watch you fly','Yes, as long as your spotter and the organizer agree'], a:1,
   why:'Passing never equals permission. Every campus flight, events included, needs a yes on the school\'s flight request form, filed at least 24 hours ahead. For events, a mentor files it.' }

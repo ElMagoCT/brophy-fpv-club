@@ -60,7 +60,7 @@ TRACK_COLOR = {'flight': 'var(--sky)', 'build': 'var(--amber)', 'know': 'var(--g
 TYPE_NAME = {'knowledge': 'Quiz', 'bench': 'Bench', 'witnessed': 'Witnessed', 'auto': 'Automatic'}
 
 TIERS = [
-  dict(id='t0', n=0, short='Simulator', fly='the five FPV sims in the IC, on the club radio', drones=['radio'], color='var(--sky)'),
+  dict(id='t0', n=0, short='Simulator', fly='five FPV simulators on the two sim computers in the IC, on the club radio', drones=['radio'], color='var(--sky)'),
   dict(id='t1', n=1, short='Meteor 75 Pro', fly='the club Meteor 75 Pro · sub-250 g whoop · indoors', drones=['whoop'], color='var(--violet)'),
   dict(id='t2', n=2, short='Pavo 20 Pro', fly='the Pavo 20 Pro · 2-inch cinewhoop · the first full-size airframe', drones=['pavo'], color='var(--rust)'),
   dict(id='t3', n=3, short='Event Pilot', fly='the Cinebot at a school event · always with a spotter', drones=['cinebot_led'], color='var(--green)'),
