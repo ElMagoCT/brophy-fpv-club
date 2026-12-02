@@ -88,6 +88,13 @@
    qn: questions per quiz attempt when it is not 10 (FAA Event Exam: 20);
    must match the quiz lesson's qn in gs-content.js.
 
+   2026-12-01 (Micah): Spotter MOVED to Flight Clearance (tier 'cl', after Safe Flight;
+   five parts now) and the Meteor checkpoint needs it like TRUST, Safe Flight and the
+   Pilot Agreement. Pilot Path shows those four as ONE card, "Flight Clearance", the
+   sixth on the Tier 1 path, linking to ../clearance/. Event Pilot's path is five badges.
+   Badge ids, quiz ids and earned badges are unchanged; Spotter is no longer counted
+   toward a pilot's total, like every clearance part.
+
    type: 'knowledge'  video + quiz at 80 %, earned by the kiosk itself
          'bench'      step checklist, a photo submitted here, a mentor reviews it
          'witnessed'  a mentor watches you do it and signs it off
@@ -118,7 +125,7 @@
     /* 2026-10-20: Flight Clearance - the Brophy Drone Certification. Shown on
        ../clearance/ (../fly/ redirects there), never a tier,
        never counted. n = -2 keeps it out of every "n >= 0" tier loop. */
-    { id: 'cl', n: -2, name: 'Brophy Drone Certification', gear: 'Flight Clearance on the website · four badges, then ask before every flight', color: 'var(--rust)', gate: '' }
+    { id: 'cl', n: -2, name: 'Brophy Drone Certification', gear: 'Flight Clearance on the website · five badges, then ask before every flight', color: 'var(--rust)', gate: '' }
   ];
   /* The club's drones (2026-10-20). Each sits in every pilot's Drone
      Portfolio faded out and is unlocked by the checkpoint that certifies it. */
@@ -216,8 +223,10 @@
       resources: [{ id: 'gs-los-01', t: 'Which way is left?', drill: true }, { id: 'gs-fly-03', t: 'Hover Trainer', drill: true }, { id: 'gs-los-02', t: 'Gate Run', drill: true }, { id: 'gs-los-03', t: 'Lost orientation recovery', drill: true },
                   { v: VID.los }, { v: VID.throttle }] },
     { id: 'tiny-whoop', quiz: 'gs-met-quiz', tier: 't0', track: 'flight', type: 'witnessed', name: 'Meteor 75 Pro Certification', checkpoint: true, est: 'one flight · about 15 min', rule: ONE_GO,
-      /* 2026-11-27 (Micah): FAA TRUST, Safe Flight and the Pilot Agreement come before this checkpoint too */
-      needs: ['faa-trust', 'safe-flight', 'pilot-agreement'],
+      /* 2026-11-27 (Micah): FAA TRUST, Safe Flight and the Pilot Agreement come before this checkpoint too.
+         2026-12-01: Spotter too (it moved to Flight Clearance): every part but the Drone Portfolio,
+         which this checkpoint fills. Pilot Path shows them as one card, Flight Clearance. */
+      needs: ['faa-trust', 'safe-flight', 'spotter', 'pilot-agreement'],
       do: 'Checkpoint into Tier 1: the Meteor 75 Pro in goggles.', why: 'Your first real flight. Pass it and you\'re Tier 1, and the club Meteor goes into your Drone Portfolio.',
       reqs: [WATCH('gs-met-quiz'),
              { t: 'The Meteor set up with a mentor', d: 'accelerometer calibrated and receiver bound, before you fly (the Betaflight Intro steps)', k: 10 },
@@ -268,9 +277,6 @@
       resources: [{ v: VID.pavo }, { v: VID.turns }, { v: VID.orbit }] },
 
     // ---------------- Tier 2 · Full-size -> checkpoint Event Pilot
-    { id: 'spotter', quiz: 'gs-spt-quiz', tier: 't2', track: 'crew', type: 'knowledge', name: 'Spotter', est: 'about 5 min',
-      do: 'Video and quiz: the spotter’s job and the calls.', why: 'FPV pilots can’t see around themselves; at an event a spotter stands beside every pilot.',
-      resources: [{ id: 'gs-spt-01', t: 'The spotter’s job' }, { id: 'gs-spt-02', t: 'What to call' }] },
     { id: 'event-ops', quiz: 'gs-evt-quiz', tier: 't2', track: 'know', type: 'witnessed', name: 'Event Ops', est: 'about 40 min',
       do: 'Video and quiz, then run a real flight-zone setup.', why: 'Flying at a game or rally, and a plan for when it goes wrong.',
       reqs: [WATCH('gs-evt-quiz'),
@@ -316,13 +322,17 @@
              { t: 'A mentor on site signs it off', k: 2 }] },
 
     // ---------------- Flight Clearance (tier 'cl', 2026-10-20) - the Brophy Drone Certification.
-    // Four parts on ../clearance/; never a tier, never counted. Order here is the page order.
+    // Five parts on ../clearance/; never a tier, never counted. Order here is the page order.
+    // 2026-12-01 (Micah): Spotter moved here from the Tier 2 path.
     { id: 'faa-trust', tier: 'cl', track: 'know', type: 'bench', name: 'FAA TRUST', est: 'about 20 min',
       do: 'Take the free TRUST test and send a photo of the certificate.', why: 'Federal requirement for every recreational flyer, before the first real flight.',
       steps: [{ t: 'Take the free TRUST test (about 20 min, can\'t be failed)', v: VID.trust, link: TRUST_TEST }, 'Submit a photo or PDF of the certificate, name readable'] },
     { id: 'safe-flight', quiz: 'gs-saf-quiz', tier: 'cl', track: 'know', type: 'knowledge', name: 'Safe Flight', est: 'about 10 min',
       do: 'Know and follow the Brophy FPV safe-flight rules.', why: 'The rules everyone flies by once there\'s real hardware involved.',
       resources: [{ id: 'gs-saf-01', t: "Who's flying, who's watching" }, { id: 'gs-saf-02', t: 'The Brophy FPV rules sheet' }, { id: 'gs-saf-03', t: 'Go / No-Go', drill: true }] },
+    { id: 'spotter', quiz: 'gs-spt-quiz', tier: 'cl', track: 'crew', type: 'knowledge', name: 'Spotter', est: 'about 5 min',
+      do: 'Video and quiz: the spotter’s job and the calls.', why: 'Every flight at Brophy has a spotter, and in the club you’ll spot more often than you fly.',
+      resources: [{ id: 'gs-spt-01', t: 'The spotter’s job' }, { id: 'gs-spt-02', t: 'What to call' }] },
     { id: 'pilot-agreement', tier: 'cl', track: 'know', type: 'bench', kind: 'paper', name: 'Pilot Agreement', est: 'about 10 min, plus a parent',
       do: 'Read the terms, print the signing paper, sign it with a parent, send a photo of it.', short: 'Read the terms, sign the paper with a parent, send a photo.',
       why: 'A simple, clear reminder that you\'re flying expensive equipment and are responsible for how you use it, signed by you and a parent or guardian (Mr. Reasy and Mr. Burr asked for that).',
@@ -419,7 +429,7 @@
     /* the other badges of a checkpoint's tier */
     mates: function (b) { return B.filter(function (x) { return x !== b && x.tier === b.tier && !x.checkpoint; }); },
     /* everything a checkpoint needs: its tier's other badges, then any Flight Clearance parts it
-       names in `needs` (the Meteor checkpoint: TRUST, Safe Flight, the Pilot Agreement; 2026-11-27) */
+       names in `needs` (the Meteor checkpoint: TRUST, Safe Flight, Spotter, the Pilot Agreement; 2026-11-27, Spotter 2026-12-01) */
     prereqs: function (b) {
       var extra = (b.needs || []).map(function (id) { return B.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
       return window.FS.mates(b).concat(extra);

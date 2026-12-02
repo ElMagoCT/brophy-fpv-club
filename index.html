@@ -835,7 +835,7 @@ function renderStats(){
    Same ids as tier 'el' in flightschool/badges.js. */
 var BONUS_BADGES = { editing: 1, tuning: 1, 'fleet-steward': 1, mentor: 1,
   /* 2026-10-20: the Flight Clearance parts (tier 'cl') are not counted either */
-  'faa-trust': 1, 'safe-flight': 1, 'pilot-agreement': 1, 'drone-portfolio': 1 };
+  'faa-trust': 1, 'safe-flight': 1, spotter: 1, 'pilot-agreement': 1, 'drone-portfolio': 1 };
 /* 2026-11-25: read from the catalogue when it loaded, so a new bonus or clearance
    badge can't be counted by mistake; the list above is the fallback */
 if (window.FS && FS.BADGES && FS.counted) { BONUS_BADGES = {}; FS.BADGES.forEach(function (b) { if (!FS.counted(b)) BONUS_BADGES[b.id] = 1; }); }
@@ -895,19 +895,20 @@ function countedBadges(p){
   return (p.badges || []).filter(function (id) { return !BONUS_BADGES[id]; });
 }
 /* 2026-10-20: the Brophy Drone Certification, from the kiosk snapshot: TRUST,
-   Safe Flight and the signed agreement on file, plus a drone in the portfolio
+   Safe Flight, Spotter (2026-12-01) and the signed agreement on file, plus a drone in the portfolio
    (an approved personal drone awards drone-portfolio; a club drone comes with
    its checkpoint). Shown as a check after the pilot's name. */
 function certified(p){
   var b = p.badges || [];
   function has(id){ return b.indexOf(id) >= 0; }
-  return has('faa-trust') && has('safe-flight') && has('pilot-agreement') && (has('drone-portfolio') || has('tiny-whoop') || has('pavo-flight'));
+  return has('faa-trust') && has('safe-flight') && has('spotter') && has('pilot-agreement') && (has('drone-portfolio') || has('tiny-whoop') || has('pavo-flight'));
 }
 function nameHtml(p){ return esc(p.name) + (certified(p) ? ' <span class="cert" title="Brophy Drone Certification">&#10003;</span>' : ''); }
-/* the four parts, in the order of the Flight Clearance page */
+/* the five parts, in the order of the Flight Clearance page (Spotter since 2026-12-01) */
 var CERT_PARTS = [
   { t: 'FAA TRUST', has: function (b) { return b.indexOf('faa-trust') >= 0; } },
   { t: 'Safe Flight', has: function (b) { return b.indexOf('safe-flight') >= 0; } },
+  { t: 'Spotter', has: function (b) { return b.indexOf('spotter') >= 0; } },
   { t: 'Pilot Agreement', has: function (b) { return b.indexOf('pilot-agreement') >= 0; } },
   { t: 'Drone Portfolio', has: function (b) { return b.indexOf('drone-portfolio') >= 0 || b.indexOf('tiny-whoop') >= 0 || b.indexOf('pavo-flight') >= 0; } }
 ];
@@ -924,13 +925,13 @@ function renderCerts(){
   var html = '<div class="k">Certified · <b>' + done.length + '</b></div>';
   html += done.length
     ? '<div class="names">' + done.map(function (p) { return '<span' + (isMe(p) ? ' class="me"' : '') + '>' + esc(p.name) + '</span>'; }).join(', ') + '</div>'
-    : '<div class="none">Nobody yet. Four badges, about 45 minutes, on <a href="clearance/">Flight Clearance</a>.</div>';
+    : '<div class="none">Nobody yet. Five badges, about 50 minutes, on <a href="clearance/">Flight Clearance</a>.</div>';
   if (wip.length){
     html += '<div class="k" style="margin-top:4px">Working on it · ' + wip.length + '</div><div class="wip">' + wip.map(function (r) {
       var n = r.parts.filter(Boolean).length;
       var pips = r.parts.map(function (on, i) { return '<i' + (on ? ' class="on"' : '') + ' title="' + esc(CERT_PARTS[i].t + (on ? ' ✓' : '')) + '"></i>'; }).join('');
       return '<div class="w' + (isMe(r.p) ? ' me' : '') + '" title="' + esc(r.parts.map(function (on, i) { return CERT_PARTS[i].t + (on ? ' ✓' : ' ·'); }).join(', ')) + '">' +
-        '<span class="nm">' + esc(r.p.name) + '</span><span class="pips">' + pips + '</span><span class="n">' + n + '/4</span></div>';
+        '<span class="nm">' + esc(r.p.name) + '</span><span class="pips">' + pips + '</span><span class="n">' + n + '/' + CERT_PARTS.length + '</span></div>';
     }).join('') + '</div>';
   }
   $('certs').innerHTML = html;

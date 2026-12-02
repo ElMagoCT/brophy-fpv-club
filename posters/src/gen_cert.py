@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """02-cert: the Flight Clearance poster, its own clean modern page on white
-(Micah, 2026-10-23: not the trail style). The four badges of the Brophy Drone
+(Micah, 2026-10-23: not the trail style). The five badges of the Brophy Drone
 Certification come from badges.js (tier 'cl'); the permission steps are the
 Flight Clearance page's.
 
@@ -87,7 +87,7 @@ TEMPLATE = '''<!doctype html>
   <div class="card">
     <div class="n">Step 1 &middot; once &middot; never expires</div>
     <h2>Get <span>Brophy Drone Certified</span></h2>
-    <p class="lead">Four badges on the Flight Clearance page. About 45 minutes, at home, all four reviewed by a mentor.</p>
+    <p class="lead">Five badges on the Flight Clearance page. About 50 minutes, at home, each one checked by a quiz or a mentor.</p>
     <ol>@@STEPS@@</ol>
     <div class="foot"><b>Done?</b> You are Brophy Drone Certified for every drone in your portfolio. Club drones are added when you pass their checkpoint on the Pilot Path.</div>
   </div>

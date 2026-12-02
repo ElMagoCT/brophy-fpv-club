@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
       <div class="card h"><div class="k">Video + quiz</div><div class="v">Most badges start with a short club video and a quiz. <b>80 % passes</b> and your best score counts. A quiz badge is yours as soon as you pass.</div></div>
       <div class="card h"><div class="k">Hands-on</div><div class="v">Building, Soldering, Betaflight and Tuning: follow the <b>Instructions</b>, then <b>submit a photo</b> and a mentor checks it.</div></div>
       <div class="card h"><div class="k">Flying</div><div class="v">Video and quiz first, then a mentor watches you fly it. <b>Sim Flight</b> is recorded on a sim instead.</div></div>
-      <div class="card h"><div class="k">Checkpoints</div><div class="v">Each tier ends in a checkpoint flight. It opens once <b>every badge before it</b> is earned. The Meteor checkpoint also needs <a href="../clearance/">TRUST, Safe Flight and the Pilot Agreement</a>. Event Pilot works the same way. Passing <b>isn&rsquo;t permission to fly</b>: get <a href="../clearance/">Flight Clearance</a>, then ask Mr. Burr 24 h before every campus flight.</div></div>
+      <div class="card h"><div class="k">Checkpoints</div><div class="v">Each tier ends in a checkpoint flight. It opens once <b>every badge before it</b> is earned. On the Tier 1 path that includes <a href="../clearance/">Flight Clearance</a>: TRUST, Safe Flight, Spotter and the Pilot Agreement. Passing <b>isn&rsquo;t permission to fly</b>: finish Flight Clearance, then ask Mr. Burr 24 h before every campus flight.</div></div>
       <div class="card h"><div class="k">Already fly?</div><div class="v">If you&rsquo;ve already proven a skill, a <b>mentor can check that badge off</b>. Show them at the club.</div></div>
     </div>
   </details>
@@ -509,18 +509,20 @@ function nextUp() {
 function nextUpRaw() {
   for (var i = 0; i < 3; i++) {
     var bs = prereqs(i), cp = checkpointOf(i), open = bs.filter(function (b) { return !status(b).earned; });
+    /* the Tier 1 path's sixth card is Flight Clearance (2026-12-01) */
+    var cl = i === 0 ? clStatus() : null, of = bs.length + (cl ? 1 : 0), got = bs.length - open.length + (cl && cl.earned ? 1 : 0);
     if (open.length) {
       var pick = open.filter(function (b) { return b.type === 'knowledge' || b.type === 'bench'; })[0] || open[0];
       var verb = { knowledge: watchQuiz(pick), bench: 'work through the steps at the kiosk', witnessed: 'ask a mentor to watch you', auto: 'keep flying the sim' }[pick.type];
       if (FS.both(pick)) verb = pick.record ? (status(pick).quizPassed ? 'quiz passed - record your minute on the kiosk' : watchQuiz(pick) + ', then record a minute on the kiosk')
                                             : (status(pick).quizPassed ? 'quiz passed - ask a mentor to watch you' : watchQuiz(pick) + ', then a mentor watches you');
       if (pick.minHours && status(pick).needHours) verb = 'log ' + pick.minHours + ' h in the sim, then ask a mentor to judge it';
-      return { line: '<b>Tier ' + (i + 1) + ' path · ' + (bs.length - open.length) + ' of ' + bs.length + ' badges</b>',
+      return { line: '<b>Tier ' + (i + 1) + ' path · ' + got + ' of ' + of + ' badges</b>',
                badge: pick, label: 'Tier ' + (i + 1) + ' path', verb: verb };
     }
     var clOpen = cp && !status(cp).earned ? FS.prereqs(cp).filter(function (b) { return b.tier === 'cl' && !status(b).earned; }) : [];
     if (clOpen.length)
-      return { line: '<b>Tier ' + (i + 1) + ' path · every badge done ✓</b> Flight Clearance next',
+      return { line: '<b>Tier ' + (i + 1) + ' path · ' + got + ' of ' + of + ' badges</b> Flight Clearance next',
                badge: clOpen[0], label: 'Before the Tier ' + (i + 1) + ' checkpoint', verb: 'finish it on the Flight Clearance page' };
     if (cp && !status(cp).earned)
       return { line: '<b>Tier ' + (i + 1) + ' path · every prerequisite done ✓</b>',
@@ -562,15 +564,17 @@ function render() {
       (pilot && d ? '<span class="prog' + (d.n === d.of ? ' done' : '') + '">' + d.n + ' / ' + d.of + '</span>' : '') +
       (gate ? '<span class="gate">' + esc(gate) + '</span>' : '') + '</div>';
   }
-  function grid(bs) { return '<div class="badges">' + bs.map(function (b) { return card(b); }).join('') + '</div>'; }
+  function grid(bs, extra) { return '<div class="badges">' + bs.map(function (b) { return card(b); }).join('') + (extra || '') + '</div>'; }
   /* Page order: prerequisites for Tier 1, the Tier 1 checkpoint (the only
      thing beside the Tier 1 line), prerequisites for Tier 2, and so on. The
      anchors #t0..#t3 still land on "where Tier N is". */
   for (var i = 0; i < 3; i++) {
     var T = FS.TIERS[i], N = FS.TIERS[i + 1], bs = prereqs(i), cp = checkpointOf(i);
+    var d = countDone(bs), extra = '';
+    if (i === 0) { var c = clStatus(); d.of++; if (c.earned) d.n++; extra = clCard(c); }
     html += head('group', i === 0 ? 't0' : 'pre' + (i + 1), T.color, '',
-                 'Tier ' + (i + 1) + ' path', 'You fly: ' + T.gear, countDone(bs), 'Then the Tier ' + (i + 1) + ' checkpoint ↓',
-                 i === 0 ? 'Bonus Challenge: do this all in one CP and get to fly!' : '') + grid(bs) + '</div>';
+                 'Tier ' + (i + 1) + ' path', 'You fly: ' + T.gear, d, 'Then the Tier ' + (i + 1) + ' checkpoint ↓',
+                 i === 0 ? 'Bonus Challenge: do this all in one CP and get to fly!' : '') + grid(bs, extra) + '</div>';
     if (cp) html += head('tier', 't' + (i + 1), N.color, 'Tier ' + (i + 1), N.name, N.gear, null, 'Checkpoint') + card(cp) + '</div>';
   }
   var el = FS.TIERS.filter(function (t) { return t.id === 'el'; })[0];
@@ -656,6 +660,28 @@ function checklist(b) {
   }
   return null;
 }
+/* 2026-12-01 (Micah): Flight Clearance is the sixth card on the Tier 1 path. It is
+   the clearance parts the Meteor checkpoint needs (TRUST, Safe Flight, Spotter, the
+   Pilot Agreement: its `needs`), done once all are earned, and it links to
+   ../clearance/, where they are done. The Drone Portfolio, the fifth part, comes
+   with the Meteor itself. */
+function clStatus(cp) {
+  cp = cp || checkpointOf(0);
+  var ps = cp ? FS.prereqs(cp).filter(function (b) { return b.tier === 'cl'; }) : [];
+  var n = ps.filter(function (b) { return status(b).earned; }).length;
+  return { parts: ps, n: n, of: ps.length, earned: !!pilot && ps.length > 0 && n === ps.length };
+}
+function clCard(c) {
+  var names = c.parts.map(function (b) { return b.id === 'pilot-agreement' ? 'the ' + b.name : b.name; }), pct = c.of ? Math.round(c.n / c.of * 100) : 0;
+  var line = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');
+  var main = '<div class="lab"><span class="type">' + c.of + ' parts</span><span>' + esc(FS.TRACK.know) + '</span></div>' +
+    '<div class="nm">Flight Clearance' + (c.earned ? '<span class="st earned">done &#10003;</span>' : '') + '</div>' +
+    '<div class="do">' + esc(line) + ', on their own page.</div>' +
+    (pilot && !c.earned && c.n > 0 ? '<div class="meter"><i style="width:' + pct + '%"></i></div>' : '') +
+    '<div class="acts"><a class="btn' + (c.earned ? '' : ' primary') + '" href="../clearance/">Open Flight Clearance &rarr;</a></div>' +
+    (pilot && !c.earned ? '<div class="stline"><b>' + c.n + ' of ' + c.of + '</b> done</div>' : '');
+  return '<div class="card badge clr" data-id="flight-clearance" style="--t:var(--green)">' + main + '</div>';
+}
 /* 2026-10-15: Pete Burr's condition on the grant. Passing a checkpoint is a
    licence to ASK, never permission to fly: every campus flight is requested
    from Mr. Burr (his form on ../clearance/) at least 24 h ahead. Said
@@ -669,16 +695,22 @@ function permitLine(b) {
 /* the checkpoint's prerequisites: a box per badge, ticked once earned (tap one
    to jump to it), and the big check once every box is ticked */
 function prereqPanel(b) {
-  var mates = FS.prereqs(b), done = 0, cl = (b.needs || []).length;
+  /* 2026-12-01: the Flight Clearance parts it needs are ONE box, "Flight Clearance",
+     like the sixth card on the path; it links to that page (was a box per part) */
+  var mates = FS.prereqs(b).filter(function (m) { return m.tier !== 'cl'; }), done = 0;
   var li = mates.map(function (m) {
     var on = pilot && status(m).earned; if (on) done++;
     var inner = '<span class="tick' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span><span>' + esc(m.name) + '</span>';
-    /* a Flight Clearance part lives on its own page: the box links there (2026-11-27) */
-    if (m.tier === 'cl') return '<li class="cl' + (on ? ' on' : '') + '"><a href="../clearance/#' + m.id + '">' + inner + '<small title="On the Flight Clearance page">&#8599;</small></a></li>';
     return '<li class="' + (on ? 'on' : '') + '" data-goto="' + m.id + '">' + inner + '</li>';
   }).join('');
+  if ((b.needs || []).length) {
+    var c = clStatus(b), on = c.earned; if (on) done++;
+    li += '<li class="cl' + (on ? ' on' : '') + '"><a href="../clearance/"><span class="tick' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span>' +
+      '<span>Flight Clearance' + (pilot && !on ? ' · ' + c.n + ' of ' + c.of : '') + '</span><small title="On the Flight Clearance page">&#8599;</small></a></li>';
+    mates = mates.concat([null]);
+  }
   var all = pilot && done === mates.length;
-  var first = cl ? 'Every badge on this path comes first, plus TRUST, Safe Flight and the Pilot Agreement from Flight Clearance.' : 'Every badge on this path comes first.';
+  var first = 'Every badge on this path comes first.';
   var msg = !pilot ? first + ' Each box ticks itself as you earn it.'
     : (all ? '<b>All done.</b> Ask a mentor to watch your checkpoint.' : (mates.length - done) + ' to go. ' + first);
   return '<div class="pre"><div class="ph">Needs every badge' + (pilot ? ' · ' + done + ' of ' + mates.length : ' · ' + mates.length + ' badges') + '</div>' +
