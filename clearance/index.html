@@ -283,6 +283,37 @@ footer a{color:var(--ink)}
 .gate .gjoin b{color:var(--rust)}
 </style>
 <link rel="stylesheet" href="../site.css">
+<style id="declutter">
+/* 2026-12-01 (Micah: "apply similar formatting to the clearance page", after the Pilot Path's "a cleaned
+   version using the active formatting so people still know where everything is"). Same sections and
+   order; less chrome: no tan header box, the overview video as a button that opens the sheet, How it works
+   folded for everyone, lighter cards, one solid button per card (the rest read as links). */
+#paper-bg .grid-fine,#paper-bg .vignette{display:none}
+#paper-bg .grid{opacity:.14}
+header.title{background:none;border:0;box-shadow:none;padding:4px 0 0;align-items:center;gap:14px 26px}
+header.title>.ovw{margin:0}
+#who{display:none}   /* the site bar's Sign in / profile button does this */
+.stat{box-shadow:none}
+@media (min-width:860px){header.title:has(>.ovw){grid-template-columns:minmax(0,330px) minmax(0,640px) auto;justify-content:start;align-items:center}
+  header.title:has(>.ovw)>div:first-child{grid-row:auto}
+  header.title>.ovw{grid-column:auto;width:auto}}
+.ovwbtn{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border:1.5px solid var(--line-hard);border-radius:999px;
+  background-color:var(--glass-2);color:var(--ink);cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,transform .15s}
+.ovwbtn:hover{border-color:var(--rust);transform:translateY(-1px)}
+.ovwbtn:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ovwbtn .g{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:#fff;font-size:15px;padding-left:3px;flex:none}
+.ovwbtn b{display:block;font-family:var(--font-mono);font-weight:400;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.ovwbtn small{display:block;margin-top:3px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.howbox{margin-top:22px}
+.how .card{box-shadow:none;border-color:var(--line)}
+.card{box-shadow:0 1px 0 var(--line);border-color:var(--line)}
+.acts{gap:4px 6px}
+.acts .btn[data-act="instr"],.acts .btn[data-act="res"],.acts [data-photo]:not(.primary),.acts [data-lesson]:not(.primary){background:none;border-color:transparent;
+  box-shadow:none;min-height:34px;padding:0 6px;color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--line-hard);text-underline-offset:4px}
+.acts .btn[data-act="instr"]:hover,.acts .btn[data-act="res"]:hover,.acts [data-photo]:not(.primary):hover,.acts [data-lesson]:not(.primary):hover{color:var(--rust);text-decoration-color:var(--rust);background:none}
+.acts .vsoon{min-height:34px;font-size:12px;opacity:.75}
+footer{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+</style>
 </head>
 <body>
 
@@ -316,7 +347,7 @@ footer a{color:var(--ink)}
   </header>
 
 
-  <details class="howbox" id="howbox" open>
+  <details class="howbox" id="howbox">
     <summary class="eyebrow"><h2>How it works</h2><span class="line"></span><span class="hint">certification once, permission every flight</span></summary>
     <div class="how">
       <div class="card h"><div class="k">1 &middot; Get certified</div><div class="v">The <a href="#badges">Brophy Drone Certification</a>: five badges - FAA TRUST, Safe Flight, Spotter, the Pilot Agreement - and a drone in your portfolio. About <b>50 minutes</b>, at home. It never expires.</div></div>
@@ -455,7 +486,7 @@ function picker() {
 /* how-it-works: open until certified, closed after - unless the pilot toggles
    it themselves. `toggle` fires asynchronously, so a toggle that leaves the box
    in the state this page last set is ours; anything else is the pilot's. */
-var howTouched = false, howWant = true;
+var howTouched = false, howWant = false;
 $('howbox').addEventListener('toggle', function () { if ($('howbox').open !== howWant) howTouched = true; });
 function render() {
   var st = CL.status(), p = ST.pilot;
@@ -466,7 +497,7 @@ function render() {
   var loading = !!(p && st.pending);
   $('loadNote').hidden = !loading; $('halves').hidden = loading;
   if (loading) return;
-  if (!howTouched && !st.pending) { howWant = !(p && st.cleared); $('howbox').open = howWant; }
+  /* 2026-12-01 (Micah): How it works starts collapsed for everyone; it no longer opens itself until certified */
   $('halves').className = !p ? 'nobody' : (st.cleared ? 'cleared' : '');
   $('gateSec').hidden = !!p;
   if (!p && !$('gateSign')) {
@@ -871,7 +902,30 @@ function celebrate() {
 }
 
 /* ---------- boot ---------- */
-if (window.GS_VIDEOS) GS_VIDEOS.player($('ovw'), 'flight-overview');
+/* 2026-12-01 (Micah: "make the video a popup and a button so it all fits", on the Pilot Path first): a
+   header button that plays the overview in the sheet (#dlg), like a badge's Watch. Hidden until it exists. */
+var ovwBack = false;
+function ovwOpen() {
+  if (!window.GS_VIDEOS) return;
+  ovwBack = true;
+  GS_VIDEOS.stopAll();
+  DLG.kind = 'ovw'; DLG.id = null; DLG.back = true;
+  $('dlgKind').textContent = 'Video'; $('dlgTitle').textContent = 'Brophy flight overview';
+  $('dlg').classList.add('wide');
+  $('dlgBody').innerHTML = '<div id="dlgVid"></div>';
+  var H = GS_VIDEOS.player($('dlgVid'), 'flight-overview');
+  if (!$('dlg').open) $('dlg').showModal();
+  if (H && H.play) H.play();
+}
+(function () {
+  var box = $('ovw'), v = window.GS_VIDEOS && GS_VIDEOS.get && GS_VIDEOS.get('flight-overview');
+  if (!box) return;
+  if (!v || !(GS_VIDEOS.ready && GS_VIDEOS.ready('flight-overview'))) { box.hidden = true; return; }
+  box.innerHTML = '<button type="button" class="ovwbtn" id="ovwBtn"><span class="g" aria-hidden="true">&#9654;</span>' +
+    '<span><b>' + esc(v.title || 'Brophy flight overview') + '</b><small>' + esc(v.len ? 'Video · ' + v.len : 'Video') + '</small></span></button>';
+  $('ovwBtn').onclick = ovwOpen;
+  $('dlg').addEventListener('close', function () { if (ovwBack) { ovwBack = false; $('ovwBtn').focus(); } });
+})();
 CL.on(render);
 render();
 /* picking or switching a profile reloads the page (2026-10-20, Micah: things

@@ -94,3 +94,7 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   card (Watch outlined, Instructions / Resources / not-yet actions as links), plain-text permit note. The
   Flying-as box (`#pilot`) is hidden (the site bar's Sign in / profile does that job; its elements still exist
   for the script), and the overview video is a button (`#ovwBtn`, `ovwOpen()`) that plays it in `#dlg`.
+- Flight Clearance decluttered the same way (2026-12-01, Micah: "apply similar formatting to the clearance page"):
+  `<style id="declutter">` after the site.css link, no tan header box, `#who` hidden, both status cards kept,
+  the overview (`flight-overview`) a button (`#ovwBtn`, `ovwOpen()`) that plays it in `#dlg`. How it works is
+  collapsed by default for everyone on both pages (Micah); Clearance no longer opens it until certified.
