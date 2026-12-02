@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
       <div class="card h"><div class="k">Video + quiz</div><div class="v">Most badges start with a short club video and a quiz. <b>80 % passes</b> and your best score counts. A quiz badge is yours as soon as you pass.</div></div>
       <div class="card h"><div class="k">Hands-on</div><div class="v">Building, Soldering, Betaflight and Tuning: follow the <b>Instructions</b>, then <b>submit a photo</b> and a mentor checks it.</div></div>
       <div class="card h"><div class="k">Flying</div><div class="v">Video and quiz first, then a mentor watches you fly it. <b>Sim Flight</b> is recorded on a sim instead.</div></div>
-      <div class="card h"><div class="k">Checkpoints</div><div class="v">Each tier ends in a checkpoint flight. It opens once <b>every badge before it</b> is earned. On the Tier 1 path that includes <a href="../clearance/">Flight Clearance</a>: TRUST, Safe Flight, Spotter and the Pilot Agreement. Passing <b>isn&rsquo;t permission to fly</b>: finish Flight Clearance, then ask Mr. Burr 24 h before every campus flight.</div></div>
+      <div class="card h"><div class="k">Checkpoints</div><div class="v">Each tier ends in a checkpoint flight. It opens once <b>every badge before it</b> is earned. On the Tier 1 path that includes <a href="../clearance/">Flight Clearance</a>: TRUST, Safe Flight and the Pilot Agreement. Passing <b>isn&rsquo;t permission to fly</b>: finish Flight Clearance, then ask Mr. Burr 24 h before every campus flight.</div></div>
       <div class="card h"><div class="k">Already fly?</div><div class="v">If you&rsquo;ve already proven a skill, a <b>mentor can check that badge off</b>. Show them at the club.</div></div>
     </div>
   </details>
@@ -661,10 +661,10 @@ function checklist(b) {
   return null;
 }
 /* 2026-12-01 (Micah): Flight Clearance is the sixth card on the Tier 1 path. It is
-   the clearance parts the Meteor checkpoint needs (TRUST, Safe Flight, Spotter, the
-   Pilot Agreement: its `needs`), done once all are earned, and it links to
-   ../clearance/, where they are done. The Drone Portfolio, the fifth part, comes
-   with the Meteor itself. */
+   the clearance parts the Meteor checkpoint needs (TRUST, Safe Flight, the Pilot
+   Agreement: its `needs`), done once all are earned, and it links to ../clearance/,
+   where they are done. Spotter is a clearance part but not a Meteor prerequisite;
+   the Drone Portfolio comes with the Meteor itself. */
 function clStatus(cp) {
   cp = cp || checkpointOf(0);
   var ps = cp ? FS.prereqs(cp).filter(function (b) { return b.tier === 'cl'; }) : [];
