@@ -51,15 +51,14 @@
 (function(){
   var V = {
     /* Flight Clearance */
-    'safe-flight':           { drive:'1gn12LXkM8Uuwm93hJhG7ynSIIQTPICDc', len:'5:11', title:'Safe Flight' },
-    'faa-trust':             { drive:'1Pynu7O4uuxMtHqie1PD48f-W0sDvJw__', len:'2:38', title:'FAA TRUST' },
+    'safe-flight':           { src:'media/safe-flight.mp4', poster:'media/safe-flight.jpg', srcLight:'media/safe-flight-light.mp4', posterLight:'media/safe-flight-light.jpg', captions:'media/safe-flight.vtt', len:'5:30', title:'Safe Flight' },
+    'faa-trust':             { src:'media/faa-trust.mp4', poster:'media/faa-trust.jpg', srcLight:'media/faa-trust-light.mp4', posterLight:'media/faa-trust-light.jpg', captions:'media/faa-trust.vtt', len:'2:40', title:'FAA TRUST' },
     /* Tier 1 path */
-    'proficient-flight':     { drive:'1NVKS-UqN231hVob04zYAH6k5Ug_pzt6A', len:'4:46', title:'Sim Flight' },
+    'proficient-flight':     { src:'media/proficient-flight.mp4', poster:'media/proficient-flight.jpg', srcLight:'media/proficient-flight-light.mp4', posterLight:'media/proficient-flight-light.jpg', captions:'media/proficient-flight.vtt', len:'5:12', title:'Sim Flight' },
     // The embed was tested with a 4-second public clip (1TxBJJsF8wjyag7X0xcHmGENzfc9E2xAh).
-    // Fill in the real Battery Care video id and length when it is uploaded.
-    'battery-care':          { drive:'1-wYakLWCwPg2IIWBMFglyh5-d9N_31-U', len:'4:50', title:'Battery Care' },
+    'battery-care':          { src:'media/battery-care.mp4', poster:'media/battery-care.jpg', srcLight:'media/battery-care-light.mp4', posterLight:'media/battery-care-light.jpg', captions:'media/battery-care.vtt', len:'5:30', title:'Battery Care' },
     'betaflight-intro':      { drive:'', len:'', title:'Betaflight Intro' },
-    'line-of-sight':         { drive:'13pM07wkU5EQsi9oLOwPpMqCvlyThKikK', len:'3:58', title:'Line of Sight' },
+    'line-of-sight':         { src:'media/line-of-sight.mp4', poster:'media/line-of-sight.jpg', srcLight:'media/line-of-sight-light.mp4', posterLight:'media/line-of-sight-light.jpg', captions:'media/line-of-sight.vtt', len:'4:15', title:'Line of Sight' },
     'tiny-whoop':            { drive:'', len:'', title:'Meteor 75 Pro Certification' },
     /* Tier 2 path */
     'electrical-components': { drive:'', len:'', title:'Electrical Components' },
@@ -80,8 +79,8 @@
     /* 2026-11-26: the overviews, hosted on this site (media/). One line each to
        switch on: src:'media/<id>.mp4'. While src is '' the home intro is not
        shown at all and the other two show a quiet "Video soon" line. */
-    'home-intro':      { src:'media/home-intro.mp4', poster:'media/home-intro.jpg', srcLight:'media/home-intro-light.mp4', posterLight:'media/home-intro-light.jpg',      captions:'media/home-intro.vtt',      len:'0:54', title:'Who we are' },
-    'flight-overview': { src:'media/flight-overview.mp4', poster:'media/flight-overview.jpg', srcLight:'media/flight-overview-light.mp4', posterLight:'media/flight-overview-light.jpg', captions:'media/flight-overview.vtt', len:'1:39', title:'Brophy flight overview' },
+    'home-intro':      { src:'media/home-intro.mp4', poster:'media/home-intro.jpg', srcLight:'media/home-intro-light.mp4', posterLight:'media/home-intro-light.jpg',      captions:'media/home-intro.vtt',      len:'0:58', title:'Who we are' },
+    'flight-overview': { src:'media/flight-overview.mp4', poster:'media/flight-overview.jpg', srcLight:'media/flight-overview-light.mp4', posterLight:'media/flight-overview-light.jpg', captions:'media/flight-overview.vtt', len:'1:47', title:'Brophy flight overview' },
     'path-overview':   { src:'media/path-overview.mp4', poster:'media/path-overview.jpg', srcLight:'media/path-overview-light.mp4', posterLight:'media/path-overview-light.jpg',   captions:'media/path-overview.vtt',   len:'1:40', title:'How badges work' }
   };
   window.GS_VIDEOS = V;
