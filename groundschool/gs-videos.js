@@ -214,7 +214,8 @@
       el.innerHTML = '<div class="gsv-box"><video controls playsinline preload="none"' +
         (vposter ? ' poster="' + esc(media(vposter)) + '"' : '') + ' aria-label="' + esc(v.title + ' video') + '">' +
         '<source src="' + esc(media(vsrc)) + '" type="video/mp4">' +
-        (v.captions ? '<track kind="captions" src="' + esc(media(v.captions)) + '" srclang="en" label="English" default>' : '') +
+        /* 2026-12-01: not default: the videos have captions burned in, so a default track showed them twice */
+        (v.captions ? '<track kind="captions" src="' + esc(media(v.captions)) + '" srclang="en" label="English">' : '') +
         '</video></div>' +
         '<div class="gsv-cap"><b>' + esc(v.title) + '</b>' + (v.len ? '<span>' + esc(v.len) + '</span>' : '') + '</div>';
       var vid = el.querySelector('video');
