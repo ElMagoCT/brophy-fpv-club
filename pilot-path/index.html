@@ -202,6 +202,44 @@ footer a{color:var(--ink)}
 .upnext .ujoin:hover{color:var(--rust)}
 </style>
 <link rel="stylesheet" href="../site.css">
+<style id="declutter">
+/* 2026-12-01 (Micah: "a cleaned version using the active formatting so people still know where everything
+   is, it just looks less cluttered ... it's mainly the path"). Same layout, same order, same buttons; less
+   chrome: no tan header box, a smaller overview video beside the status boxes, How it works folded, one
+   solid button per card with Watch outlined and the rest as quiet links, lighter cards and tier headers. */
+#paper-bg .grid-fine,#paper-bg .vignette{display:none}
+#paper-bg .grid{opacity:.14}
+header.title{background:none;border:0;box-shadow:none;padding:4px 0 0;align-items:flex-start;gap:14px 22px}
+header.title>.ovw{margin:0}
+/* wide screens lay the header out as a grid: one row, the video as a fourth column */
+@media (min-width:1000px){header.title:has(>.ovw){grid-template-columns:minmax(190px,.7fr) minmax(0,1fr) minmax(0,1fr) 300px}
+  header.title:has(>.ovw)>div:first-child{grid-row:auto}
+  header.title>.ovw{grid-column:auto;width:100%;margin:0}}
+.pilot,.upnext{box-shadow:none}
+.pilot{border-color:var(--line)}
+.howbox{margin-top:22px}
+.how .card{box-shadow:none;border-color:var(--line)}
+.card{box-shadow:0 1px 0 var(--line);border-color:var(--line)}
+.badges{gap:10px}
+.badge{gap:6px}
+.badge .do{color:var(--ink-soft)}
+/* one clear action per card: the solid one; Watch stays outlined; the rest read as links */
+.acts{gap:4px 6px}
+.acts .btn[data-act="instr"],.acts .btn[data-act="res"],.acts .btn[data-act="link"]:not(.primary),
+.acts [data-photo]:not(.primary),.acts [data-lesson]:not(.primary){background:none;border-color:transparent;box-shadow:none;
+  min-height:34px;padding:0 6px;color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--line-hard);text-underline-offset:4px}
+.acts .btn[data-act="instr"]:hover,.acts .btn[data-act="res"]:hover,.acts [data-photo]:not(.primary):hover,.acts [data-lesson]:not(.primary):hover{color:var(--rust);text-decoration-color:var(--rust);background:none}
+.acts .vsoon{min-height:34px;font-size:12px;opacity:.75}
+.one{font-size:13.5px;color:var(--ink-soft)}
+/* tier headers: the name and progress lead, the rest steps back */
+.tier .gear,.group .gear{font-size:13.5px}
+.tier .prog,.group .prog{background:none;border-color:var(--line)}
+.tier,.group{margin-top:34px}
+/* checkpoint: the "isn't permission to fly" note as plain text, not a third box */
+.permit{background:none!important;border:0!important;padding:0!important;font-size:14px;color:var(--ink-soft)}
+footer{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+
+</style>
 </head>
 <body>
 <div id="paper-bg" aria-hidden="true"><div class="grid"></div><div class="grid-fine"></div><div class="vignette"></div></div>
@@ -228,7 +266,7 @@ footer a{color:var(--ink)}
   </header>
 
 
-  <details class="howbox" open>
+  <details class="howbox">
     <summary class="eyebrow"><h2>How it works</h2><span class="rule"></span><span class="hint">video + quiz &middot; hands-on &middot; flying &middot; checkpoints</span></summary>
     <div class="how">
       <div class="card h"><div class="k">Video + quiz</div><div class="v">Most badges start with a short club video and a quiz. <b>80 % passes</b> and your best score counts. A quiz badge is yours as soon as you pass.</div></div>
