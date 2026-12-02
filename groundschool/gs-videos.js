@@ -145,7 +145,18 @@
     '.gsv-soon svg{width:20px;height:14px;flex:none;color:var(--ink-soft,#62768e)}' +
     '[data-theme=dark] .gsv-poster{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),' +
         'repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px)}' +
-    '[data-theme=dark] .gsv-poster:hover .gsv-play .tri{fill:var(--glass-2,#fff)}';
+    '[data-theme=dark] .gsv-poster:hover .gsv-play .tri{fill:var(--glass-2,#fff)}' +
+    /* 2026-12-01: playback speed, 1x to 2x, 1.25x by default; a click opens the list (no hover menus) */
+    '.gsv-spd{position:absolute;top:10px;right:10px;z-index:2;font-family:var(--font-mono,"Share Tech Mono",Consolas,monospace)}' +
+    '.gsv-spd>button{border:1px solid rgba(255,255,255,.28);background-color:rgba(14,19,27,.72);color:#fff;font:inherit;' +
+      'font-size:14px;letter-spacing:.06em;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1}' +
+    '.gsv-spd>button:focus-visible{outline:2px solid var(--rust,#b0532a);outline-offset:2px}' +
+    '.gsv-spd ul{list-style:none;margin:6px 0 0;padding:4px;position:absolute;right:0;top:100%;min-width:74px;' +
+      'background-color:rgba(14,19,27,.92);border:1px solid rgba(255,255,255,.2);border-radius:10px}' +
+    '.gsv-spd li button{display:block;width:100%;border:0;background-color:transparent;color:#fff;font:inherit;font-size:14px;' +
+      'padding:6px 10px;text-align:right;cursor:pointer;border-radius:6px}' +
+    '.gsv-spd li button[aria-checked=true]{color:var(--rust,#e8865c)}' +
+    '.gsv-spd li button:hover,.gsv-spd li button:focus-visible{background-color:rgba(255,255,255,.12)}';
   function injectCss(){
     if(document.getElementById('gsv-css')) return;
     var s = document.createElement('style'); s.id = 'gsv-css'; s.textContent = CSS;
@@ -164,6 +175,35 @@
     '<path class="tri" d="M30 23.5l23.5 13.6L30 50.6z"/></svg>';
   var SOON = '<svg viewBox="0 0 20 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3">' +
     '<rect x="1" y="1" width="18" height="12" rx="1.5" stroke-dasharray="2.5 2"/><path d="M8 4.5l5 2.5-5 2.5z"/></g></svg>';
+
+  /* ---- playback speed (2026-12-01, Micah: "1.25 speed by default ... save speed to the profile. 1-2x").
+     Saved per pilot on this device (localStorage gsv.rate.v1: { <pilot slug or '_'>: rate }), so a signed-in
+     pilot keeps their speed on every video and page; nobody signed in shares the '_' slot. */
+  var RATES = [1, 1.25, 1.5, 1.75, 2], RATE0 = 1.25, RKEY = 'gsv.rate.v1';
+  function who(){ try{ var p = JSON.parse(localStorage.getItem('fs.pilot.v1') || 'null'); return (p && p.slug) || '_'; }catch(e){ return '_'; } }
+  function getRate(){ try{ var m = JSON.parse(localStorage.getItem(RKEY) || '{}'), r = +m[who()]; return RATES.indexOf(r) >= 0 ? r : RATE0; }catch(e){ return RATE0; } }
+  function setRate(r){ try{ var m = JSON.parse(localStorage.getItem(RKEY) || '{}'); m[who()] = r; localStorage.setItem(RKEY, JSON.stringify(m)); }catch(e){} }
+  function fmt(r){ return (r === 1 ? '1' : String(r)) + '\u00d7'; }
+  function speed(box, vid){
+    var wrap = document.createElement('div'); wrap.className = 'gsv-spd';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+    var list = document.createElement('ul'); list.setAttribute('role', 'menu'); list.hidden = true;
+    function apply(r){ vid.defaultPlaybackRate = r; vid.playbackRate = r; btn.textContent = fmt(r); btn.setAttribute('aria-label', 'Playback speed ' + fmt(r));
+      var bs = list.querySelectorAll('button'); for(var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-checked', String(+bs[i].getAttribute('data-r') === r)); }
+    function close(){ list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    RATES.forEach(function(r){ var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('data-r', r); b.textContent = fmt(r);
+      b.onclick = function(e){ e.stopPropagation(); setRate(r); apply(r); close(); btn.focus(); };
+      li.appendChild(b); list.appendChild(li); });
+    btn.onclick = function(e){ e.stopPropagation(); var open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    wrap.onkeydown = function(e){ if(e.key === 'Escape'){ close(); btn.focus(); } };
+    document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) close(); });
+    wrap.appendChild(btn); wrap.appendChild(list); box.appendChild(wrap);
+    apply(getRate());
+    /* some browsers put the rate back to 1 when the source loads: set it again then */
+    vid.addEventListener('loadedmetadata', function(){ apply(getRate()); });
+    vid.addEventListener('play', function(){ if(vid.playbackRate !== getRate()) apply(getRate()); });
+  }
 
   /* light mode: <html data-theme> is the resolved scheme (theme.js) */
   function light(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
@@ -219,6 +259,7 @@
         '</video></div>' +
         '<div class="gsv-cap"><b>' + esc(v.title) + '</b>' + (v.len ? '<span>' + esc(v.len) + '</span>' : '') + '</div>';
       var vid = el.querySelector('video');
+      speed(el.querySelector('.gsv-box'), vid);
       vid.addEventListener('play', function(){
         if(!H.live){ el.className += ' gsv-live'; H.live = true; if(typeof opts.onPlay === 'function'){ try{ opts.onPlay(id); }catch(e){} } }
         keep();
