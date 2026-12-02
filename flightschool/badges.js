@@ -89,9 +89,10 @@
    must match the quiz lesson's qn in gs-content.js.
 
    2026-12-01 (Micah): Spotter MOVED to Flight Clearance (tier 'cl', after Safe Flight;
-   five parts now) and the Meteor checkpoint needs it like TRUST, Safe Flight and the
-   Pilot Agreement. Pilot Path shows those four as ONE card, "Flight Clearance", the
-   sixth on the Tier 1 path, linking to ../clearance/. Event Pilot's path is five badges.
+   five parts now). It is NOT a Meteor prerequisite ("Safe Flight is"): the Meteor still
+   needs TRUST, Safe Flight and the Pilot Agreement. Pilot Path shows those three as ONE
+   card, "Flight Clearance", the sixth on the Tier 1 path, linking to ../clearance/.
+   Event Pilot's path is five badges.
    Badge ids, quiz ids and earned badges are unchanged; Spotter is no longer counted
    toward a pilot's total, like every clearance part.
 
@@ -224,9 +225,9 @@
                   { v: VID.los }, { v: VID.throttle }] },
     { id: 'tiny-whoop', quiz: 'gs-met-quiz', tier: 't0', track: 'flight', type: 'witnessed', name: 'Meteor 75 Pro Certification', checkpoint: true, est: 'one flight · about 15 min', rule: ONE_GO,
       /* 2026-11-27 (Micah): FAA TRUST, Safe Flight and the Pilot Agreement come before this checkpoint too.
-         2026-12-01: Spotter too (it moved to Flight Clearance): every part but the Drone Portfolio,
-         which this checkpoint fills. Pilot Path shows them as one card, Flight Clearance. */
-      needs: ['faa-trust', 'safe-flight', 'spotter', 'pilot-agreement'],
+         2026-12-01: not Spotter (Micah: "Safe Flight is a requirement for the Meteor, so no").
+         Pilot Path shows these as one card, Flight Clearance, the sixth on the Tier 1 path. */
+      needs: ['faa-trust', 'safe-flight', 'pilot-agreement'],
       do: 'Checkpoint into Tier 1: the Meteor 75 Pro in goggles.', why: 'Your first real flight. Pass it and you\'re Tier 1, and the club Meteor goes into your Drone Portfolio.',
       reqs: [WATCH('gs-met-quiz'),
              { t: 'The Meteor set up with a mentor', d: 'accelerometer calibrated and receiver bound, before you fly (the Betaflight Intro steps)', k: 10 },
@@ -429,7 +430,7 @@
     /* the other badges of a checkpoint's tier */
     mates: function (b) { return B.filter(function (x) { return x !== b && x.tier === b.tier && !x.checkpoint; }); },
     /* everything a checkpoint needs: its tier's other badges, then any Flight Clearance parts it
-       names in `needs` (the Meteor checkpoint: TRUST, Safe Flight, Spotter, the Pilot Agreement; 2026-11-27, Spotter 2026-12-01) */
+       names in `needs` (the Meteor checkpoint: TRUST, Safe Flight, the Pilot Agreement; 2026-11-27) */
     prereqs: function (b) {
       var extra = (b.needs || []).map(function (id) { return B.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
       return window.FS.mates(b).concat(extra);

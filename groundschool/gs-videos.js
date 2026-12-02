@@ -28,6 +28,7 @@
 
    GS_VIDEOS[<badge id>] = { drive, len, title }
      drive  the Google Drive FILE id (drive.google.com/file/d/<id>/view),
+    driveLight  optional: the light-palette copy's file id, used while the page is in light mode (2026-12-01)
             shared "Anyone with the link: Viewer". '' = not made yet: the
             player shows a quiet "Video coming soon" line, never a frame.
      len    "m:ss", shown on the poster; also how long a playing video keeps
@@ -79,9 +80,9 @@
     /* 2026-11-26: the overviews, hosted on this site (media/). One line each to
        switch on: src:'media/<id>.mp4'. While src is '' the home intro is not
        shown at all and the other two show a quiet "Video soon" line. */
-    'home-intro':      { src:'media/home-intro.mp4', poster:'media/home-intro.jpg', srcLight:'media/home-intro-light.mp4', posterLight:'media/home-intro-light.jpg',      captions:'media/home-intro.vtt',      len:'0:51', title:'Who we are' },
-    'flight-overview': { src:'media/flight-overview.mp4', poster:'media/flight-overview.jpg', srcLight:'media/flight-overview-light.mp4', posterLight:'media/flight-overview-light.jpg', captions:'media/flight-overview.vtt', len:'1:35', title:'Brophy flight overview' },
-    'path-overview':   { src:'media/path-overview.mp4', poster:'media/path-overview.jpg', srcLight:'media/path-overview-light.mp4', posterLight:'media/path-overview-light.jpg',   captions:'media/path-overview.vtt',   len:'1:36', title:'How badges work' }
+    'home-intro':      { src:'media/home-intro.mp4', poster:'media/home-intro.jpg', srcLight:'media/home-intro-light.mp4', posterLight:'media/home-intro-light.jpg',      captions:'media/home-intro.vtt',      len:'0:54', title:'Who we are' },
+    'flight-overview': { src:'media/flight-overview.mp4', poster:'media/flight-overview.jpg', srcLight:'media/flight-overview-light.mp4', posterLight:'media/flight-overview-light.jpg', captions:'media/flight-overview.vtt', len:'1:39', title:'Brophy flight overview' },
+    'path-overview':   { src:'media/path-overview.mp4', poster:'media/path-overview.jpg', srcLight:'media/path-overview-light.mp4', posterLight:'media/path-overview-light.jpg',   captions:'media/path-overview.vtt',   len:'1:40', title:'How badges work' }
   };
   window.GS_VIDEOS = V;
 
@@ -171,7 +172,7 @@
     var els = document.querySelectorAll('[data-gsv]');
     for(var i = 0; i < els.length; i++){
       var e = els[i], h = e._gsv, v = get(e.getAttribute('data-gsv')), vid = e.querySelector('video');
-      if(!h || !h.opts || h.live || !v || !v.srcLight || !!h.lt === light()) continue;
+      if(!h || !h.opts || h.live || !v || !(v.srcLight || v.driveLight) || !!h.lt === light()) continue;
       if(vid && vid.currentTime > 0) continue;
       player(e, e.getAttribute('data-gsv'), h.opts);
     }
@@ -194,6 +195,8 @@
       return el._gsv;
     }
     var timer = 0, H = { live:false };
+    /* 2026-12-01: driveLight, when set, is the light-palette copy of a Drive video (same cut, same length) */
+    function dv(){ return (light() && v.driveLight) || v.drive; }
     function keep(){
       if(typeof opts.keepAlive !== 'function' || timer) return;
       var until = Date.now() + ((secs(v.len) || 600) + 60) * 1000;
@@ -235,13 +238,14 @@
         esc('Play the ' + v.title + ' video' + (v.len ? ' (' + v.len + ')' : '')) + '">' + REG + PLAY +
         '<span class="gsv-title">' + esc(v.title) + '</span>' +
         '<span class="gsv-meta">' + (v.len ? esc(v.len) + ' &middot; ' : '') + 'Brophy FPV Club</span></button></div>' +
-        '<a class="gsv-open" href="' + viewUrl(v.drive) + '" target="_blank" rel="noopener">Open in Drive &#8599;</a>';
+        '<a class="gsv-open" href="' + viewUrl(dv()) + '" target="_blank" rel="noopener">Open in Drive &#8599;</a>';
       el.querySelector('.gsv-poster').onclick = function(e){ if(e && e.preventDefault) e.preventDefault(); play(); };
+      H.opts = opts; H.lt = !!(light() && v.driveLight);
     }
     function play(){
       var box = el.querySelector('.gsv-box'); if(!box) return;
       var f = document.createElement('iframe');
-      f.src = previewUrl(v.drive);
+      f.src = previewUrl(dv());
       f.setAttribute('allow', 'autoplay; fullscreen');
       f.setAttribute('allowfullscreen', '');
       f.title = v.title + ' video';

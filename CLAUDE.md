@@ -73,8 +73,8 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   "Reset again" after a half-sent reset goes only to the PC that missed, under the id it failed with.
 - Spotter is a Flight Clearance part (2026-12-01, Micah: "move the spotter badge to clearance and link
   the clearance page as the 6th tier 1 badge"). `badges.js`: tier 'cl', after Safe Flight (five parts),
-  and in the Meteor checkpoint's `needs` (every clearance part but the Drone Portfolio, which the Meteor
-  fills). Pilot Path shows those `needs` as ONE card, "Flight Clearance", sixth on the Tier 1 path
+  but NOT in the Meteor checkpoint's `needs` (Micah: "Safe Flight is a requirement for the Meteor, so no";
+  it stays TRUST, Safe Flight, Pilot Agreement). Pilot Path shows those `needs` as ONE card, "Flight Clearance", sixth on the Tier 1 path
   (`clCard`/`clStatus`, links to ../clearance/, not a badge id), and as one box in the checkpoint's
   prerequisite panel. Home's certified list (`certified`, `CERT_PARTS`) needs Spotter too. Ids are
   unchanged; the kiosk's config.json still says tier 2 for Spotter (it never reads badge tiers).
