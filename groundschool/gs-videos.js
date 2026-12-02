@@ -57,7 +57,7 @@
     'proficient-flight':     { src:'media/proficient-flight.mp4', poster:'media/proficient-flight.jpg', srcLight:'media/proficient-flight-light.mp4', posterLight:'media/proficient-flight-light.jpg', captions:'media/proficient-flight.vtt', len:'5:12', title:'Sim Flight' },
     // The embed was tested with a 4-second public clip (1TxBJJsF8wjyag7X0xcHmGENzfc9E2xAh).
     'battery-care':          { src:'media/battery-care.mp4', poster:'media/battery-care.jpg', srcLight:'media/battery-care-light.mp4', posterLight:'media/battery-care-light.jpg', captions:'media/battery-care.vtt', len:'5:30', title:'Battery Care' },
-    'betaflight-intro':      { drive:'', len:'', title:'Betaflight Intro' },
+    'betaflight-intro':      { src:'media/betaflight-intro.mp4', poster:'media/betaflight-intro.jpg', srcLight:'media/betaflight-intro-light.mp4', posterLight:'media/betaflight-intro-light.jpg', captions:'media/betaflight-intro.vtt', len:'1:11', title:'Betaflight Intro' },
     'line-of-sight':         { src:'media/line-of-sight.mp4', poster:'media/line-of-sight.jpg', srcLight:'media/line-of-sight-light.mp4', posterLight:'media/line-of-sight-light.jpg', captions:'media/line-of-sight.vtt', len:'4:15', title:'Line of Sight' },
     'tiny-whoop':            { drive:'', len:'', title:'Meteor 75 Pro Certification' },
     /* Tier 2 path */
