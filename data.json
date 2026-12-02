@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796233549193,
-    "generatedIso":  "2026-12-02T10:45:49-07:00",
+    "generated":  1796233610647,
+    "generatedIso":  "2026-12-02T10:46:50-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -232,6 +232,7 @@
                                       "field-repair",
                                       "spotter",
                                       "faa-trust",
+                                      "pilot-agreement",
                                       "drone-portfolio"
                                   ],
                        "tier":  0
