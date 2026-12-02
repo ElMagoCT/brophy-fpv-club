@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796248832482,
-    "generatedIso":  "2026-12-02T15:00:32-07:00",
+    "generated":  1796248895733,
+    "generatedIso":  "2026-12-02T15:01:35-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  643772342,
+                   "clubMs":  643901111,
                    "pilots":  49,
                    "activePilots7":  9,
-                   "clubWeekMs":  24976958,
+                   "clubWeekMs":  25105727,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  467441285.5920983,
+                                    "liftoff":  467570054.94599837,
                                     "microdrones":  173499870.00310022,
                                     "skydive":  1106661.2418999318,
                                     "fpvlabs":  861911.19650003547,
@@ -164,10 +164,10 @@
                    {
                        "name":  "Bruno A.",
                        "slug":  "bruno-a",
-                       "totalMs":  39476839,
-                       "weekMs":  5329974,
+                       "totalMs":  39534326,
+                       "weekMs":  5387461,
                        "perSimMs":  {
-                                        "liftoff":  29881862,
+                                        "liftoff":  29939349,
                                         "microdrones":  9594977,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -175,7 +175,7 @@
                                     },
                        "gsPct":  82,
                        "gsLessons":  51,
-                       "lastSeen":  1796248819030,
+                       "lastSeen":  1796248893356,
                        "badges":  [
                                       "safe-flight",
                                       "battery-care",
@@ -477,10 +477,10 @@
                    {
                        "name":  "Asher B.",
                        "slug":  "asher-b",
-                       "totalMs":  12878285,
-                       "weekMs":  2401737,
+                       "totalMs":  12949567,
+                       "weekMs":  2473019,
                        "perSimMs":  {
-                                        "liftoff":  10636027,
+                                        "liftoff":  10707309,
                                         "microdrones":  2211934,
                                         "skydive":  30325,
                                         "fpvlabs":  0,
@@ -488,7 +488,7 @@
                                     },
                        "gsPct":  5,
                        "gsLessons":  3,
-                       "lastSeen":  1796248749885,
+                       "lastSeen":  1796248821168,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
