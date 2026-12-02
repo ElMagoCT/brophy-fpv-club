@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796224110970,
-    "generatedIso":  "2026-12-02T08:08:31-07:00",
+    "generated":  1796226849945,
+    "generatedIso":  "2026-12-02T08:54:10-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -246,13 +246,14 @@
                                         "fpvlabs":  0,
                                         "picasim":  9793
                                     },
-                       "gsPct":  82,
-                       "gsLessons":  51,
+                       "gsPct":  84,
+                       "gsLessons":  52,
                        "lastSeen":  1795204210480,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
                                       "battery-care",
+                                      "betaflight-intro",
                                       "electrical-components",
                                       "radio-protocol",
                                       "spotter",
