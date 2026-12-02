@@ -211,10 +211,20 @@ footer a{color:var(--ink)}
 #paper-bg .grid{opacity:.14}
 header.title{background:none;border:0;box-shadow:none;padding:4px 0 0;align-items:flex-start;gap:14px 22px}
 header.title>.ovw{margin:0}
-/* wide screens lay the header out as a grid: one row, the video as a fourth column */
-@media (min-width:1000px){header.title:has(>.ovw){grid-template-columns:minmax(190px,.7fr) minmax(0,1fr) minmax(0,1fr) 300px}
+/* one box: Next up (the site bar's Sign in / profile button already does what Flying as did), and the
+   overview as a button beside it; on wide screens the title, the box and the button share one row */
+#pilot{display:none}
+header.title{align-items:center}
+@media (min-width:860px){header.title:has(>.ovw){grid-template-columns:auto minmax(0,560px) auto;justify-content:start;align-items:center;gap:14px 28px}
   header.title:has(>.ovw)>div:first-child{grid-row:auto}
-  header.title>.ovw{grid-column:auto;width:100%;margin:0}}
+  header.title>.ovw{grid-column:auto;width:auto;margin:0}}
+.ovwbtn{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border:1.5px solid var(--line-hard);border-radius:999px;
+  background-color:var(--glass-2);color:var(--ink);cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,transform .15s}
+.ovwbtn:hover{border-color:var(--rust);transform:translateY(-1px)}
+.ovwbtn:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ovwbtn .g{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:#fff;font-size:15px;padding-left:3px;flex:none}
+.ovwbtn b{display:block;font-family:var(--font-mono);font-weight:400;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.ovwbtn small{display:block;margin-top:3px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .pilot,.upnext{box-shadow:none}
 .pilot{border-color:var(--line)}
 .howbox{margin-top:22px}
@@ -1035,8 +1045,31 @@ document.addEventListener('click', function (e) {
   if ($('dlg').open) dlgClose(false);
   openLesson(les.getAttribute('data-lesson'));
 });
-/* 2026-11-26: "How badges work", top of the page (a file in ../media/ once it exists) */
-if (window.GS_VIDEOS) GS_VIDEOS.player($('ovw'), 'path-overview');
+/* 2026-11-26: "How badges work", top of the page (a file in ../media/ once it exists).
+   2026-12-01 (Micah: "make the video a popup and a button so it all fits"): a button in the header that
+   plays it in the sheet (#dlg), like a badge's Watch. Hidden until the video exists. */
+var ovwBack = false;
+function ovwOpen() {
+  if (!window.GS_VIDEOS) return;
+  ovwBack = true;
+  GS_VIDEOS.stopAll();
+  DLG.kind = 'ovw'; DLG.id = null; DLG.back = true;
+  $('dlgKind').textContent = 'Video'; $('dlgTitle').textContent = 'How badges work';
+  $('dlg').classList.add('wide');
+  $('dlgBody').innerHTML = '<div id="dlgVid"></div>';
+  var H = GS_VIDEOS.player($('dlgVid'), 'path-overview');
+  if (!$('dlg').open) $('dlg').showModal();
+  if (H && H.play) H.play();
+}
+(function () {
+  var box = $('ovw'), v = window.GS_VIDEOS && GS_VIDEOS.get && GS_VIDEOS.get('path-overview');
+  if (!box) return;
+  if (!v || !(GS_VIDEOS.ready && GS_VIDEOS.ready('path-overview'))) { box.hidden = true; return; }
+  box.innerHTML = '<button type="button" class="ovwbtn" id="ovwBtn"><span class="g" aria-hidden="true">&#9654;</span>' +
+    '<span><b>' + esc(v.title || 'How badges work') + '</b><small>' + esc(v.len ? 'Video · ' + v.len : 'Video') + '</small></span></button>';
+  $('ovwBtn').onclick = ovwOpen;
+  $('dlg').addEventListener('close', function () { if (ovwBack) { ovwBack = false; $('ovwBtn').focus(); } });
+})();
 /* The profile lives in the site bar now (site.js, top right on every page);
    the Flying-as box's button opens it, and a pick there re-renders this page. */
 $('pChange').onclick = function () { SiteNav.open(); };
