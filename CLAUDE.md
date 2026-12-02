@@ -88,3 +88,9 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   recorded in Liftoff or Liftoff: Micro Drones. Posters were hand-edited only for these strings;
   `gen_map.py` output has drifted from badges.js (sheets 03/04) and still hard-codes a "Part 107"
   card on sheet 4, so regenerate + rebuild deliberately.
+- Pilot Path decluttered (2026-12-01, Micah: "a cleaned version using the active formatting so people still
+  know where everything is, it just looks less cluttered"). Same sections and order; the `<style id="declutter">`
+  block after the site.css link does most of it: no tan header box, How it works folded, one solid button per
+  card (Watch outlined, Instructions / Resources / not-yet actions as links), plain-text permit note. The
+  Flying-as box (`#pilot`) is hidden (the site bar's Sign in / profile does that job; its elements still exist
+  for the script), and the overview video is a button (`#ovwBtn`, `ovwOpen()`) that plays it in `#dlg`.
