@@ -1,16 +1,17 @@
-/* Flight Clearance - shared by ../clearance/ (the four parts) and ../fly/
+/* Flight Clearance - shared by ../clearance/ (the five parts) and ../fly/
    (Flight Clearance: the certification, the drones and Mr. Burr's form). 2026-10-20.
 
-   The Brophy Drone Certification is four parts (tier 'cl' in
-   flightschool/badges.js): FAA TRUST, Safe Flight, Pilot Agreement, Drone
-   Portfolio. A pilot is CLEARED when all four are done. Cleared is still not
+   The Brophy Drone Certification is five parts (tier 'cl' in
+   flightschool/badges.js): FAA TRUST, Safe Flight, Spotter (moved here
+   2026-12-01), Pilot Agreement, Drone Portfolio. A pilot is CLEARED when all
+   five are done. Cleared is still not
    permission: every campus flight is requested from Mr. Burr 24 h ahead.
 
    Sources, merged per part - the same three the Pilot Path uses, nothing new:
      1. the kiosk snapshot (../data.json): earned badges per pilot;
      2. signed instructor decisions (/api/award) - a photo passed in the
         console files one of these;
-     3. website progress: the Safe Flight quiz (localStorage gsWeb.profiles.v2
+     3. website progress: the Safe Flight and Spotter quizzes (localStorage gsWeb.profiles.v2
         + /api/progress), and photo / drone submissions (/api/submission).
    Earned always wins; nothing here can take a part away.
 

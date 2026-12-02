@@ -23,7 +23,7 @@ Layout (2026-10-23, second pass on Micah's notes):
   - the header shows what you fly in this tier (img/drone-*.svg) at one scale,
     so the fleet grows sheet by sheet; a "the whole path" strip repeats the
     four tiers and three gates with YOU ARE HERE.
-  - 02-cert uses the same machinery for the four badges of the Brophy Drone
+  - 02-cert uses the same machinery for the five badges of the Brophy Drone
     Certification (tier 'cl'), ending in the CLEARED TO FLY gate.
 
 The sheet's own script lays the cards out with their real heights, scales the
@@ -91,7 +91,9 @@ def requirements(b, fs):
     t = b['type']
     if t == 'knowledge':
         items = ['Pass the %s quiz · %d %% or better · no sign-off needed' % (b['name'], fs['PASS'])]
-        return items, 'Covers: ' + ' · '.join(l['t'] for l in b.get('lessons', [])), ''
+        # 2026-11-25 the lessons became resources; 2026-12-01 no empty "Covers:" line
+        les = b.get('lessons') or [r for r in (b.get('resources') or []) if isinstance(r, dict) and r.get('id') and r.get('t')]
+        return items, ('Covers: ' + ' · '.join(l['t'] for l in les)) if les else '', ''
     if t == 'bench':
         steps = [(s if isinstance(s, str) else s.get('t', '')).strip().rstrip('.') for s in (b.get('steps') or [])]
         steps = [x for x in steps if not x.startswith('DM a photo') and not x.startswith('Take a photo') and not x.startswith('Submit a photo')]
@@ -139,7 +141,7 @@ def cert_gate_html():
     lis = ''.join('<li><b>%s</b> · %s</li>' % (esc(t), esc(d)) for t, d in CERT_STEPS)
     return ('<div class="gatebox gate-down cert" id="gatebox" style="--g:var(--rust)">'
             '<div class="lab">The gate &middot; permission &middot; every flight</div>'
-            '<div class="nm">Cleared to fly</div><div class="ds">All four badges on file is the Brophy Drone Certification. Then, for each flight:</div>'
+            '<div class="nm">Cleared to fly</div><div class="ds">All five badges on file is the Brophy Drone Certification. Then, for each flight:</div>'
             '<div class="req"><b>Every time</b><ol>%s</ol></div>'
             '<div class="next">Club or personal, FPV or not, DJI or whoop: everyone &middot; elmagoct.github.io/brophy-fpv-club/clearance/</div></div>' % lis)
 
@@ -166,7 +168,7 @@ def flow_html(cur):
 
 def cert_flow_html():
     return ('<div class="flow"><div class="fl">Flight<br>clearance</div>'
-            '<div class="node here" style="--c:var(--rust)"><span class="tn">Once</span><span class="nn">Brophy Drone Certification &middot; four badges</span><span class="you">You are here</span></div>'
+            '<div class="node here" style="--c:var(--rust)"><span class="tn">Once</span><span class="nn">Brophy Drone Certification &middot; five badges</span><span class="you">You are here</span></div>'
             '<div class="gate">%s<span>The gate</span></div>'
             '<div class="node" style="--c:var(--rust)"><span class="tn">Every flight</span><span class="nn">Mr. Burr&rsquo;s yes, 24 h ahead</span></div></div>'
             % (GATE_GLYPH % ('var(--rust)', 'var(--rust)')))

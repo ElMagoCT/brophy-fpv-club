@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flight Clearance — Brophy FPV Club</title>
-<meta name="description" content="Brophy FPV Club Flight Clearance: the Brophy Drone Certification (four badges and your drone portfolio) and permission from Mr. Burr - every campus flight is requested at least 24 hours ahead and approved before anyone flies.">
+<meta name="description" content="Brophy FPV Club Flight Clearance: the Brophy Drone Certification (five badges and your drone portfolio) and permission from Mr. Burr - every campus flight is requested at least 24 hours ahead and approved before anyone flies.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f2ece0'/><g stroke='%231f3350' stroke-width='2.4' fill='none' stroke-linecap='round'><circle cx='16' cy='16' r='3.4'/><path d='M8 8 13 13M24 8 19 13M8 24 13 19M24 24 19 19'/><circle cx='7' cy='7' r='3.2'/><circle cx='25' cy='7' r='3.2'/><circle cx='7' cy='25' r='3.2'/><circle cx='25' cy='25' r='3.2'/></g></svg>">
@@ -16,7 +16,8 @@
 /* Same design system as ../index.html and ../pilot-path/: the grid is the
    desk, the boxes on it are white, pencil faces for the wordmark only.
    2026-10-20: FLIGHT CLEARANCE = two things, each a status card under the
-   title that changes colour: the BROPHY DRONE CERTIFICATION (four badges,
+   title that changes colour: the BROPHY DRONE CERTIFICATION (five badges since
+   2026-12-01, when Spotter moved here,
    compact and collapsed like the Pilot Path's, each tinted amber while a
    submission waits and green once approved, plus the Drone Portfolio) and
    PERMISSION FROM MR. BURR (his Google Form, 24 h before every flight). A
@@ -318,7 +319,7 @@ footer a{color:var(--ink)}
   <details class="howbox" id="howbox" open>
     <summary class="eyebrow"><h2>How it works</h2><span class="line"></span><span class="hint">certification once, permission every flight</span></summary>
     <div class="how">
-      <div class="card h"><div class="k">1 &middot; Get certified</div><div class="v">The <a href="#badges">Brophy Drone Certification</a>: four badges - FAA TRUST, Safe Flight, the Pilot Agreement - and a drone in your portfolio. About <b>45 minutes</b>, at home. It never expires.</div></div>
+      <div class="card h"><div class="k">1 &middot; Get certified</div><div class="v">The <a href="#badges">Brophy Drone Certification</a>: five badges - FAA TRUST, Safe Flight, Spotter, the Pilot Agreement - and a drone in your portfolio. About <b>50 minutes</b>, at home. It never expires.</div></div>
       <div class="card h"><div class="k">2 &middot; Ask Mr. Burr</div><div class="v">Fill in his form at least <b>24 hours</b> before you want to fly. One flight, one request. A club meeting is one request for the whole group, filed by a mentor. A personal flight is your own request.</div></div>
       <div class="card h"><div class="k">3 &middot; Spotter</div><div class="v">Every flight has a spotter with eyes on the aircraft. Your own drone: anyone you name on the form. A club drone: a <b>mentor</b> is there for the session.</div></div>
       <div class="card h"><div class="k">4 &middot; Wait for the yes</div><div class="v">Fly once Mr. Burr approves, and <b>only what you asked for</b>. No answer means no.</div></div>
@@ -426,13 +427,13 @@ function drawTop(st) {
                          : 'Flying as <b>nobody yet</b><button type="button" class="linkbtn" id="pickBtn">sign in</button>';
   $('pickBtn').onclick = function () { SiteNav.open(); };
   /* card 1: the certification - grey until something is done, amber while in
-     progress or a submission waits, green once all four badges are in */
+     progress or a submission waits, green once all five badges are in */
   var waiting = st.parts.filter(function (x) { return x.s.pending; }).length;
   var c1 = !p ? 'none' : st.cleared ? 'green' : (st.done || waiting || st.parts.some(function (x) { return x.s.pct > 0; })) ? 'amber' : 'none';
   cert.className = 'stat ' + c1;
   cert.innerHTML = '<div class="k">1 &middot; Brophy Drone Certification</div>' +
     '<div class="nm">' + (!p ? 'Sign in to see yours' : st.pending ? 'Checking&hellip;' : st.cleared ? 'Certified &#10003;' : st.done || waiting ? 'In progress' : 'Not started') + '</div>' +
-    '<div class="v">' + (!p ? 'Four badges and a drone in your portfolio.' : st.cleared ? '<b>' + st.done + ' of ' + st.of + ' badges.</b> You may ask to fly.' :
+    '<div class="v">' + (!p ? 'Five badges and a drone in your portfolio.' : st.cleared ? '<b>' + st.done + ' of ' + st.of + ' badges.</b> You may ask to fly.' :
       '<b>' + st.done + ' of ' + st.of + ' badges</b>' + (waiting ? ' &middot; ' + waiting + ' pending review' : '') + (st.next ? ' &middot; next: ' + esc(st.next.badge.name) : '')) + '</div>' +
     (p ? '<div class="meter"><i style="width:' + Math.round(st.done / st.of * 100) + '%"></i></div>' : '');
   /* card 2: permission - locked until certified, then amber: ask before every
