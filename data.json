@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796320932265,
-    "generatedIso":  "2026-12-03T11:02:12-07:00",
+    "generated":  1796320994141,
+    "generatedIso":  "2026-12-03T11:03:14-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  646384381,
+                   "clubMs":  646433857,
                    "pilots":  49,
                    "activePilots7":  10,
-                   "clubWeekMs":  27588998,
+                   "clubWeekMs":  27638473,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  468330641.52609843,
+                                    "liftoff":  468380117.15109843,
                                     "microdrones":  175222553.60150021,
                                     "skydive":  1106661.2418999318,
                                     "fpvlabs":  861911.19650003547,
@@ -344,10 +344,10 @@
                    {
                        "name":  "Aeson T.",
                        "slug":  "aeson-t",
-                       "totalMs":  33587831,
-                       "weekMs":  2898402,
+                       "totalMs":  33621164,
+                       "weekMs":  2931735,
                        "perSimMs":  {
-                                        "liftoff":  17684135,
+                                        "liftoff":  17717468,
                                         "microdrones":  15681549,
                                         "skydive":  222147,
                                         "fpvlabs":  0,
@@ -355,7 +355,7 @@
                                     },
                        "gsPct":  40,
                        "gsLessons":  25,
-                       "lastSeen":  1796248809133,
+                       "lastSeen":  1796320984739,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
@@ -504,10 +504,10 @@
                    {
                        "name":  "Loic B.",
                        "slug":  "loic-b",
-                       "totalMs":  10992209,
-                       "weekMs":  575864,
+                       "totalMs":  11008352,
+                       "weekMs":  592006,
                        "perSimMs":  {
-                                        "liftoff":  10992209,
+                                        "liftoff":  11008352,
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -515,7 +515,7 @@
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796320924677,
+                       "lastSeen":  1796320940821,
                        "badges":  [
 
                                   ],
