@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796413518157,
-    "generatedIso":  "2026-12-04T12:45:18-07:00",
+    "generated":  1796413579030,
+    "generatedIso":  "2026-12-04T12:46:19-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  664628343,
+                   "clubMs":  664748491,
                    "pilots":  49,
                    "activePilots7":  16,
-                   "clubWeekMs":  45832959,
+                   "clubWeekMs":  45953107,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  474177199.98659927,
-                                    "microdrones":  187265071.76120031,
+                                    "liftoff":  474237229.98659927,
+                                    "microdrones":  187325189.27690029,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
                                     "picasim":  862613.03200002015
@@ -144,18 +144,18 @@
                    {
                        "name":  "Cyrus G.",
                        "slug":  "cyrus-g",
-                       "totalMs":  49198272,
-                       "weekMs":  2682840,
+                       "totalMs":  49258390,
+                       "weekMs":  2742958,
                        "perSimMs":  {
                                         "liftoff":  22407496,
-                                        "microdrones":  26774548,
+                                        "microdrones":  26834666,
                                         "skydive":  0,
                                         "fpvlabs":  0,
                                         "picasim":  16228
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796413503818,
+                       "lastSeen":  1796413563938,
                        "badges":  [
 
                                   ],
@@ -399,10 +399,10 @@
                    {
                        "name":  "Colton O.",
                        "slug":  "colton-o",
-                       "totalMs":  23869663,
-                       "weekMs":  205053,
+                       "totalMs":  23929693,
+                       "weekMs":  265083,
                        "perSimMs":  {
-                                        "liftoff":  17630573,
+                                        "liftoff":  17690603,
                                         "microdrones":  6239090,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -410,7 +410,7 @@
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
-                       "lastSeen":  1796413470701,
+                       "lastSeen":  1796413530732,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight"
