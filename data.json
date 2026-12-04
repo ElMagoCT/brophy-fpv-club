@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796421024746,
-    "generatedIso":  "2026-12-04T14:50:24-07:00",
+    "generated":  1796421085888,
+    "generatedIso":  "2026-12-04T14:51:26-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  670532426,
+                   "clubMs":  670592482,
                    "pilots":  49,
                    "activePilots7":  16,
-                   "clubWeekMs":  51737043,
+                   "clubWeekMs":  51797099,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  475582158.05709916,
+                                    "liftoff":  475642214.05709916,
                                     "microdrones":  191764196.91570032,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -591,6 +591,26 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Ari K.",
+                       "slug":  "ari-k",
+                       "totalMs":  8482136,
+                       "weekMs":  1581176,
+                       "perSimMs":  {
+                                        "liftoff":  8482136,
+                                        "microdrones":  0,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0
+                                    },
+                       "gsPct":  0,
+                       "gsLessons":  0,
+                       "lastSeen":  1796421009173,
+                       "badges":  [
+
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Mr. Lewkowitz",
                        "slug":  "mr-lewkowitz",
                        "totalMs":  8475523,
@@ -605,26 +625,6 @@
                        "gsPct":  0,
                        "gsLessons":  0,
                        "lastSeen":  1794350943913,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Ari K.",
-                       "slug":  "ari-k",
-                       "totalMs":  8422080,
-                       "weekMs":  1521120,
-                       "perSimMs":  {
-                                        "liftoff":  8422080,
-                                        "microdrones":  0,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1796420949114,
                        "badges":  [
 
                                   ],
