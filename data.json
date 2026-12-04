@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796415225371,
-    "generatedIso":  "2026-12-04T13:13:45-07:00",
+    "generated":  1796415286527,
+    "generatedIso":  "2026-12-04T13:14:46-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  666626655,
+                   "clubMs":  666686773,
                    "pilots":  49,
                    "activePilots7":  16,
-                   "clubWeekMs":  47831271,
+                   "clubWeekMs":  47891389,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
                                     "liftoff":  474463235.98659927,
-                                    "microdrones":  188977347.63810039,
+                                    "microdrones":  189037465.03700036,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
                                     "picasim":  862613.03200002015
@@ -144,18 +144,18 @@
                    {
                        "name":  "Cyrus G.",
                        "slug":  "cyrus-g",
-                       "totalMs":  50910548,
-                       "weekMs":  4395116,
+                       "totalMs":  50970666,
+                       "weekMs":  4455233,
                        "perSimMs":  {
                                         "liftoff":  22407496,
-                                        "microdrones":  28486824,
+                                        "microdrones":  28546942,
                                         "skydive":  0,
                                         "fpvlabs":  0,
                                         "picasim":  16228
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796415216153,
+                       "lastSeen":  1796415276273,
                        "badges":  [
 
                                   ],
