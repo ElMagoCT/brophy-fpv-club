@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796407402847,
-    "generatedIso":  "2026-12-04T11:03:23-07:00",
+    "generated":  1796407709483,
+    "generatedIso":  "2026-12-04T11:08:29-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  658689105,
+                   "clubMs":  658779023,
                    "pilots":  49,
                    "activePilots7":  12,
-                   "clubWeekMs":  39893721,
+                   "clubWeekMs":  39983639,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
                                     "liftoff":  473536171.17779905,
-                                    "microdrones":  181966862.75800008,
+                                    "microdrones":  182056780.75800008,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
                                     "picasim":  862613.03200002015
@@ -59,18 +59,18 @@
                    {
                        "name":  "Josiah T.",
                        "slug":  "josiah-t",
-                       "totalMs":  83530984,
-                       "weekMs":  10264983,
+                       "totalMs":  83620902,
+                       "weekMs":  10354901,
                        "perSimMs":  {
                                         "liftoff":  52200060,
-                                        "microdrones":  31007629,
+                                        "microdrones":  31097547,
                                         "skydive":  261265,
                                         "fpvlabs":  62030,
                                         "picasim":  0
                                     },
                        "gsPct":  15,
                        "gsLessons":  9,
-                       "lastSeen":  1796396400601,
+                       "lastSeen":  1796407673690,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
