@@ -17,23 +17,35 @@
   var API = 'https://brophy-fpv-club-api.netlify.app';
   var MACHINES = ['KIOSK-A', 'KIOSK-B'];
 
+  // 2026-12-04 (Micah: "the whole thing needs to be cleaned up"): grouped by when you'd want them,
+  // each with a one-line tip; `with` = the input that sits next to the button (in #actHold until drawn)
+  var GROUPS = [
+    ['day',     'Every day'],
+    ['pilot',   'Help the pilot on it'],
+    ['fix',     'Fix a problem'],
+    ['careful', 'Careful']
+  ];
   var ACTIONS = [
-    { a: 'status',            t: 'Status' },
-    { a: 'pilots',            t: 'Pilots & hours' },
-    { a: 'kiosk.start',       t: 'Start kiosk' },
-    { a: 'kiosk.home',        t: 'Send pilot home', confirm: 'Close the running sim and go back to the hangar?' },
-    { a: 'kiosk.signout',     t: 'Sign pilot out',  confirm: 'Close any sim and sign the current pilot out?' },
-    { a: 'kiosk.restart',     t: 'Restart kiosk',   confirm: 'Restart the kiosk? A running sim is closed (time is banked first).' },
-    { a: 'kiosk.stop',        t: 'Stop kiosk',      confirm: 'Stop the kiosk like an instructor exit? Students will see the desktop until it is started again.', danger: true },
-    { a: 'lab.open',          t: 'Open lab now',    args: function () { return { minutes: +el('openMins').value || 60 }; } },
-    { a: 'lab.close',         t: 'Cancel open-now' },
-    { a: 'remoteadmin',       t: 'Remote admin ON', args: function () { return { on: true }; }, danger: true,
+    { g: 'day',   a: 'status',            t: 'Check status',     tip: 'Ask the kiosk for a fresh status report.' },
+    { g: 'day',   a: 'kiosk.start',       t: 'Start kiosk',      tip: 'Start the kiosk app if it is not running.' },
+    { g: 'day',   a: 'lab.open',          t: 'Open lab now',     with: 'openMinsL', tip: 'Let pilots fly outside the schedule for this many minutes.',
+      args: function () { return { minutes: +el('openMins').value || 60 }; } },
+    { g: 'day',   a: 'lab.close',         t: 'End open lab',     tip: 'Cancel "Open lab now" and go back to the schedule.' },
+    { g: 'day',   a: 'pilots',            t: 'Pilots & hours',   tip: 'List pilots and their sim hours on this kiosk.' },
+    { g: 'pilot', a: 'kiosk.home',        t: 'Back to hangar',   tip: 'Close the sim and return to the pilot menu.', confirm: 'Close the running sim and go back to the hangar?' },
+    { g: 'pilot', a: 'kiosk.signout',     t: 'Sign pilot out',   tip: 'Close any sim and sign the current pilot out.', confirm: 'Close any sim and sign the current pilot out?' },
+    { g: 'fix',   a: 'kiosk.restart',     t: 'Restart kiosk',    tip: 'Close a running sim (time is banked first) and restart.', confirm: 'Restart the kiosk? A running sim is closed (time is banked first).' },
+    { g: 'fix',   a: 'sync.now',          t: 'Sync now',         tip: 'Pull approvals and push hours now instead of waiting.' },
+    { g: 'fix',   a: 'schedule.refresh',  t: 'Reload schedule',  tip: 'Re-read the lab schedule.' },
+    { g: 'fix',   a: 'dashboard.publish', t: 'Update website',   tip: 'Publish hours and badges to the club website now.' },
+    { g: 'fix',   a: 'logs',              t: 'Show log',         with: 'logNameL', tip: 'Show the last 80 lines of this log.',
+      args: function () { return { name: el('logName').value, lines: 80 }; } },
+    { g: 'careful', a: 'kiosk.stop',      t: 'Stop kiosk',       danger: true, tip: 'Like an instructor exit: students see the desktop until it is started again.',
+      confirm: 'Stop the kiosk like an instructor exit? Students will see the desktop until it is started again.' },
+    { g: 'careful', a: 'remoteadmin',     t: 'Remote admin on',  danger: true, tip: 'Unlocks the desktop and the Windows key for 4 h (for Chrome Remote Desktop work).',
+      args: function () { return { on: true }; },
       confirm: 'Remote admin mode unlocks the desktop AND lets the Windows key through for students. It expires by itself after 4 h. Turn it on?' },
-    { a: 'remoteadmin',       t: 'Remote admin OFF', args: function () { return { on: false }; } },
-    { a: 'sync.now',          t: 'Sync now' },
-    { a: 'schedule.refresh',  t: 'Refresh schedule' },
-    { a: 'dashboard.publish', t: 'Publish website' },
-    { a: 'logs',              t: 'Show log', args: function () { return { name: el('logName').value, lines: 80 }; } }
+    { g: 'careful', a: 'remoteadmin',     t: 'Remote admin off', tip: 'Lock the desktop again.', args: function () { return { on: false }; } }
   ];
 
   var S = { key: null, machine: MACHINES[0], pending: {} };
@@ -141,9 +153,13 @@
   }
   function signOut() { S.key = null; location.reload(); }
   function showWho() {
-    el('who').textContent = S.checked ? 'Signed in · password checked · kept in this tab only' + (S.warn ? ' · Note: ' + S.warn : '')
-      : S.warn ? 'Signed in · approvals are OFF: ' + S.warn + ' · kept in this tab only'
-      : 'Signed in · password NOT checked (the club API\'s review check did not answer and no kiosk had a signed status to check it against) · approvals are off until it is checked · kept in this tab only';
+    var w = el('who');
+    w.className = 'who' + (S.checked && !S.warn ? ' ok' : ' warn');
+    w.textContent = S.checked ? (S.warn ? 'Signed in · ' + S.warn : 'Signed in')
+      : S.warn ? 'Signed in · approvals are off: ' + S.warn
+      : 'Signed in · approvals are off until your password is checked';
+    w.title = S.checked ? 'Password checked. It is kept in this tab only.'
+      : 'The club API\'s review check did not answer and no kiosk had a signed status to check it against. Kiosk commands still work (each kiosk checks them itself). Try again in a minute, or sign out and back in.';
   }
   // 2026-11-25: approvals are filed ONLY with a checked password. Four approvals
   // were signed with a password the console let in unchecked (the API's review
@@ -175,11 +191,23 @@
     el('mName').textContent = S.machine;
   }
   function drawActions() {
-    var box = el('actions'); box.textContent = '';
-    ACTIONS.forEach(function (x) {
-      var b = document.createElement('button'); b.textContent = x.t; if (x.danger) b.className = 'danger';
-      b.onclick = function () { if (x.confirm && !window.confirm(S.machine + ': ' + x.confirm)) return; send(x.a, x.args ? x.args() : {}, x.t); };
-      box.appendChild(b);
+    var box = el('actions'), hold = el('actHold');
+    ['openMinsL', 'logNameL'].forEach(function (id) { hold.appendChild(el(id)); });   // keep the inputs alive
+    box.textContent = '';
+    GROUPS.forEach(function (g) {
+      var sec = document.createElement('div'), h = document.createElement('div'), row = document.createElement('div');
+      sec.className = 'agroup' + (g[0] === 'careful' ? ' careful' : '');
+      h.className = 'aghead'; h.textContent = g[1]; row.className = 'actions';
+      ACTIONS.filter(function (x) { return x.g === g[0]; }).forEach(function (x) {
+        var b = document.createElement('button'); b.textContent = x.t; if (x.danger) b.className = 'danger';
+        if (x.tip) b.title = x.tip;
+        b.onclick = function () { if (x.confirm && !window.confirm(S.machine + ': ' + x.confirm)) return; send(x.a, x.args ? x.args() : {}, x.t); };
+        if (x.with) {
+          var pair = document.createElement('span'); pair.className = 'apair';
+          pair.appendChild(b); pair.appendChild(el(x.with)); row.appendChild(pair);
+        } else row.appendChild(b);
+      });
+      sec.appendChild(h); sec.appendChild(row); box.appendChild(sec);
     });
   }
   function kv(label, val) {

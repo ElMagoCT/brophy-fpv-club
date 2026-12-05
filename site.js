@@ -86,6 +86,10 @@
       '<a href="' + BASE + 'pilot-path/"' + (page === 'prog' ? ' aria-current="page"' : '') + '>Pilot Path</a>' +
       '<a href="' + BASE + 'clearance/"' + (page === 'fly' ? ' aria-current="page"' : '') + '>Flight Clearance</a>' +
       '<a href="' + BASE + 'posters/"' + (page === 'res' ? ' aria-current="page"' : '') + '>Resources</a>' +
+      /* 2026-12-04 (Micah): "the instructor console automatically pops up for people who are signed
+         into a mentor account ... a 4th tab". Shown only to a signed-in pilot with the Mentor badge
+         (isMentor). The console still asks for the instructor password: it signs every kiosk command. */
+      '<a href="' + BASE + 'admin/" id="siteConsole" hidden>Console</a>' +
     '</nav>' +
     '<div class="sitme">' +
       '<button type="button" class="mebtn" id="siteMeBtn" aria-haspopup="dialog" aria-expanded="false"></button>' +
@@ -98,8 +102,27 @@
 
   var btn = bar.querySelector('#siteMeBtn'), panel = bar.querySelector('#siteMePanel');
 
+  /* a mentor = the Mentor badge: in the kiosks' snapshot, or a signed decision on the API that is
+     newer than the snapshot (an award since the last sync, or a revoke). Signed in only. */
+  var MENTOR = { slug: null, award: null };
+  function isMentor() {
+    var p = get();
+    if (!p || !token()) return false;
+    if (MENTOR.slug !== p.slug && window.Roster && Roster.awards) {
+      MENTOR.slug = p.slug; MENTOR.award = null;
+      Roster.awards(p).then(function (a) {
+        if (MENTOR.slug !== p.slug) return;
+        var b = a && a.badges && a.badges.mentor; MENTOR.award = b ? b.status : null; draw();
+      }, function () {});
+    }
+    if (MENTOR.award === 'revoked') return false;
+    if (MENTOR.award === 'earned') return true;
+    var r = row(p);
+    return !!(r && r.badges && r.badges.indexOf('mentor') >= 0);
+  }
   function draw() {
     var p = get(), r = row(p);
+    var con = bar.querySelector('#siteConsole'); if (con) con.hidden = !isMentor();
     btn.classList.toggle('on', !!p);
     btn.innerHTML = p
       ? '<span class="av">' + esc(initials(p.name)) + '</span><span class="t"><b>My profile</b><small>' + esc(p.name) +

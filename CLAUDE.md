@@ -98,3 +98,16 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   `<style id="declutter">` after the site.css link, no tan header box, `#who` hidden, both status cards kept,
   the overview (`flight-overview`) a button (`#ovwBtn`, `ovwOpen()`) that plays it in `#dlg`. How it works is
   collapsed by default for everyone on both pages (Micah); Clearance no longer opens it until certified.
+- Building video (2026-12-04): `media/building*.{mp4,jpg,vtt}` + the `building` entry in `gs-videos.js`.
+  Made like the other remakes (Micah's ElevenLabs voice, dark + light, burned-in captions, poster = the
+  2.0 s frame). The source is NOT in this repo: it is a code-drawn film on Micah's Windows PC in
+  `C:\Users\micah\fpv-gs-videos\` (`building/script.txt`, `film.html`; `tools/` = align.py whisper
+  timing, timing.py captions, render.js Puppeteer -> ffmpeg). Cards still on "Video soon" have no video yet.
+- Console tab (2026-12-04, Micah: "the instructor console automatically pops up for people who are signed
+  into a mentor account ... a 4th tab ... needs to be cleaned up"). `site.js` adds a Console link to the site bar,
+  shown only when signed in (token) AND a mentor (`isMentor`: the API's latest signed decision on the
+  `mentor` badge wins, else the kiosk snapshot's badges). The console itself still asks for the instructor
+  password (it signs every approval and kiosk command; never persist it - the elmagoct.github.io origin is
+  shared). Console cleanup: a static site bar (its CSP blocks site.js), views Review / Pilots & badges /
+  Sim kiosks, long explanations folded into `<details class="how">`, kiosk buttons grouped
+  (`GROUPS`/`ACTIONS` in admin.js; the minutes/log inputs sit next to their buttons via `#actHold`).

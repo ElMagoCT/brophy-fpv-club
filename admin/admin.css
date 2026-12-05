@@ -230,3 +230,26 @@ label.inline.tight{margin:0;font-size:14px}
 .rsnote{margin:4px 0}
 .rsnote:empty{display:none}
 .rsnote.bad{color:var(--bad)} .rsnote.ok{color:var(--ok)}
+
+/* 2026-12-04 cleanup: the site bar (same look as site.css, this page's palette), folded
+   "how this works" text, and the kiosk buttons in groups */
+.sitebar{display:flex;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+.sitenav{display:flex;gap:8px;flex-wrap:wrap}
+.sitenav a{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px}
+.sitenav a:hover{border-color:var(--accent);color:var(--accent)}
+.sitenav a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (max-width:640px){ .sitenav a{padding:7px 12px;font-size:12.5px;letter-spacing:.1em} }
+.who.ok::before{content:"\25CF  ";color:var(--ok)}
+.who.warn{color:var(--warn)}
+details.how{margin:6px 0 10px;color:var(--muted)}
+details.how summary{cursor:pointer;font-size:13.5px;width:max-content;max-width:100%}
+details.how summary:hover{color:var(--ink)}
+details.how p{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--chip);border-radius:0 6px 6px 0}
+.agroups{display:grid;gap:12px;margin:4px 0 6px}
+.agroup .aghead{font-size:12.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.agroup.careful{border-top:1px dashed var(--line);padding-top:10px}
+.apair{display:inline-flex;align-items:center;gap:6px}
+label.inline.tight{margin:0}
+.apair label.inline.tight input{width:70px;padding:6px 8px}
+.apair label.inline.tight select{padding:6px 8px}

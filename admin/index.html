@@ -18,13 +18,24 @@
 <body>
 <div class="wrap" id="app" hidden>
 
+  <!-- 2026-12-04: the same site bar as every other page, with Console as its own tab
+       (site.js shows that tab to signed-in mentors; this page can't load site.js under its CSP) -->
+  <header class="sitebar">
+    <nav class="sitenav" aria-label="Site">
+      <a href="../">Home</a>
+      <a href="../pilot-path/">Pilot Path</a>
+      <a href="../clearance/">Flight Clearance</a>
+      <a href="../posters/">Resources</a>
+      <a href="./" aria-current="page">Console</a>
+    </nav>
+  </header>
+
   <header class="top">
     <div>
       <h1>Instructor console</h1>
-      <div class="sub">Brophy FPV Club · flight simulator lab</div>
+      <div class="sub">Review what pilots send in, approve badges, and run the sim kiosks</div>
     </div>
     <div class="row">
-      <a class="btn-link" href="../">&larr; Home page</a>
       <div class="who" id="who"></div>
       <button id="signout" class="ghost" hidden>Sign out</button>
     </div>
@@ -33,9 +44,12 @@
   <!-- ============ sign in ============ -->
   <section class="card" id="signin">
     <h2>Sign in</h2>
-    <p class="muted">The instructor password signs every command, and each kiosk refuses anything it
-      can't verify. The password never leaves this page. The GitHub side is handled by the club's API
-      (<code>brophy-fpv-club-api.netlify.app</code>), which holds the repo token so this page doesn't have to.</p>
+    <p class="muted">Enter the instructor password (mentors have it). It stays on this page.</p>
+    <details class="how"><summary>Why a password when I'm already signed in with Google?</summary>
+      <p>The password signs every approval and every kiosk command, and the kiosks refuse anything that isn't
+        signed with it. It never leaves this page and is forgotten when you close the tab. The GitHub side is
+        handled by the club's API (<code>brophy-fpv-club-api.netlify.app</code>), which holds the repo token so
+        this page doesn't have to.</p></details>
     <label>Instructor password
       <input id="pw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off">
     </label>
@@ -50,8 +64,8 @@
   <section id="console" hidden>
     <nav class="views" id="views">
       <a href="#review" id="vReview" class="on">Review <span id="rvCount"></span></a>
-      <a href="#pilots" id="vApprovals">Pilots</a>
-      <a href="#kiosks" id="vKiosks">Kiosks</a>
+      <a href="#pilots" id="vApprovals">Pilots &amp; badges</a>
+      <a href="#kiosks" id="vKiosks">Sim kiosks</a>
     </nav>
 
     <!-- ---- review: photos pilots submitted from Flight School (2026-10-08),
@@ -62,12 +76,16 @@
           <h2>Review</h2>
           <button id="rvRefresh">Refresh</button>
         </div>
-        <p class="muted small">Photos pilots took of their work on the Pilot Path and Flight Clearance pages (TRUST certificates,
+        <p class="muted small">Everything pilots sent in for a badge. Look it over, then <b>Pass</b> (approves the badge and
+          tells the pilot) or <b>Fail</b> (tells them what to fix).</p>
+        <details class="how"><summary>More about review</summary>
+        <p class="small">Photos pilots took of their work on the Pilot Path and Flight Clearance pages (TRUST certificates,
           signed Pilot Agreements), and <b>Drone Portfolio</b> entries - a picture, the drone's name and specs, and a Google Drive flight
           video (the card says whether the link is public and plays it). <b>Recorded flights</b> are Sim Flight checkrides from the kiosks:
           60 seconds of Liftoff, played here next to the standard (Pass unlocks once the video has loaded). <b>Pass</b> files the same signed approval as the Approvals tab
           (both kiosks pull it) and tells the pilot; for a drone it approves that drone and files the Drone Portfolio badge. <b>Fail</b> tells the pilot why (a failed
           flight needs a note); they can send a new photo, or record another flight on a later day. The badge rules still apply: a checkpoint needs the rest of its tier.</p>
+        </details>
         <div class="setup" id="rvSetup" hidden></div>
         <div class="muted small" id="rvMsg"></div>
         <!-- one big submission on stage, the rest in a grid below (click to bring up) -->
@@ -105,10 +123,13 @@
       </div>
       <div class="card">
         <h2>Approve a badge</h2>
-        <p class="muted small">For bench and witnessed badges. The pilot has DM'd their photo (or you watched them do it);
+        <p class="muted small">Pick a pilot and a badge, then <b>Approve</b>. Both kiosks pick it up on their next sync.</p>
+        <details class="how"><summary>When to use this</summary>
+        <p class="small">For bench and witnessed badges. The pilot has DM'd their photo (or you watched them do it);
           you approve here and a decision signed with your password is filed for that pilot. <b>Both kiosks pull it</b>
           on their next sync, whichever is on. Quiz badges are earned by passing the quiz — only use this to override.
           Nothing here can be undone by a student; Revoke is yours alone.</p>
+        </details>
         <div class="row wrapline">
           <label class="inline">Pilot <input id="apPilot" list="apPilots" placeholder="Micah T." autocomplete="off" maxlength="40"> <datalist id="apPilots"></datalist></label>
           <span class="muted small" id="apHas"></span>
@@ -130,10 +151,12 @@
           <button id="ppRefresh">Refresh</button>
         </div>
         <div class="muted small" id="ppSum"></div>
-        <p class="muted small">Sources: <b>kiosk</b> = the kiosk&rsquo;s last snapshot (<code>data.json</code>), <b>approved</b> = a
+        <details class="how"><summary>Where each badge came from</summary>
+        <p class="small">Sources: <b>kiosk</b> = the kiosk&rsquo;s last snapshot (<code>data.json</code>), <b>approved</b> = a
           decision on file from this console, <b>quiz</b> / <b>lessons</b> / <b>steps</b> = what the pilot did on the website.
           Approve and Revoke file the same signed decision as the form above (with its note); both kiosks apply it on their next
           sync, and a revoke clears the badge there even if the kiosk awarded it.</p>
+        </details>
         <div class="muted small" id="ppMsg"></div>
         <!-- 2026-10-20: the pilot's TRUST certificate and signed Pilot Agreement, as submitted,
              load here; every badge with submissions gets a + that opens them -->
@@ -155,24 +178,25 @@
     </div>
 
     <div class="card">
-      <h2>Actions</h2>
-      <div class="actions" id="actions"></div>
-      <div class="row wrapline">
-        <label class="inline">Open lab for
-          <input id="openMins" type="number" min="5" max="480" value="60"> min</label>
-        <label class="inline">Log
-          <select id="logName">
+      <h2>Tell this kiosk to…</h2>
+      <!-- 2026-12-04: grouped by when you'd want them (admin.js ACTIONS); the two inputs
+           sit next to the button that uses them (drawActions moves them) -->
+      <div id="actions" class="agroups"></div>
+      <div id="actHold" hidden>
+        <label class="inline tight" id="openMinsL">for <input id="openMins" type="number" min="5" max="480" value="60" aria-label="Minutes"> min</label>
+        <label class="inline tight" id="logNameL"><select id="logName" aria-label="Which log">
             <option>kiosk</option><option>sync</option><option>vremote</option>
             <option>remote</option><option>admin</option><option>rgb</option>
           </select></label>
       </div>
-      <p class="muted small">Commands reach the kiosk within about 15 s. They expire after 10 minutes
-        and each one runs once. Firewall / Steam blocking needs admin rights and stays in the admin
-        dashboard on the kiosk itself (use Chrome Remote Desktop).</p>
+      <details class="how"><summary>How commands work</summary>
+        <p class="small">Commands reach the kiosk within about 15 s. They expire after 10 minutes
+          and each one runs once. The answer shows under Results. Firewall / Steam blocking needs admin rights and stays in the admin
+          dashboard on the kiosk itself (use Chrome Remote Desktop).</p></details>
     </div>
 
     <div class="card">
-      <h2>Results</h2>
+      <h2>Results <span class="muted small">(what the kiosk answered)</span></h2>
       <div id="results"><div class="muted">Nothing yet.</div></div>
     </div>
     </div><!-- /kiosks -->
