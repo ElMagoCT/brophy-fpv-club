@@ -143,22 +143,78 @@
     sha256Hex(pw).then(function (h) { h0 = h; return importKey(h); }).then(function (k) {
       return checkPassword(h0, k).then(function (c) {
         if (!c.signIn) { el('signMsg').textContent = 'Wrong password.'; el('pw').select(); return; }
-        S.keyHex = h0; S.key = k; S.checked = c.ok === true; S.warn = c.warn; el('pw').value = ''; pw = null; el('signMsg').textContent = '';
-        el('signin').hidden = true; el('console').hidden = false;
-        showWho();
-        el('signout').hidden = false;
-        drawTabs(); drawActions(); loadStatus(); showView(); loadReview(true);
+        el('pw').value = ''; pw = null;
+        // 2026-12-06 one-time setup: a checked password is handed to the club API once, so
+        // from then on Google sign-in alone opens the console for every mentor
+        var store = c.ok === true && G.token
+          ? api('POST', '/api/console', { op: 'store' }, { 'X-Review-Key': h0, 'X-Pilot-Token': G.token }).then(function () { G.stored = true; }, function (e) { G.storeErr = e.message; })
+          : Promise.resolve();
+        return store.then(function () { el('signMsg').textContent = ''; openConsole(h0, k, c); });
       });
     }).catch(function (e) { el('signMsg').textContent = e.message; }).then(function () { el('go').disabled = false; });
   }
-  function signOut() { S.key = null; location.reload(); }
+  function openConsole(keyHex, key, c) {
+    S.keyHex = keyHex; S.key = key; S.checked = c.ok === true; S.warn = c.warn;
+    el('signin').hidden = true; el('console').hidden = false;
+    showWho();
+    el('signout').hidden = false;
+    drawTabs(); drawActions(); loadStatus(); showView(); loadReview(true);
+  }
+  // 2026-12-06 (Micah: "there should be no console password, just the login with google is
+  // enough"): the club API keeps the instructor key and gives it to a mentor signed in with
+  // Google (/api/console). The token is the FPV site's own sign-in (config.js, fpv.auth.v1:
+  // the newer of this tab's sessionStorage copy and the browser's localStorage one). The key
+  // is still checked against the API and both kiosks (checkPassword) before approvals open.
+  var G = { token: null, name: '', stored: false, storeErr: '' };
+  function savedToken() {
+    function rd(st) { try { var v = JSON.parse(st.getItem('fpv.auth.v1') || 'null'); return v && v.token && (!v.exp || v.exp > Date.now()) ? v : null; } catch (e) { return null; } }
+    var s = null, l = null;
+    try { s = rd(sessionStorage); } catch (e) {}
+    try { l = rd(localStorage); } catch (e) {}
+    var v = s && l ? ((s.at || 0) >= (l.at || 0) ? s : l) : (s || l);
+    return v ? v.token : null;
+  }
+  function gSay(html, acts) {
+    el('gMsg').innerHTML = html;
+    el('gActs').hidden = !acts;
+  }
+  function googleSignIn() {
+    var closed = false;
+    try { closed = sessionStorage.getItem('fpv.console.closed') === '1'; } catch (e) {}
+    el('gOpen').hidden = !closed; el('gHome').hidden = closed;
+    if (closed) { gSay('You closed the console in this tab.', true); return; }
+    G.token = savedToken();
+    if (!G.token) { gSay('Sign in with your club Google account on the club site first, then come back here.', true); return; }
+    gSay('Checking your Google sign-in…');
+    api('GET', '/api/console', null, { 'X-Pilot-Token': G.token }).then(function (j) {
+      G.name = j.name || '';
+      if (!j.signedIn) { gSay('Your sign-in has run out. Sign in with Google on the club site again, then come back here.', true); return; }
+      if (!j.google) { gSay('The console needs a <b>Google</b> sign-in (not an email code). Sign out on the club site and sign in with Google.', true); return; }
+      if (!j.mentor) { gSay('The console is for mentors. You are signed in as ' + escH(j.name) + ', who doesn\'t have the Mentor badge yet.', true); return; }
+      if (!j.key) {
+        gSay('Signed in as ' + escH(j.name) + ' · <b>One-time setup:</b> a mentor enters the instructor password once below. ' +
+          'The club API keeps it, and from then on Google sign-in is all any mentor needs.');
+        el('pwSetup').hidden = false; el('pw').focus(); return;
+      }
+      return importKey(j.key).then(function (k) {
+        return checkPassword(j.key, k).then(function (c) { openConsole(j.key, k, c); });
+      });
+    }).catch(function (e) {
+      gSay('Could not reach the club API (' + escH(e.message) + '). Try again in a minute.');
+      el('pwSetup').hidden = false;
+    });
+  }
+  function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function signOut() { S.key = null; try { sessionStorage.setItem('fpv.console.closed', '1'); } catch (e) {} location.reload(); }
   function showWho() {
     var w = el('who');
     w.className = 'who' + (S.checked && !S.warn ? ' ok' : ' warn');
     w.textContent = S.checked ? (S.warn ? 'Signed in · ' + S.warn : 'Signed in')
       : S.warn ? 'Signed in · approvals are off: ' + S.warn
       : 'Signed in · approvals are off until your password is checked';
-    w.title = S.checked ? 'Password checked. It is kept in this tab only.'
+    if (G.name) w.textContent = w.textContent.replace(/^Signed in/, 'Signed in as ' + G.name);
+    if (G.storeErr) w.textContent += ' · Google-only sign-in was not switched on: ' + G.storeErr;
+    w.title = S.checked ? 'Checked against the club API and the kiosks. The key is kept in this tab only.'
       : 'The club API\'s review check did not answer and no kiosk had a signed status to check it against. Kiosk commands still work (each kiosk checks them itself). Try again in a minute, or sign out and back in.';
   }
   // 2026-11-25: approvals are filed ONLY with a checked password. Four approvals
@@ -1816,4 +1872,6 @@
   el('rvRefresh').onclick = function () { loadReview(); };
   el('signout').onclick = signOut;
   wireRoster();
+  el('gOpen').onclick = function () { try { sessionStorage.removeItem('fpv.console.closed'); } catch (e) {} googleSignIn(); };
+  googleSignIn();
 })();

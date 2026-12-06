@@ -37,26 +37,29 @@
     </div>
     <div class="row">
       <div class="who" id="who"></div>
-      <button id="signout" class="ghost" hidden>Sign out</button>
+      <button id="signout" class="ghost" hidden>Close console</button>
     </div>
   </header>
 
   <!-- ============ sign in ============ -->
   <section class="card" id="signin">
     <h2>Sign in</h2>
-    <p class="muted">Enter the instructor password (mentors have it). It stays on this page.</p>
-    <details class="how"><summary>Why a password when I'm already signed in with Google?</summary>
-      <p>The password signs every approval and every kiosk command, and the kiosks refuse anything that isn't
-        signed with it. It never leaves this page and is forgotten when you close the tab. The GitHub side is
-        handled by the club's API (<code>brophy-fpv-club-api.netlify.app</code>), which holds the repo token so
-        this page doesn't have to.</p></details>
-    <label>Instructor password
-      <input id="pw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off">
-    </label>
-    <label class="inline show-pw"><input id="pwShow" type="checkbox"> Show password</label>
-    <div class="row">
-      <button id="go" class="primary">Sign in</button>
-      <span class="msg" id="signMsg"></span>
+    <!-- 2026-12-06: Google sign-in only. The club API hands the console its key for a signed-in
+         mentor (/api/console); the password box is only the one-time setup (pwSetup). -->
+    <p id="gMsg">Checking your Google sign-in…</p>
+    <div class="row" id="gActs" hidden>
+      <a class="btn-link" id="gHome" href="../">Go to the club site to sign in</a>
+      <button id="gOpen" class="primary" hidden>Open the console</button>
+    </div>
+    <div id="pwSetup" hidden>
+      <label>Instructor password (one-time setup)
+        <input id="pw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off">
+      </label>
+      <label class="inline show-pw"><input id="pwShow" type="checkbox"> Show password</label>
+      <div class="row">
+        <button id="go" class="primary">Sign in</button>
+        <span class="msg" id="signMsg"></span>
+      </div>
     </div>
   </section>
 
