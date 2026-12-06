@@ -106,8 +106,11 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
 - Console tab (2026-12-04, Micah: "the instructor console automatically pops up for people who are signed
   into a mentor account ... a 4th tab ... needs to be cleaned up"). `site.js` adds a Console link to the site bar,
   shown only when signed in (token) AND a mentor (`isMentor`: the API's latest signed decision on the
-  `mentor` badge wins, else the kiosk snapshot's badges). The console itself still asks for the instructor
-  password (it signs every approval and kiosk command; never persist it - the elmagoct.github.io origin is
-  shared). Console cleanup: a static site bar (its CSP blocks site.js), views Review / Pilots & badges /
+  `mentor` badge wins, else the kiosk snapshot's badges). The console opens with Google alone since
+  2026-12-06 (branch `console-google`, Micah: "no console password, just the login with google is enough"):
+  admin.js asks the API's `/api/console` for the instructor key with the Google token (PIN/email sign-ins
+  are refused). The key lives sealed on the API, stored once when a Google-signed-in mentor types the
+  password in the console; if the API can't be reached the password form still shows. The key stays in
+  memory only (never localStorage: the elmagoct.github.io origin is shared); "Close console" drops it. Console cleanup: a static site bar (its CSP blocks site.js), views Review / Pilots & badges /
   Sim kiosks, long explanations folded into `<details class="how">`, kiosk buttons grouped
   (`GROUPS`/`ACTIONS` in admin.js; the minutes/log inputs sit next to their buttons via `#actHold`).

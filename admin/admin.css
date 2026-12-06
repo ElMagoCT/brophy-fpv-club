@@ -253,3 +253,5 @@ details.how p{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--line)
 label.inline.tight{margin:0}
 .apair label.inline.tight input{width:70px;padding:6px 8px}
 .apair label.inline.tight select{padding:6px 8px}
+#gActs{margin-top:12px;gap:10px}
+#gActs .btn-link{display:inline-block}

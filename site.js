@@ -88,7 +88,7 @@
       '<a href="' + BASE + 'posters/"' + (page === 'res' ? ' aria-current="page"' : '') + '>Resources</a>' +
       /* 2026-12-04 (Micah): "the instructor console automatically pops up for people who are signed
          into a mentor account ... a 4th tab". Shown only to a signed-in pilot with the Mentor badge
-         (isMentor). The console still asks for the instructor password: it signs every kiosk command. */
+         (isMentor). Since 2026-12-06 the console needs only this Google sign-in (/api/console gives a mentor its key). */
       '<a href="' + BASE + 'admin/" id="siteConsole" hidden>Console</a>' +
     '</nav>' +
     '<div class="sitme">' +
