@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796667786024,
-    "generatedIso":  "2026-12-07T11:23:06-07:00",
+    "generated":  1796667846555,
+    "generatedIso":  "2026-12-07T11:24:06-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  672566335,
+                   "clubMs":  672626377,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  1852411,
+                   "clubWeekMs":  1912453,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  476513530.8514992,
+                                    "liftoff":  476573572.8514992,
                                     "microdrones":  192866733.34150034,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -195,6 +195,27 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Henry M.",
+                       "slug":  "henry-m",
+                       "totalMs":  39270839,
+                       "weekMs":  400949,
+                       "perSimMs":  {
+                                        "liftoff":  22726942,
+                                        "microdrones":  16543897,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0
+                                    },
+                       "gsPct":  6,
+                       "gsLessons":  4,
+                       "lastSeen":  1796667782374,
+                       "badges":  [
+                                      "battery-care",
+                                      "betaflight-intro"
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Jameson S.",
                        "slug":  "jameson-s",
                        "totalMs":  39241658,
@@ -220,27 +241,6 @@
                                       "faa-trust",
                                       "faa-event-exam",
                                       "pilot-agreement"
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Henry M.",
-                       "slug":  "henry-m",
-                       "totalMs":  39210797,
-                       "weekMs":  340907,
-                       "perSimMs":  {
-                                        "liftoff":  22666900,
-                                        "microdrones":  16543897,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  6,
-                       "gsLessons":  4,
-                       "lastSeen":  1796667722332,
-                       "badges":  [
-                                      "battery-care",
-                                      "betaflight-intro"
                                   ],
                        "tier":  0
                    },
