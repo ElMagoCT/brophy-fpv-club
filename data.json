@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796492697396,
-    "generatedIso":  "2026-12-05T10:44:57-07:00",
+    "generated":  1796666622000,
+    "generatedIso":  "2026-12-07T11:03:42-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  670824735,
-                   "pilots":  49,
-                   "activePilots7":  16,
-                   "clubWeekMs":  52029352,
+                   "clubMs":  670713925,
+                   "pilots":  48,
+                   "activePilots7":  15,
+                   "clubWeekMs":  0,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  475874467.05709916,
+                                    "liftoff":  475763656.65069914,
                                     "microdrones":  191764196.91570032,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -60,7 +60,7 @@
                        "name":  "Josiah T.",
                        "slug":  "josiah-t",
                        "totalMs":  83916852,
-                       "weekMs":  10650851,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  52200060,
                                         "microdrones":  31393497,
@@ -68,8 +68,8 @@
                                         "fpvlabs":  62030,
                                         "picasim":  0
                                     },
-                       "gsPct":  15,
-                       "gsLessons":  9,
+                       "gsPct":  16,
+                       "gsLessons":  10,
                        "lastSeen":  1796407969648,
                        "badges":  [
                                       "proficient-flight",
@@ -91,6 +91,7 @@
                                       "event-ops",
                                       "indoor-proximity",
                                       "racing",
+                                      "faa-event-exam",
                                       "pilot-agreement",
                                       "mentor"
                                   ],
@@ -100,7 +101,7 @@
                        "name":  "Micah T.",
                        "slug":  "micah-t",
                        "totalMs":  60402342,
-                       "weekMs":  394628,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  50120861,
                                         "microdrones":  8996521,
@@ -145,7 +146,7 @@
                        "name":  "Cyrus G.",
                        "slug":  "cyrus-g",
                        "totalMs":  53697397,
-                       "weekMs":  7181965,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  22407496,
                                         "microdrones":  31273673,
@@ -165,7 +166,7 @@
                        "name":  "Bruno A.",
                        "slug":  "bruno-a",
                        "totalMs":  42799875,
-                       "weekMs":  8653010,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  31587012,
                                         "microdrones":  11212863,
@@ -197,7 +198,7 @@
                        "name":  "Henry M.",
                        "slug":  "henry-m",
                        "totalMs":  38869890,
-                       "weekMs":  6863903,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  22452380,
                                         "microdrones":  16417510,
@@ -205,8 +206,8 @@
                                         "fpvlabs":  0,
                                         "picasim":  0
                                     },
-                       "gsPct":  3,
-                       "gsLessons":  2,
+                       "gsPct":  6,
+                       "gsLessons":  4,
                        "lastSeen":  1796223379690,
                        "badges":  [
                                       "battery-care",
@@ -218,7 +219,7 @@
                        "name":  "Jameson S.",
                        "slug":  "jameson-s",
                        "totalMs":  38731058,
-                       "weekMs":  814420,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  29920251,
                                         "microdrones":  8801014,
@@ -247,7 +248,7 @@
                        "name":  "Bode K.",
                        "slug":  "bode-k",
                        "totalMs":  38676841,
-                       "weekMs":  466288,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  26327797,
                                         "microdrones":  12035676,
@@ -264,6 +265,7 @@
                                       "battery-care",
                                       "building",
                                       "betaflight-intro",
+                                      "line-of-sight",
                                       "electrical-components",
                                       "radio-protocol",
                                       "field-repair",
@@ -278,7 +280,7 @@
                        "name":  "Aeson T.",
                        "slug":  "aeson-t",
                        "totalMs":  37599633,
-                       "weekMs":  6910205,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  18609112,
                                         "microdrones":  18768375,
@@ -296,6 +298,7 @@
                                       "building",
                                       "betaflight-intro",
                                       "line-of-sight",
+                                      "tiny-whoop",
                                       "electrical-components",
                                       "radio-protocol",
                                       "field-repair",
@@ -304,7 +307,7 @@
                                       "pilot-agreement",
                                       "drone-portfolio"
                                   ],
-                       "tier":  0
+                       "tier":  1
                    },
                    {
                        "name":  "Zane R.",
@@ -381,7 +384,7 @@
                        "name":  "Henry P.",
                        "slug":  "henry-p",
                        "totalMs":  27864291,
-                       "weekMs":  3414596,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  27268919,
                                         "microdrones":  0,
@@ -401,7 +404,7 @@
                        "name":  "Colton O.",
                        "slug":  "colton-o",
                        "totalMs":  24155699,
-                       "weekMs":  491089,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  17916609,
                                         "microdrones":  6239090,
@@ -485,7 +488,7 @@
                        "name":  "Asher B.",
                        "slug":  "asher-b",
                        "totalMs":  12949567,
-                       "weekMs":  2473019,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  10707309,
                                         "microdrones":  2211934,
@@ -510,7 +513,7 @@
                        "name":  "Loic B.",
                        "slug":  "loic-b",
                        "totalMs":  11008352,
-                       "weekMs":  592006,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  11008352,
                                         "microdrones":  0,
@@ -595,7 +598,7 @@
                        "name":  "Ari K.",
                        "slug":  "ari-k",
                        "totalMs":  8714389,
-                       "weekMs":  1813429,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  8714389,
                                         "microdrones":  0,
@@ -635,7 +638,7 @@
                        "name":  "Carter B.",
                        "slug":  "carter-b",
                        "totalMs":  8345012,
-                       "weekMs":  194927,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  3294094,
                                         "microdrones":  5050918,
@@ -780,7 +783,7 @@
                        "name":  "Kellan K.",
                        "slug":  "kellan-k",
                        "totalMs":  2905695,
-                       "weekMs":  1004205,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  2660975,
                                         "microdrones":  151101,
@@ -1222,27 +1225,6 @@
                        "tier":  0
                    },
                    {
-                       "name":  "Test Pilot",
-                       "slug":  "test-pilot",
-                       "totalMs":  110810,
-                       "weekMs":  110810,
-                       "perSimMs":  {
-                                        "liftoff":  110810,
-                                        "microdrones":  0,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  3,
-                       "gsLessons":  2,
-                       "lastSeen":  1796409559322,
-                       "badges":  [
-                                      "safe-flight",
-                                      "battery-care"
-                                  ],
-                       "tier":  0
-                   },
-                   {
                        "name":  "Testing T.",
                        "slug":  "testing-t",
                        "totalMs":  0,
@@ -1267,28 +1249,6 @@
                      "closedLabel":  "Class in session",
                      "source":  "imported 2026-08-31 09:01",
                      "days":  [
-                                  {
-                                      "date":  "2026-12-05",
-                                      "dow":  "Sat",
-                                      "dowFull":  "Saturday",
-                                      "label":  "Dec 5",
-                                      "open":  false,
-                                      "note":  "",
-                                      "windows":  [
-
-                                                  ]
-                                  },
-                                  {
-                                      "date":  "2026-12-06",
-                                      "dow":  "Sun",
-                                      "dowFull":  "Sunday",
-                                      "label":  "Dec 6",
-                                      "open":  false,
-                                      "note":  "",
-                                      "windows":  [
-
-                                                  ]
-                                  },
                                   {
                                       "date":  "2026-12-07",
                                       "dow":  "Mon",
@@ -1807,6 +1767,28 @@
                                       "label":  "Jan 1",
                                       "open":  false,
                                       "note":  "Winter break",
+                                      "windows":  [
+
+                                                  ]
+                                  },
+                                  {
+                                      "date":  "2027-01-02",
+                                      "dow":  "Sat",
+                                      "dowFull":  "Saturday",
+                                      "label":  "Jan 2",
+                                      "open":  false,
+                                      "note":  "",
+                                      "windows":  [
+
+                                                  ]
+                                  },
+                                  {
+                                      "date":  "2027-01-03",
+                                      "dow":  "Sun",
+                                      "dowFull":  "Sunday",
+                                      "label":  "Jan 3",
+                                      "open":  false,
+                                      "note":  "",
                                       "windows":  [
 
                                                   ]
