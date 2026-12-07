@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796666622000,
-    "generatedIso":  "2026-12-07T11:03:42-07:00",
+    "generated":  1796666683300,
+    "generatedIso":  "2026-12-07T11:04:43-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -11,7 +11,7 @@
     "totals":  {
                    "clubMs":  670713925,
                    "pilots":  48,
-                   "activePilots7":  15,
+                   "activePilots7":  16,
                    "clubWeekMs":  0,
                    "weekBasis":  "calendar",
                    "sims":  5,
@@ -70,7 +70,7 @@
                                     },
                        "gsPct":  16,
                        "gsLessons":  10,
-                       "lastSeen":  1796407969648,
+                       "lastSeen":  1796666667099,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
@@ -1073,7 +1073,7 @@
                                     },
                        "gsPct":  55,
                        "gsLessons":  34,
-                       "lastSeen":  1795126847345,
+                       "lastSeen":  1796413212368,
                        "badges":  [
                                       "battery-care",
                                       "betaflight-intro",
