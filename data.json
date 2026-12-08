@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796767188583,
-    "generatedIso":  "2026-12-08T14:59:48-07:00",
+    "generated":  1796769802676,
+    "generatedIso":  "2026-12-08T15:43:22-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,15 +9,15 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  681319040,
+                   "clubMs":  681354017,
                    "pilots":  48,
-                   "activePilots7":  16,
-                   "clubWeekMs":  10605117,
+                   "activePilots7":  17,
+                   "clubWeekMs":  10640094,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
                                     "liftoff":  481686556.67849922,
-                                    "microdrones":  196446412.42870033,
+                                    "microdrones":  196481389.42870033,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
                                     "picasim":  862613.03200002015
@@ -1167,6 +1167,26 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Skyler G.",
+                       "slug":  "sklyer-g",
+                       "totalMs":  167685,
+                       "weekMs":  34977,
+                       "perSimMs":  {
+                                        "liftoff":  132708,
+                                        "microdrones":  34977,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0
+                                    },
+                       "gsPct":  0,
+                       "gsLessons":  0,
+                       "lastSeen":  1796769721794,
+                       "badges":  [
+
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Jack R.",
                        "slug":  "jack-r",
                        "totalMs":  148147,
@@ -1181,26 +1201,6 @@
                        "gsPct":  0,
                        "gsLessons":  0,
                        "lastSeen":  1790187905965,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Skyler G.",
-                       "slug":  "sklyer-g",
-                       "totalMs":  132708,
-                       "weekMs":  0,
-                       "perSimMs":  {
-                                        "liftoff":  132708,
-                                        "microdrones":  0,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1788298932583,
                        "badges":  [
 
                                   ],
