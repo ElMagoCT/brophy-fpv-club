@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796753322511,
-    "generatedIso":  "2026-12-08T11:08:42-07:00",
+    "generated":  1796753382968,
+    "generatedIso":  "2026-12-08T11:09:44-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  677111378,
+                   "clubMs":  677231456,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  6397454,
+                   "clubWeekMs":  6517532,
                    "weekBasis":  "calendar",
                    "sims":  5,
                    "perSimMs":  {
-                                    "liftoff":  478766724.21019912,
+                                    "liftoff":  478886802.23399913,
                                     "microdrones":  195158583.03890032,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -197,10 +197,10 @@
                    {
                        "name":  "Henry M.",
                        "slug":  "henry-m",
-                       "totalMs":  41277805,
-                       "weekMs":  2407915,
+                       "totalMs":  41337867,
+                       "weekMs":  2467977,
                        "perSimMs":  {
-                                        "liftoff":  23966250,
+                                        "liftoff":  24026312,
                                         "microdrones":  17311555,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -208,10 +208,39 @@
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
-                       "lastSeen":  1796753261767,
+                       "lastSeen":  1796753321831,
                        "badges":  [
                                       "battery-care",
                                       "betaflight-intro"
+                                  ],
+                       "tier":  0
+                   },
+                   {
+                       "name":  "Jameson S.",
+                       "slug":  "jameson-s",
+                       "totalMs":  39310006,
+                       "weekMs":  578948,
+                       "perSimMs":  {
+                                        "liftoff":  30300828,
+                                        "microdrones":  8999385,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  9793
+                                    },
+                       "gsPct":  87,
+                       "gsLessons":  54,
+                       "lastSeen":  1796753375880,
+                       "badges":  [
+                                      "proficient-flight",
+                                      "safe-flight",
+                                      "battery-care",
+                                      "betaflight-intro",
+                                      "electrical-components",
+                                      "radio-protocol",
+                                      "spotter",
+                                      "faa-trust",
+                                      "faa-event-exam",
+                                      "pilot-agreement"
                                   ],
                        "tier":  0
                    },
@@ -247,35 +276,6 @@
                                       "drone-portfolio"
                                   ],
                        "tier":  1
-                   },
-                   {
-                       "name":  "Jameson S.",
-                       "slug":  "jameson-s",
-                       "totalMs":  39249990,
-                       "weekMs":  518932,
-                       "perSimMs":  {
-                                        "liftoff":  30240812,
-                                        "microdrones":  8999385,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  9793
-                                    },
-                       "gsPct":  87,
-                       "gsLessons":  54,
-                       "lastSeen":  1796753315863,
-                       "badges":  [
-                                      "proficient-flight",
-                                      "safe-flight",
-                                      "battery-care",
-                                      "betaflight-intro",
-                                      "electrical-components",
-                                      "radio-protocol",
-                                      "spotter",
-                                      "faa-trust",
-                                      "faa-event-exam",
-                                      "pilot-agreement"
-                                  ],
-                       "tier":  0
                    },
                    {
                        "name":  "Bode K.",
