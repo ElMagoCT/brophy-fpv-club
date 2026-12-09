@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796842172682,
-    "generatedIso":  "2026-12-09T11:49:32-07:00",
+    "generated":  1796842234340,
+    "generatedIso":  "2026-12-09T11:50:34-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  688084976,
+                   "clubMs":  688145032,
                    "pilots":  48,
                    "activePilots7":  17,
-                   "clubWeekMs":  17371051,
+                   "clubWeekMs":  17431107,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  487726145.92299914,
+                                    "liftoff":  487786201.46179914,
                                     "microdrones":  197172757.53980032,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -645,6 +645,31 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Carter B.",
+                       "slug":  "carter-b",
+                       "totalMs":  8529574,
+                       "weekMs":  184561,
+                       "perSimMs":  {
+                                        "liftoff":  3478656,
+                                        "microdrones":  5050918,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  23,
+                       "gsLessons":  14,
+                       "lastSeen":  1796842228108,
+                       "badges":  [
+                                      "proficient-flight",
+                                      "safe-flight",
+                                      "battery-care",
+                                      "faa-trust",
+                                      "pilot-agreement"
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Mr. Lewkowitz",
                        "slug":  "mr-lewkowitz",
                        "totalMs":  8475523,
@@ -662,31 +687,6 @@
                        "lastSeen":  1794350943913,
                        "badges":  [
 
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Carter B.",
-                       "slug":  "carter-b",
-                       "totalMs":  8469518,
-                       "weekMs":  124506,
-                       "perSimMs":  {
-                                        "liftoff":  3418600,
-                                        "microdrones":  5050918,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  23,
-                       "gsLessons":  14,
-                       "lastSeen":  1796842168051,
-                       "badges":  [
-                                      "proficient-flight",
-                                      "safe-flight",
-                                      "battery-care",
-                                      "faa-trust",
-                                      "pilot-agreement"
                                   ],
                        "tier":  0
                    },
