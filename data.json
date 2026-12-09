@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796770108968,
-    "generatedIso":  "2026-12-08T15:48:29-07:00",
+    "generated":  1796788924444,
+    "generatedIso":  "2026-12-08T21:02:04-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -14,13 +14,14 @@
                    "activePilots7":  17,
                    "clubWeekMs":  10857233,
                    "weekBasis":  "calendar",
-                   "sims":  5,
+                   "sims":  6,
                    "perSimMs":  {
                                     "liftoff":  481807071.21869922,
                                     "microdrones":  196578013.42870033,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
-                                    "picasim":  862613.03200002015
+                                    "picasim":  862613.03200002015,
+                                    "rcsim":  0
                                 }
                },
     "sims":  [
@@ -53,6 +54,12 @@
                      "name":  "PicaSim",
                      "tagline":  "Fixed-wing and glider training on real soaring slopes. The best starting point for stick discipline before moving to quads.",
                      "icon":  "glider"
+                 },
+                 {
+                     "id":  "rcsim",
+                     "name":  "RC Simulation 2.0",
+                     "tagline":  "The RC Club\u0027s car and boat sim: buggies, crawlers, drift cars and boats on the club\u0027s Workshop tracks and lakes. Practice before you drive the real ones.",
+                     "icon":  "rccar"
                  }
              ],
     "pilots":  [
@@ -66,7 +73,8 @@
                                         "microdrones":  33459105,
                                         "skydive":  261265,
                                         "fpvlabs":  62030,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  21,
                        "gsLessons":  13,
@@ -107,7 +115,8 @@
                                         "microdrones":  8996521,
                                         "skydive":  225289,
                                         "fpvlabs":  299596,
-                                        "picasim":  760076
+                                        "picasim":  760076,
+                                        "rcsim":  0
                                     },
                        "gsPct":  34,
                        "gsLessons":  26,
@@ -152,7 +161,8 @@
                                         "microdrones":  31273673,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  16228
+                                        "picasim":  16228,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -172,7 +182,8 @@
                                         "microdrones":  11981681,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  82,
                        "gsLessons":  51,
@@ -204,7 +215,8 @@
                                         "microdrones":  17311555,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
@@ -226,7 +238,8 @@
                                         "microdrones":  19523748,
                                         "skydive":  222147,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  42,
                        "gsLessons":  26,
@@ -260,7 +273,8 @@
                                         "microdrones":  8999385,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  9793
+                                        "picasim":  9793,
+                                        "rcsim":  0
                                     },
                        "gsPct":  87,
                        "gsLessons":  54,
@@ -289,7 +303,8 @@
                                         "microdrones":  12035676,
                                         "skydive":  280231,
                                         "fpvlabs":  0,
-                                        "picasim":  33137
+                                        "picasim":  33137,
+                                        "rcsim":  0
                                     },
                        "gsPct":  60,
                        "gsLessons":  44,
@@ -321,7 +336,8 @@
                                         "microdrones":  10145973,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  69,
                        "gsLessons":  54,
@@ -365,7 +381,8 @@
                                         "microdrones":  18198353,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  32,
                        "gsLessons":  20,
@@ -392,7 +409,8 @@
                                         "microdrones":  0,
                                         "skydive":  251906,
                                         "fpvlabs":  337890,
-                                        "picasim":  5576
+                                        "picasim":  5576,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -412,7 +430,8 @@
                                         "microdrones":  6239090,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
@@ -433,7 +452,8 @@
                                         "microdrones":  2382036,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -476,7 +496,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -496,7 +517,8 @@
                                         "microdrones":  2211934,
                                         "skydive":  30325,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  10,
                        "gsLessons":  6,
@@ -521,7 +543,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -541,7 +564,8 @@
                                         "microdrones":  2843775,
                                         "skydive":  96765,
                                         "fpvlabs":  60579,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  3,
                        "gsLessons":  2,
@@ -586,7 +610,8 @@
                                         "microdrones":  314406,
                                         "skydive":  0,
                                         "fpvlabs":  101817,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -606,7 +631,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -626,7 +652,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -646,7 +673,8 @@
                                         "microdrones":  5050918,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  23,
                        "gsLessons":  14,
@@ -670,7 +698,8 @@
                                         "microdrones":  1162819,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -690,7 +719,8 @@
                                         "microdrones":  307223,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  5086
+                                        "picasim":  5086,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -710,7 +740,8 @@
                                         "microdrones":  39205,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -730,7 +761,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
@@ -751,7 +783,8 @@
                                         "microdrones":  1270406,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -771,7 +804,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -791,7 +825,8 @@
                                         "microdrones":  151101,
                                         "skydive":  93619,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -811,7 +846,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -831,7 +867,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -851,7 +888,8 @@
                                         "microdrones":  1884,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -871,7 +909,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -891,7 +930,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -911,7 +951,8 @@
                                         "microdrones":  1050503,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -931,7 +972,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -951,7 +993,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -971,7 +1014,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  32717
+                                        "picasim":  32717,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -991,7 +1035,8 @@
                                         "microdrones":  813065,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1011,7 +1056,8 @@
                                         "microdrones":  471119,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1031,7 +1077,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1051,7 +1098,8 @@
                                         "microdrones":  141784,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1071,7 +1119,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  55,
                        "gsLessons":  34,
@@ -1096,7 +1145,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1116,7 +1166,8 @@
                                         "microdrones":  131601,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1136,7 +1187,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1156,7 +1208,8 @@
                                         "microdrones":  69476,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1176,7 +1229,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1196,7 +1250,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1216,7 +1271,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
@@ -1236,7 +1292,8 @@
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
-                                        "picasim":  0
+                                        "picasim":  0,
+                                        "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
