@@ -62,9 +62,9 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   name, one line (`short` in badges.js, else `do`); one `.acts` row in a fixed order
   (Watch / "Video soon", quiz or TRUST test, Instructions, Resources, Submit); one
   `.stline` status line. Steps, ticks, time and approval live in the `<dialog class=sheet>`
-  (`#dlg`; CSS in site.css). No `why` on cards. Overview videos are self-hosted in
-  `media/` (see `media/README.txt`): set `src` on `home-intro`, `flight-overview` or
-  `path-overview` in `groundschool/gs-videos.js` to switch one on. The home intro shows
+  (`#dlg`; CSS in site.css). No `why` on cards. Videos are unlisted YouTube uploads on
+  MT.Engineering since 2026-12-08 (`yt`/`ytLight` in `groundschool/gs-videos.js`; posters stay in
+  `media/`, see `media/README.txt`). A new cut = a new upload and new ids. The home intro shows
   only while no pilot is picked on the device.
 - Console Hours (2026-11-27, `admin/`): Hours and Reset hours on a pilot's card send signed
   `hours.adjust` / `hours.reset` commands through `postCommand` (the one signer), one command per
@@ -98,7 +98,7 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   `<style id="declutter">` after the site.css link, no tan header box, `#who` hidden, both status cards kept,
   the overview (`flight-overview`) a button (`#ovwBtn`, `ovwOpen()`) that plays it in `#dlg`. How it works is
   collapsed by default for everyone on both pages (Micah); Clearance no longer opens it until certified.
-- Building video (2026-12-04): `media/building*.{mp4,jpg,vtt}` + the `building` entry in `gs-videos.js`.
+- Building video (2026-12-04): the `building` entry in `gs-videos.js` (now YouTube, posters in `media/`).
   Made like the other remakes (Micah's ElevenLabs voice, dark + light, burned-in captions, poster = the
   2.0 s frame). The source is NOT in this repo: it is a code-drawn film on Micah's Windows PC in
   `C:\Users\micah\fpv-gs-videos\` (`building/script.txt`, `film.html`; `tools/` = align.py whisper

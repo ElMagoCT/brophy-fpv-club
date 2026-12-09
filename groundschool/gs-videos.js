@@ -26,6 +26,15 @@
    Tapped, the poster becomes Drive's /preview frame at 16:9, with an "Open
    in Drive" link under it for networks that block the frame.
 
+   2026-12-08 (Micah: "make the website take up less memory ... youtube unlisted from MT.engineering"; the RC site first, then here):
+     yt       an unlisted YouTube video id on the MT.Engineering channel. The poster ('poster', a small
+              jpg in media/) is drawn by this page; a tap loads the YouTube IFrame API (youtube-nocookie)
+              and plays it there at the saved speed. While it plays, the page gets a
+              'gsv-progress' event on document ({detail:{id, t, d}}) every second, so pages can
+              unlock things after most of the video. Captions are burned in.
+     ytLight  optional: the light-palette copy's video id, used while the page is in light mode.
+              The mp4s are no longer on the site (they stay in git history and the source folders).
+
    GS_VIDEOS[<badge id>] = { drive, len, title }
      drive  the Google Drive FILE id (drive.google.com/file/d/<id>/view),
     driveLight  optional: the light-palette copy's file id, used while the page is in light mode (2026-12-01)
@@ -51,16 +60,16 @@
 (function(){
   var V = {
     /* Flight Clearance */
-    'safe-flight':           { src:'media/safe-flight.mp4', poster:'media/safe-flight.jpg', srcLight:'media/safe-flight-light.mp4', posterLight:'media/safe-flight-light.jpg', captions:'media/safe-flight.vtt', len:'5:30', title:'Safe Flight' },
-    'faa-trust':             { src:'media/faa-trust.mp4', poster:'media/faa-trust.jpg', srcLight:'media/faa-trust-light.mp4', posterLight:'media/faa-trust-light.jpg', captions:'media/faa-trust.vtt', len:'2:40', title:'FAA TRUST' },
+    'safe-flight':           { yt:'Vk5zpSqeIAY', ytLight:'USH3FvxnxQ0', poster:'media/safe-flight.jpg', posterLight:'media/safe-flight-light.jpg', len:'5:30', title:'Safe Flight' },
+    'faa-trust':             { yt:'taxb_NDmAPU', ytLight:'Uclu0Ga_SOc', poster:'media/faa-trust.jpg', posterLight:'media/faa-trust-light.jpg', len:'2:40', title:'FAA TRUST' },
     /* Tier 0 (2026-12-04: Building, remade like the others; build source on Micah's PC in fpv-gs-videos/building) */
-    'building':              { src:'media/building.mp4', poster:'media/building.jpg', srcLight:'media/building-light.mp4', posterLight:'media/building-light.jpg', captions:'media/building.vtt', len:'1:42', title:'Building' },
+    'building':              { yt:'5ceY0PbOAN0', ytLight:'karGElDmHzk', poster:'media/building.jpg', posterLight:'media/building-light.jpg', len:'1:42', title:'Building' },
     /* Tier 1 path */
-    'proficient-flight':     { src:'media/proficient-flight.mp4', poster:'media/proficient-flight.jpg', srcLight:'media/proficient-flight-light.mp4', posterLight:'media/proficient-flight-light.jpg', captions:'media/proficient-flight.vtt', len:'5:12', title:'Sim Flight' },
+    'proficient-flight':     { yt:'uCDV4o7kKms', ytLight:'iAAOLaEzuKo', poster:'media/proficient-flight.jpg', posterLight:'media/proficient-flight-light.jpg', len:'5:12', title:'Sim Flight' },
     // The embed was tested with a 4-second public clip (1TxBJJsF8wjyag7X0xcHmGENzfc9E2xAh).
-    'battery-care':          { src:'media/battery-care.mp4', poster:'media/battery-care.jpg', srcLight:'media/battery-care-light.mp4', posterLight:'media/battery-care-light.jpg', captions:'media/battery-care.vtt', len:'5:30', title:'Battery Care' },
-    'betaflight-intro':      { src:'media/betaflight-intro.mp4', poster:'media/betaflight-intro.jpg', srcLight:'media/betaflight-intro-light.mp4', posterLight:'media/betaflight-intro-light.jpg', captions:'media/betaflight-intro.vtt', len:'1:11', title:'Betaflight Intro' },
-    'line-of-sight':         { src:'media/line-of-sight.mp4', poster:'media/line-of-sight.jpg', srcLight:'media/line-of-sight-light.mp4', posterLight:'media/line-of-sight-light.jpg', captions:'media/line-of-sight.vtt', len:'4:15', title:'Line of Sight' },
+    'battery-care':          { yt:'iCDWgnwHjBo', ytLight:'cT08dLddmL4', poster:'media/battery-care.jpg', posterLight:'media/battery-care-light.jpg', len:'5:30', title:'Battery Care' },
+    'betaflight-intro':      { yt:'Hf98-LmCqNM', ytLight:'9Qefy2LEtJ8', poster:'media/betaflight-intro.jpg', posterLight:'media/betaflight-intro-light.jpg', len:'1:11', title:'Betaflight Intro' },
+    'line-of-sight':         { yt:'rwY66YNo9aA', ytLight:'k5gyxPrY5o8', poster:'media/line-of-sight.jpg', posterLight:'media/line-of-sight-light.jpg', len:'4:15', title:'Line of Sight' },
     'tiny-whoop':            { drive:'', len:'', title:'Meteor 75 Pro Certification' },
     /* Tier 2 path */
     'electrical-components': { drive:'', len:'', title:'Electrical Components' },
@@ -81,9 +90,9 @@
     /* 2026-11-26: the overviews, hosted on this site (media/). One line each to
        switch on: src:'media/<id>.mp4'. While src is '' the home intro is not
        shown at all and the other two show a quiet "Video soon" line. */
-    'home-intro':      { src:'media/home-intro.mp4', poster:'media/home-intro.jpg', srcLight:'media/home-intro-light.mp4', posterLight:'media/home-intro-light.jpg',      captions:'media/home-intro.vtt',      len:'0:58', title:'Who we are' },
-    'flight-overview': { src:'media/flight-overview.mp4', poster:'media/flight-overview.jpg', srcLight:'media/flight-overview-light.mp4', posterLight:'media/flight-overview-light.jpg', captions:'media/flight-overview.vtt', len:'1:47', title:'Brophy flight overview' },
-    'path-overview':   { src:'media/path-overview.mp4', poster:'media/path-overview.jpg', srcLight:'media/path-overview-light.mp4', posterLight:'media/path-overview-light.jpg',   captions:'media/path-overview.vtt',   len:'1:40', title:'How badges work' }
+    'home-intro':      { yt:'I_XzHKV62Y4', ytLight:'Pc9KQ_WhYKo', poster:'media/home-intro.jpg', posterLight:'media/home-intro-light.jpg', len:'0:58', title:'Who we are' },
+    'flight-overview': { yt:'W3oyzBhZV8A', ytLight:'LuOpmLK1cB4', poster:'media/flight-overview.jpg', posterLight:'media/flight-overview-light.jpg', len:'1:47', title:'Brophy flight overview' },
+    'path-overview':   { yt:'HzllOnYSauk', ytLight:'H3LT7BUcWkw', poster:'media/path-overview.jpg', posterLight:'media/path-overview-light.jpg', len:'1:40', title:'How badges work' }
   };
   window.GS_VIDEOS = V;
 
@@ -91,9 +100,22 @@
     try{ Object.defineProperty(V, name, { value:fn, enumerable:false }); }
     catch(e){ V[name] = fn; }
   }
-  function get(id){ var v = V[id]; return (v && typeof v === 'object' && ('drive' in v || 'src' in v)) ? v : null; }
+  function get(id){ var v = V[id]; return (v && typeof v === 'object' && ('drive' in v || 'src' in v || 'yt' in v)) ? v : null; }
   function own(v){ return !!(v && v.src && /^[\w./-]+$/.test(v.src)); }
-  function ready(id){ var v = get(id); return !!(v && (own(v) || /^[\w-]{10,}$/.test(v.drive || ''))); }
+  function ready(id){ var v = get(id); return !!(v && (own(v) || ytId(v) || /^[\w-]{10,}$/.test(v.drive || ''))); }
+  function ytId(v){ var l = v && light() && /^[\w-]{11}$/.test(v.ytLight || '') ? v.ytLight : ''; return l || (v && /^[\w-]{11}$/.test(v.yt || '') ? v.yt : ''); }
+  /* the YouTube IFrame API, loaded once, on the first tap */
+  var YTQ = null;
+  function ytApi(cb){
+    if(window.YT && window.YT.Player) return cb();
+    if(!YTQ){
+      YTQ = []; var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){ if(prev) try{ prev(); }catch(e){} var q = YTQ; YTQ = []; for(var i = 0; i < q.length; i++) q[i](); };
+      var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
+      (document.head || document.documentElement).appendChild(sc);
+    }
+    YTQ.push(cb);
+  }
   /* the site root, from this file's own address (…/groundschool/gs-videos.js),
      so 'media/x.mp4' works from any page depth; '' (relative) elsewhere */
   var ROOT = '';
@@ -139,6 +161,8 @@
     /* 2026-11-26: quiet, one line, no box */
     '.gsv-soon{display:flex;align-items:center;gap:8px;padding:2px 0;font-family:var(--font-mono,"Share Tech Mono",Consolas,monospace);' +
       'font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft,#62768e);background-color:transparent}' +
+    '.gsv-ytp{padding:0}.gsv-ytp .gsv-play{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}.gsv-box>div,.gsv-box>iframe{position:absolute;top:0;left:0;width:100%;height:100%}' +
+    '.gsv-cap .gsv-open{margin:0 0 0 auto}' +
     '.gsv-box video{position:absolute;top:0;left:0;width:100%;height:100%;display:block;background-color:#000;object-fit:contain}' +
     '.gsv-cap{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-family:var(--font-mono,"Share Tech Mono",Consolas,monospace);' +
       'font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft,#62768e)}' +
@@ -213,7 +237,7 @@
     var els = document.querySelectorAll('[data-gsv]');
     for(var i = 0; i < els.length; i++){
       var e = els[i], h = e._gsv, v = get(e.getAttribute('data-gsv')), vid = e.querySelector('video');
-      if(!h || !h.opts || h.live || !v || !(v.srcLight || v.driveLight) || !!h.lt === light()) continue;
+      if(!h || !h.opts || h.live || !v || !(v.srcLight || v.driveLight || v.ytLight) || !!h.lt === light()) continue;
       if(vid && vid.currentTime > 0) continue;
       player(e, e.getAttribute('data-gsv'), h.opts);
     }
@@ -273,6 +297,47 @@
         H.live = false;
       };
       el._gsv = H;
+      return H;
+    }
+    /* 2026-12-08: an unlisted YouTube video (yt): our poster, then the IFrame API player */
+    if(ytId(v)){
+      var yid = ytId(v), prog = 0, yp = null;
+      function ystop(){ if(prog){ clearInterval(prog); prog = 0; } if(timer){ clearInterval(timer); timer = 0; } }
+      function yposter(){
+        ystop(); yp = null; H.live = false;
+        el.className = el.className.replace(/\s*gsv-live\b/, '');
+        var pp = (light() && v.ytLight && v.posterLight) || v.poster;
+        var pst = pp ? ' style="background:#000 url(&quot;' + esc(media(pp)) + '&quot;) center/cover no-repeat"' : '';
+        el.innerHTML = '<div class="gsv-box"><button type="button" class="gsv-poster gsv-ytp"' + pst + ' aria-label="' +
+          esc('Play the ' + v.title + ' video' + (v.len ? ' (' + v.len + ')' : '')) + '">' + PLAY + '</button></div>' +
+          '<div class="gsv-cap"><b>' + esc(v.title) + '</b>' + (v.len ? '<span>' + esc(v.len) + '</span>' : '') +
+          '<a class="gsv-open" href="https://www.youtube.com/watch?v=' + yid + '" target="_blank" rel="noopener">Open on YouTube &#8599;</a></div>';
+        el.querySelector('.gsv-poster').onclick = function(e){ if(e && e.preventDefault) e.preventDefault(); yplay(); };
+        H.opts = opts; H.lt = !!(light() && v.ytLight);
+      }
+      function yplay(){
+        var box = el.querySelector('.gsv-box'); if(!box || H.live) return;
+        box.innerHTML = '<div></div>'; el.className += ' gsv-live'; H.live = true;
+        keep(); if(typeof opts.onPlay === 'function'){ try{ opts.onPlay(id); }catch(e){} }
+        ytApi(function(){
+          if(!H.live || !box.isConnected) return;
+          yp = new YT.Player(box.firstChild, { videoId:yid, host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
+            playerVars:{ autoplay:1, rel:0, playsinline:1, modestbranding:1 },
+            events:{
+              onReady:function(e){ try{ e.target.setPlaybackRate(getRate()); e.target.playVideo(); }catch(x){} },
+              onPlaybackRateChange:function(e){ if(RATES.indexOf(e.data) >= 0) setRate(e.data); }
+            } });
+          prog = setInterval(function(){
+            if(!el.isConnected){ ystop(); return; }
+            try{ var t = yp.getCurrentTime(), d = yp.getDuration();
+              if(d > 0) document.dispatchEvent(new CustomEvent('gsv-progress', { detail:{ id:id, t:t, d:d } })); }catch(x){}
+          }, 1000);
+        });
+      }
+      H.play = yplay;
+      H.stop = function(quiet){ ystop(); if(yp){ try{ yp.pauseVideo(); }catch(e){} } if(!quiet && H.live) yposter(); H.live = false; };
+      el._gsv = H;
+      yposter();
       return H;
     }
     function poster(){
