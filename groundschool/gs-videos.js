@@ -63,7 +63,7 @@
     'safe-flight':           { yt:'Vk5zpSqeIAY', ytLight:'USH3FvxnxQ0', poster:'media/safe-flight.jpg', posterLight:'media/safe-flight-light.jpg', len:'5:30', title:'Safe Flight' },
     'faa-trust':             { yt:'taxb_NDmAPU', ytLight:'Uclu0Ga_SOc', poster:'media/faa-trust.jpg', posterLight:'media/faa-trust-light.jpg', len:'2:40', title:'FAA TRUST' },
     /* Tier 0 (2026-12-04: Building, remade like the others; build source on Micah's PC in fpv-gs-videos/building) */
-    'building':              { yt:'5ceY0PbOAN0', ytLight:'karGElDmHzk', poster:'media/building.jpg', posterLight:'media/building-light.jpg', len:'1:42', title:'Building' },
+    'building':              { yt:'1MHT6llQYYY', ytLight:'8rxrHKK8Nu8', poster:'media/building.jpg', posterLight:'media/building-light.jpg', len:'1:42', title:'Building' },
     /* Tier 1 path */
     'proficient-flight':     { yt:'uCDV4o7kKms', ytLight:'iAAOLaEzuKo', poster:'media/proficient-flight.jpg', posterLight:'media/proficient-flight-light.jpg', len:'5:12', title:'Sim Flight' },
     // The embed was tested with a 4-second public clip (1TxBJJsF8wjyag7X0xcHmGENzfc9E2xAh).
