@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796839041694,
-    "generatedIso":  "2026-12-09T10:57:22-07:00",
+    "generated":  1796839103325,
+    "generatedIso":  "2026-12-09T10:58:23-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  684035939,
+                   "clubMs":  684095982,
                    "pilots":  48,
                    "activePilots7":  17,
-                   "clubWeekMs":  13322016,
+                   "clubWeekMs":  13382058,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  484241635.53999925,
+                                    "liftoff":  484301677.84639919,
                                     "microdrones":  196608232.30320033,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -732,6 +732,27 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Kellan K.",
+                       "slug":  "kellan-k",
+                       "totalMs":  5039327,
+                       "weekMs":  2133632,
+                       "perSimMs":  {
+                                        "liftoff":  4794607,
+                                        "microdrones":  151101,
+                                        "skydive":  93619,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  0,
+                       "gsLessons":  0,
+                       "lastSeen":  1796839073753,
+                       "badges":  [
+
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Carson B.",
                        "slug":  "carson",
                        "totalMs":  5015962,
@@ -747,27 +768,6 @@
                        "gsPct":  0,
                        "gsLessons":  0,
                        "lastSeen":  1795537973455,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Kellan K.",
-                       "slug":  "kellan-k",
-                       "totalMs":  4979284,
-                       "weekMs":  2073589,
-                       "perSimMs":  {
-                                        "liftoff":  4734564,
-                                        "microdrones":  151101,
-                                        "skydive":  93619,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1796839013709,
                        "badges":  [
 
                                   ],
