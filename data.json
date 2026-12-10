@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796942719830,
-    "generatedIso":  "2026-12-10T15:45:20-07:00",
+    "generated":  1796942780390,
+    "generatedIso":  "2026-12-10T15:46:20-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,16 +9,16 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  696455805,
+                   "clubMs":  696515918,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  25741878,
+                   "clubWeekMs":  25801991,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
                                     "liftoff":  493449436.6360991,
                                     "microdrones":  198408145.8533003,
-                                    "skydive":  1502591.9015999939,
+                                    "skydive":  1562704.9015999939,
                                     "fpvlabs":  2137883.0827999436,
                                     "picasim":  957744.52670003474,
                                     "rcsim":  0
@@ -231,6 +231,41 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Aeson T.",
+                       "slug":  "aeson-t",
+                       "totalMs":  41126503,
+                       "weekMs":  3526869,
+                       "perSimMs":  {
+                                        "liftoff":  21279448,
+                                        "microdrones":  19523748,
+                                        "skydive":  323306,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  42,
+                       "gsLessons":  26,
+                       "lastSeen":  1796942688265,
+                       "badges":  [
+                                      "proficient-flight",
+                                      "safe-flight",
+                                      "battery-care",
+                                      "building",
+                                      "betaflight-intro",
+                                      "line-of-sight",
+                                      "tiny-whoop",
+                                      "electrical-components",
+                                      "radio-protocol",
+                                      "field-repair",
+                                      "freestyle-flight",
+                                      "spotter",
+                                      "faa-trust",
+                                      "pilot-agreement",
+                                      "drone-portfolio"
+                                  ],
+                       "tier":  1
+                   },
+                   {
                        "name":  "Jameson S.",
                        "slug":  "jameson-s",
                        "totalMs":  41105257,
@@ -259,41 +294,6 @@
                                       "pilot-agreement"
                                   ],
                        "tier":  0
-                   },
-                   {
-                       "name":  "Aeson T.",
-                       "slug":  "aeson-t",
-                       "totalMs":  41066390,
-                       "weekMs":  3466756,
-                       "perSimMs":  {
-                                        "liftoff":  21279448,
-                                        "microdrones":  19523748,
-                                        "skydive":  263193,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  42,
-                       "gsLessons":  26,
-                       "lastSeen":  1796942628152,
-                       "badges":  [
-                                      "proficient-flight",
-                                      "safe-flight",
-                                      "battery-care",
-                                      "building",
-                                      "betaflight-intro",
-                                      "line-of-sight",
-                                      "tiny-whoop",
-                                      "electrical-components",
-                                      "radio-protocol",
-                                      "field-repair",
-                                      "freestyle-flight",
-                                      "spotter",
-                                      "faa-trust",
-                                      "pilot-agreement",
-                                      "drone-portfolio"
-                                  ],
-                       "tier":  1
                    },
                    {
                        "name":  "Bode K.",
