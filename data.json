@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796939545565,
-    "generatedIso":  "2026-12-10T14:52:25-07:00",
+    "generated":  1796939607317,
+    "generatedIso":  "2026-12-10T14:53:27-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  693321272,
+                   "clubMs":  693381330,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  22607346,
+                   "clubWeekMs":  22667404,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  491727053.6791991,
+                                    "liftoff":  491787111.83259916,
                                     "microdrones":  198408145.8533003,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -923,6 +923,27 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Graham S.",
+                       "slug":  "graham-s",
+                       "totalMs":  1359759,
+                       "weekMs":  242383,
+                       "perSimMs":  {
+                                        "liftoff":  1359759,
+                                        "microdrones":  0,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  0,
+                       "gsLessons":  0,
+                       "lastSeen":  1796939580951,
+                       "badges":  [
+
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Bo W.",
                        "slug":  "bo-w",
                        "totalMs":  1331441,
@@ -959,27 +980,6 @@
                        "gsPct":  0,
                        "gsLessons":  0,
                        "lastSeen":  1794933543861,
-                       "badges":  [
-
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Graham S.",
-                       "slug":  "graham-s",
-                       "totalMs":  1299701,
-                       "weekMs":  182325,
-                       "perSimMs":  {
-                                        "liftoff":  1299701,
-                                        "microdrones":  0,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  0,
-                       "gsLessons":  0,
-                       "lastSeen":  1796939520892,
                        "badges":  [
 
                                   ],
