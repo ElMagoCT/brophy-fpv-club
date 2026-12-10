@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796939914124,
-    "generatedIso":  "2026-12-10T14:58:34-07:00",
+    "generated":  1796939975577,
+    "generatedIso":  "2026-12-10T14:59:35-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  693711881,
+                   "clubMs":  693771939,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  22997955,
+                   "clubWeekMs":  23058013,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  492117662.72809911,
+                                    "liftoff":  492177720.51779914,
                                     "microdrones":  198408145.8533003,
                                     "skydive":  1461545.5014999751,
                                     "fpvlabs":  861911.19650003547,
@@ -883,10 +883,10 @@
                    {
                        "name":  "Graham S.",
                        "slug":  "graham-s",
-                       "totalMs":  1690310,
-                       "weekMs":  572934,
+                       "totalMs":  1750368,
+                       "weekMs":  632992,
                        "perSimMs":  {
-                                        "liftoff":  1690310,
+                                        "liftoff":  1750368,
                                         "microdrones":  0,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -895,7 +895,7 @@
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796939911514,
+                       "lastSeen":  1796939971574,
                        "badges":  [
 
                                   ],
