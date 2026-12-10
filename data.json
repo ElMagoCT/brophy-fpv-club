@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796942415805,
-    "generatedIso":  "2026-12-10T15:40:16-07:00",
+    "generated":  1796942477455,
+    "generatedIso":  "2026-12-10T15:41:17-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,17 +9,17 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  696344336,
+                   "clubMs":  696404429,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  25630410,
+                   "clubWeekMs":  25690503,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
                                     "liftoff":  493449436.6360991,
                                     "microdrones":  198408145.8533003,
                                     "skydive":  1461545.5014999751,
-                                    "fpvlabs":  2067461.03739995,
+                                    "fpvlabs":  2127554.3649999523,
                                     "picasim":  957744.52670003474,
                                     "rcsim":  0
                                 }
@@ -777,19 +777,19 @@
                    {
                        "name":  "Graham S.",
                        "slug":  "graham-s",
-                       "totalMs":  4037634,
-                       "weekMs":  2920258,
+                       "totalMs":  4097727,
+                       "weekMs":  2980351,
                        "perSimMs":  {
                                         "liftoff":  2736953,
                                         "microdrones":  0,
                                         "skydive":  0,
-                                        "fpvlabs":  1205550,
+                                        "fpvlabs":  1265643,
                                         "picasim":  95131,
                                         "rcsim":  0
                                     },
                        "gsPct":  0,
                        "gsLessons":  0,
-                       "lastSeen":  1796942406755,
+                       "lastSeen":  1796942466850,
                        "badges":  [
 
                                   ],
