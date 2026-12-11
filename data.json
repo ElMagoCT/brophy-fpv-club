@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797000701052,
-    "generatedIso":  "2026-12-11T07:51:41-07:00",
+    "generated":  1797000762652,
+    "generatedIso":  "2026-12-11T07:52:42-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  698745047,
+                   "clubMs":  698865303,
                    "pilots":  48,
                    "activePilots7":  18,
-                   "clubWeekMs":  28031120,
+                   "clubWeekMs":  28151377,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  494637017.79289913,
+                                    "liftoff":  494757274.28689909,
                                     "microdrones":  198408145.8533003,
                                     "skydive":  2548931.9918999877,
                                     "fpvlabs":  2137883.0827999436,
@@ -173,6 +173,40 @@
                        "tier":  0
                    },
                    {
+                       "name":  "Bruno A.",
+                       "slug":  "bruno-a",
+                       "totalMs":  46057294,
+                       "weekMs":  3257419,
+                       "perSimMs":  {
+                                        "liftoff":  33527216,
+                                        "microdrones":  12530078,
+                                        "skydive":  0,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  82,
+                       "gsLessons":  51,
+                       "lastSeen":  1797000658404,
+                       "badges":  [
+                                      "proficient-flight",
+                                      "safe-flight",
+                                      "battery-care",
+                                      "building",
+                                      "betaflight-intro",
+                                      "line-of-sight",
+                                      "soldering",
+                                      "electrical-components",
+                                      "radio-protocol",
+                                      "field-repair",
+                                      "spotter",
+                                      "faa-trust",
+                                      "pilot-agreement",
+                                      "drone-portfolio"
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Henry M.",
                        "slug":  "henry-m",
                        "totalMs":  46035730,
@@ -193,40 +227,6 @@
                                       "battery-care",
                                       "building",
                                       "betaflight-intro"
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Bruno A.",
-                       "slug":  "bruno-a",
-                       "totalMs":  45997161,
-                       "weekMs":  3197286,
-                       "perSimMs":  {
-                                        "liftoff":  33467083,
-                                        "microdrones":  12530078,
-                                        "skydive":  0,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  82,
-                       "gsLessons":  51,
-                       "lastSeen":  1797000598270,
-                       "badges":  [
-                                      "proficient-flight",
-                                      "safe-flight",
-                                      "battery-care",
-                                      "building",
-                                      "betaflight-intro",
-                                      "line-of-sight",
-                                      "soldering",
-                                      "electrical-components",
-                                      "radio-protocol",
-                                      "field-repair",
-                                      "spotter",
-                                      "faa-trust",
-                                      "pilot-agreement",
-                                      "drone-portfolio"
                                   ],
                        "tier":  0
                    },
@@ -491,10 +491,10 @@
                    {
                        "name":  "Asher B.",
                        "slug":  "asher-b",
-                       "totalMs":  13686773,
-                       "weekMs":  737205,
+                       "totalMs":  13746896,
+                       "weekMs":  797329,
                        "perSimMs":  {
-                                        "liftoff":  11444514,
+                                        "liftoff":  11504638,
                                         "microdrones":  2211934,
                                         "skydive":  30325,
                                         "fpvlabs":  0,
@@ -503,7 +503,7 @@
                                     },
                        "gsPct":  10,
                        "gsLessons":  6,
-                       "lastSeen":  1797000677297,
+                       "lastSeen":  1797000737423,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
