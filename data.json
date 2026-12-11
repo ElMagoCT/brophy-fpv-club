@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1796999969671,
-    "generatedIso":  "2026-12-11T07:39:29-07:00",
+    "generated":  1797000030474,
+    "generatedIso":  "2026-12-11T07:40:30-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  697695193,
+                   "clubMs":  697755307,
                    "pilots":  48,
                    "activePilots7":  18,
-                   "clubWeekMs":  26981266,
+                   "clubWeekMs":  27041380,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  493587163.88139904,
+                                    "liftoff":  493647277.84819913,
                                     "microdrones":  198408145.8533003,
                                     "skydive":  2548931.9918999877,
                                     "fpvlabs":  2137883.0827999436,
@@ -489,6 +489,32 @@
                        "tier":  2
                    },
                    {
+                       "name":  "Asher B.",
+                       "slug":  "asher-b",
+                       "totalMs":  13147409,
+                       "weekMs":  197841,
+                       "perSimMs":  {
+                                        "liftoff":  10905150,
+                                        "microdrones":  2211934,
+                                        "skydive":  30325,
+                                        "fpvlabs":  0,
+                                        "picasim":  0,
+                                        "rcsim":  0
+                                    },
+                       "gsPct":  10,
+                       "gsLessons":  6,
+                       "lastSeen":  1797000016357,
+                       "badges":  [
+                                      "proficient-flight",
+                                      "safe-flight",
+                                      "betaflight-intro",
+                                      "electrical-components",
+                                      "spotter",
+                                      "faa-trust"
+                                  ],
+                       "tier":  0
+                   },
+                   {
                        "name":  "Micah T.",
                        "slug":  "micah-t",
                        "totalMs":  13109129,
@@ -506,32 +532,6 @@
                        "lastSeen":  1795571387159,
                        "badges":  [
 
-                                  ],
-                       "tier":  0
-                   },
-                   {
-                       "name":  "Asher B.",
-                       "slug":  "asher-b",
-                       "totalMs":  13087295,
-                       "weekMs":  137727,
-                       "perSimMs":  {
-                                        "liftoff":  10845036,
-                                        "microdrones":  2211934,
-                                        "skydive":  30325,
-                                        "fpvlabs":  0,
-                                        "picasim":  0,
-                                        "rcsim":  0
-                                    },
-                       "gsPct":  10,
-                       "gsLessons":  6,
-                       "lastSeen":  1796999956241,
-                       "badges":  [
-                                      "proficient-flight",
-                                      "safe-flight",
-                                      "betaflight-intro",
-                                      "electrical-components",
-                                      "spotter",
-                                      "faa-trust"
                                   ],
                        "tier":  0
                    },
