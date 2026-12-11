@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797021648372,
-    "generatedIso":  "2026-12-11T13:40:48-07:00",
+    "generated":  1797021708781,
+    "generatedIso":  "2026-12-11T13:41:49-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  703057324,
+                   "clubMs":  703117335,
                    "pilots":  48,
                    "activePilots7":  16,
-                   "clubWeekMs":  32343399,
+                   "clubWeekMs":  32403410,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  496101900.030699,
+                                    "liftoff":  496161911.030699,
                                     "microdrones":  201152808.57980061,
                                     "skydive":  2553800.4359999876,
                                     "fpvlabs":  2176912.4463999653,
@@ -108,10 +108,10 @@
                    {
                        "name":  "Micah T.",
                        "slug":  "micah-t",
-                       "totalMs":  62134356,
-                       "weekMs":  1732013,
+                       "totalMs":  62194367,
+                       "weekMs":  1792024,
                        "perSimMs":  {
-                                        "liftoff":  50911671,
+                                        "liftoff":  50971682,
                                         "microdrones":  9834990,
                                         "skydive":  230157,
                                         "fpvlabs":  338625,
@@ -120,7 +120,7 @@
                                     },
                        "gsPct":  34,
                        "gsLessons":  26,
-                       "lastSeen":  1797021540154,
+                       "lastSeen":  1797021600168,
                        "badges":  [
                                       "proficient-flight",
                                       "safe-flight",
