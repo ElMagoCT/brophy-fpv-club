@@ -179,6 +179,8 @@ section{margin-top:30px}
 .intro{max-width:520px;margin-top:16px}
 .intro[hidden]{display:none}
 .intro.gsv{margin:16px 0 0}
+.intro .why{display:inline-block;margin-top:10px;font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust,#c45a2c);text-decoration:none}
+.intro .why:hover{text-decoration:underline;text-underline-offset:3px}
 .eyebrow{
   display:flex;align-items:baseline;gap:12px;
   margin:0 2px 12px;
@@ -576,7 +578,11 @@ header.title .side .btn{text-align:center;justify-content:center}
   if (!box || !window.GS_VIDEOS || !GS_VIDEOS.ready('home-intro')) return;
   function show() {
     var nobody = !(window.SiteNav && SiteNav.pilot());
-    if (nobody && box.hidden) { box.hidden = false; GS_VIDEOS.player(box, 'home-intro'); }
+    if (nobody && box.hidden) {
+      box.hidden = false; GS_VIDEOS.player(box, 'home-intro');
+      /* 2026-12-14 (Micah): "link it in the signed out banner ... as 'why drones?'" */
+      box.insertAdjacentHTML('beforeend', '<a class="why" href="https://www.youtube.com/watch?v=XpWHBKG3MFk" target="_blank" rel="noopener">Why drones? &#9654;&#xFE0E;</a>');
+    }
     else if (!nobody && !box.hidden) { GS_VIDEOS.stopIn(box); box.hidden = true; box.innerHTML = ''; }
   }
   show();
