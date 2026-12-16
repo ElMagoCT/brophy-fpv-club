@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797318029627,
-    "generatedIso":  "2026-12-15T00:00:29-07:00",
+    "generated":  1797438382645,
+    "generatedIso":  "2026-12-16T09:26:22-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -11,7 +11,7 @@
     "totals":  {
                    "clubMs":  708536513,
                    "pilots":  48,
-                   "activePilots7":  16,
+                   "activePilots7":  14,
                    "clubWeekMs":  5192119,
                    "weekBasis":  "calendar",
                    "sims":  6,
@@ -1313,22 +1313,6 @@
                      "source":  "imported 2026-08-31 09:01",
                      "days":  [
                                   {
-                                      "date":  "2026-12-15",
-                                      "dow":  "Tue",
-                                      "dowFull":  "Tuesday",
-                                      "label":  "Dec 15",
-                                      "open":  true,
-                                      "note":  "",
-                                      "windows":  [
-                                                      {
-                                                          "from":  "07:00",
-                                                          "to":  "16:00",
-                                                          "startIso":  "2026-12-15T07:00:00-07:00",
-                                                          "endIso":  "2026-12-15T16:00:00-07:00"
-                                                      }
-                                                  ]
-                                  },
-                                  {
                                       "date":  "2026-12-16",
                                       "dow":  "Wed",
                                       "dowFull":  "Wednesday",
@@ -1812,6 +1796,40 @@
                                                           "to":  "16:00",
                                                           "startIso":  "2027-01-11T14:30:00-07:00",
                                                           "endIso":  "2027-01-11T16:00:00-07:00"
+                                                      }
+                                                  ]
+                                  },
+                                  {
+                                      "date":  "2027-01-12",
+                                      "dow":  "Tue",
+                                      "dowFull":  "Tuesday",
+                                      "label":  "Jan 12",
+                                      "open":  true,
+                                      "note":  "",
+                                      "windows":  [
+                                                      {
+                                                          "from":  "07:00",
+                                                          "to":  "08:00",
+                                                          "startIso":  "2027-01-12T07:00:00-07:00",
+                                                          "endIso":  "2027-01-12T08:00:00-07:00"
+                                                      },
+                                                      {
+                                                          "from":  "09:20",
+                                                          "to":  "11:40",
+                                                          "startIso":  "2027-01-12T09:20:00-07:00",
+                                                          "endIso":  "2027-01-12T11:40:00-07:00"
+                                                      },
+                                                      {
+                                                          "from":  "13:00",
+                                                          "to":  "13:10",
+                                                          "startIso":  "2027-01-12T13:00:00-07:00",
+                                                          "endIso":  "2027-01-12T13:10:00-07:00"
+                                                      },
+                                                      {
+                                                          "from":  "14:30",
+                                                          "to":  "16:00",
+                                                          "startIso":  "2027-01-12T14:30:00-07:00",
+                                                          "endIso":  "2027-01-12T16:00:00-07:00"
                                                       }
                                                   ]
                                   }
