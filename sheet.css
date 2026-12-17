@@ -109,13 +109,14 @@
 .fl-hint a{color:var(--ink)}
 
 .is-3d .fl-boards{display:block;position:absolute;inset:0;pointer-events:none}
-.fl-board{position:absolute;left:0;top:0;width:300px;padding:6px 14px;text-align:left;opacity:0;visibility:hidden;transition:opacity .2s ease;transform-origin:50% 50%;pointer-events:none}
+/* each billboard is a 400 x 240 box that flight.js maps onto a fixed sign in the scene; the sign is always pale, so the ink stays dark in both schemes */
+.fl-board{position:absolute;left:0;top:0;width:400px;height:240px;box-sizing:border-box;padding:20px 26px;text-align:left;opacity:0;visibility:hidden;transform-origin:0 0;pointer-events:none;overflow:hidden;--ink:#1d2433;--ink-soft:#586172;--rust:#b10312;--accent:#b10312;--green:#1f8a4c;--glass-2:#fbf8f0;color:#1d2433;will-change:transform}
 .fl-board.on{opacity:1;visibility:visible;pointer-events:auto}
-.fl-board .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.fl-board h2{font-family:var(--font-hand);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:25px;line-height:1.05;margin:4px 0 5px;color:var(--ink)}
-.fl-board p{margin:0;font-size:15px;line-height:1.35;color:var(--ink)}
+.fl-board .k{font-family:var(--font-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.fl-board h2{font-family:var(--font-hand);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:34px;line-height:1.05;margin:4px 0 5px;color:var(--ink)}
+.fl-board p{margin:0;font-size:18px;line-height:1.35;color:var(--ink)}
 .fl-board .btn{margin-top:10px}
-.fl-parts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:14.5px}
+.fl-parts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:17px}
 .fl-parts li{display:flex;align-items:center;gap:7px;color:var(--ink-soft)}
 .fl-parts li::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--ink-soft)}
 .fl-parts li.ok{color:var(--ink)}

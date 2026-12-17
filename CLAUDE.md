@@ -118,14 +118,18 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   concept D of five: paper and pencil, geometric, "no unnecessary fluff". `sheet.css` is linked last on every page
   (selectors start with `:root` to outrank the pages' own styles): one hand lettering in capitals at weight 400
   (the hand font has no bold), square flat one-line boxes, a ruled site bar with the club mark (`site.js`).
-  Home opens with `#flight` (`home/flight.js`, three.js in `vendor/`), rebuilt the same day on the real campus
-  (Micah: "more realistic ... remake Brophy's campus ... more colorful ... focus on getting clearance ... unlocking
-  club drones ... flying your own ... I don't like being locked into a frame"): building outlines, paths, roads, the
-  field and pool come from OpenStreetMap (`home/campus.json`, made by `home/tools/make_campus.py`; the footer credits
-  it, keep that line). A full-window canvas sits behind the page while the section scrolls; the camera is above and
-  ahead of a two-drone squad looking back, so the ground moves up the screen like the page. Story: dive off the chapel
-  tower, sims, five Crystal Gates down the front lawn = the five clearance parts (the board's checklist ticks),
-  the club-drone case opens and three join, "your own" drones join over Opus Field. Billboards are HTML
-  (`.fl-board[data-b]`) laid over boards in the scene, `.fl-prog` is the progress rail, other drones fly on timers.
-  The gate is the real ring (`home/gate.bin`, CC BY-NC-SA). `--rust` is now the logo red. Without WebGL it is a
-  plain header. The old header is now `header.title#lab` (intro video, status, the two buttons).
+  Home opens with `#flight` (`home/flight.js`, three.js in `vendor/`). Third cut, same day (Micah: "way more
+  realistic ... textures ... look like outdoors ... start from above the chapel, down through an arch, out through
+  the row of palm trees and out the gate at the road, looking at Brophy, then up and away ... billboards permanent,
+  on roofs ... rings and drones everywhere ... mountain / forest landscape ... not too demanding"): a lit, shadowed,
+  textured model (textures are painted on canvases in the script, no image files) built from his Google Earth
+  recording (`Videos\Screen Recordings\Screen Recording 2026-12-07 235018.mp4` on his PC) over OpenStreetMap
+  outlines (`home/campus.json`, made by `home/tools/make_campus.py`; the footer credits it, keep that line).
+  Google's own 3D model cannot be downloaded. Dark scheme = dusk. One course (`pts`): beside the tower cross, through
+  the belfry arch, over the colonnade, along the palm walk through five Crystal Gates (= the five clearance parts,
+  the sign's checklist ticks), the club-drone case opens and three join, out the arched street gate, "your own"
+  drones join, then the camera overtakes, looks back at Brophy and climbs away. The mountains, pine hills and park
+  west of Central are invented scenery (his ask), not Phoenix. Signs (`BD`) are fixed in the scene; their words are
+  the HTML `.fl-board[data-b]` boxes (400 x 240) mapped on with a matrix3d. `.fl-prog` is the progress rail.
+  The gate is the real ring (`home/gate.bin`, CC BY-NC-SA). `--rust` is the logo red; tab icon
+  `media/brophy-fpv-icon.svg`. Without WebGL it is a plain header. The old header is `header.title#lab`.
