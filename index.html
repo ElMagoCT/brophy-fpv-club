@@ -461,8 +461,7 @@ header.title .side .btn{text-align:center;justify-content:center}
 }
 </style>
 <link rel="stylesheet" href="site.css">
-<script src="look.js"></script>
-<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="sheet.css">
 </head>
 <body>
 
@@ -480,76 +479,38 @@ header.title .side .btn{text-align:center;justify-content:center}
   <script src="pilots.js"></script>
   <script src="site.js"></script>
 
-  <header class="title">
-    <div>
-      <!-- look concepts (2026-12-17): .hero + its two drawings only show when <html data-look> is set (look.css) -->
-      <div class="hero">
-        <svg class="art art-a" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <defs><pattern id="ga" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="gl"/></pattern></defs>
-          <rect width="1200" height="260" fill="url(#ga)"/>
-          <circle class="sun" cx="1092" cy="80" r="52"/>
-          <path class="m1" d="M650 260 772 158 826 200 922 116 1034 204 1106 162 1200 228V260Z"/>
-          <path class="m2" d="M760 260 884 196 962 238 1082 184 1200 244V260Z"/>
-          <path class="fl" d="M640 206 735 113 868 124 963 127 1040 100"/>
-          <rect class="g g1" x="680" y="58" width="110" height="110"/>
-          <rect class="g g2" x="830" y="86" width="76" height="76"/>
-          <rect class="g g3" x="940" y="104" width="46" height="46"/>
-          <g class="dr" transform="translate(640 206)"><path d="M-13-13 13 13M13-13-13 13"/><circle cx="-14" cy="-14" r="7"/><circle cx="14" cy="-14" r="7"/><circle cx="-14" cy="14" r="7"/><circle cx="14" cy="14" r="7"/></g>
-        </svg>
-        <svg class="art art-b" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <rect class="b2" x="680" y="0" width="130" height="130"/><path class="b1" d="M680 130A130 130 0 0 1 810 0V130Z"/>
-          <path class="b3" d="M810 130 875 0 940 130Z"/>
-          <rect class="b1" x="940" y="0" width="130" height="130"/><circle class="b0" cx="1005" cy="65" r="42"/>
-          <rect class="b4" x="1070" y="0" width="130" height="130"/><rect class="b0" x="1102" y="32" width="66" height="66"/>
-          <rect class="b4" x="680" y="130" width="130" height="130"/><path class="bl" d="M680 162.500h130M680 195h130M680 227.500h130"/>
-          <rect class="b3" x="810" y="130" width="130" height="130"/><path class="b0" d="M810 260A65 65 0 0 1 940 260Z"/>
-          <path class="b2" d="M940 260V130H1070Z"/>
-          <rect class="b1" x="1070" y="130" width="130" height="130"/><path class="b2" d="M1200 130A130 130 0 0 0 1070 260H1200Z"/>
-        </svg>
-        <svg class="art art-c" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <defs><filter id="c-pz" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter><pattern id="c-hk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line class="hk" x1="1" y1="0" x2="1" y2="7"/></pattern><pattern id="c-hr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><line class="hr" x1="1" y1="0" x2="1" y2="6"/></pattern></defs>
-          <g filter="url(#c-pz)">
-            <path class="cl" d="M610 212H1200M1190 127 786 48M1190 127 786 186"/>
-            <path style="fill:url(#c-hk)" d="M700 212 790 178 850 198 960 170 1050 199 1120 182 1200 206V212Z"/>
-            <path class="pn thin" d="M700 212 790 178 850 198 960 170 1050 199 1120 182 1200 206"/>
-            <circle style="fill:url(#c-hr)" cx="1096" cy="72" r="44"/><circle class="pn thin" cx="1096" cy="72" r="44"/>
-            <path class="ctr" d="M678 127H1044"/>
-            <path class="pn" d="M680 62H810M680 172H810M690 52V182M800 52V182"/>
-            <path class="pn" d="M830 90H918M830 162H918M838 82V170M910 82V170"/>
-            <path class="pn thin" d="M938 106H994M938 150H994M944 100V156M988 100V156"/>
-            <g class="pn" transform="translate(654 127)"><path d="M-13-13 13 13M13-13-13 13"/><circle cx="-14" cy="-14" r="7"/><circle cx="14" cy="-14" r="7"/><circle cx="-14" cy="14" r="7"/><circle cx="14" cy="14" r="7"/></g>
-          </g>
-        </svg>
-        <svg class="art art-d" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <defs><filter id="d-pz" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter></defs>
-          <g filter="url(#d-pz)">
+  <!-- 2026-12-17 (Micah: "a nice scrolling animation ... a drone race ... crystal gates ... an exaggerated
+       Brophy tour ... 3D"): home/flight.js flies the course as the page scrolls. Without it this is a plain header. -->
+  <section class="flight" id="flight" aria-label="Brophy FPV Club">
+    <div class="fl-stage">
+      <canvas aria-hidden="true"></canvas>
+      <svg class="fl-still" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs><filter id="fl-pz" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter></defs>
+          <g filter="url(#fl-pz)">
             <path class="ctr" d="M740 130H1150M930 10V250"/>
             <path class="cl" d="M852 70h36M870 52v36M972 70h36M990 52v36M852 190h36M870 172v36M972 190h36M990 172v36"/>
             <path class="pn arm" d="M870 70 990 190M990 70 870 190"/>
             <circle class="pn" cx="870" cy="70" r="44"/><circle class="pn" cx="990" cy="70" r="44"/><circle class="pn" cx="870" cy="190" r="44"/><circle class="pn" cx="990" cy="190" r="44"/>
             <rect class="pn fp" x="907" y="100" width="46" height="60" rx="8"/><rect class="pn fp" x="918" y="87" width="24" height="15" rx="3"/>
-            <path class="pn thin" d="M839 39 822 50H640"/>
-          </g>
-          <text class="lb" x="640" y="41">METEOR 75 PRO</text><text class="lb s" x="640" y="68">75 mm whoop &#183; sub 250 g</text>
-        </svg>
-        <svg class="art art-e" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <defs><filter id="e-pz" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.500"/></filter><pattern id="e-hk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line class="hk" x1="1" y1="0" x2="1" y2="6"/></pattern><pattern id="e-hr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line class="hr" x1="1" y1="0" x2="1" y2="6"/></pattern><pattern id="e-hs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><line class="hs" x1="1" y1="0" x2="1" y2="6"/></pattern><pattern id="e-hg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)"><line class="hg" x1="1" y1="0" x2="1" y2="6"/></pattern><pattern id="e-ha" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line class="ha" x1="1" y1="0" x2="1" y2="6"/></pattern></defs>
-          <g filter="url(#e-pz)">
-            <path class="cl" d="M680 130H1200M810 0V260M940 0V260M1070 0V260M680 2V258M680 2H1198M1198 2V258M680 258H1198"/>
-            <path class="pn thin" style="fill:url(#e-hs)" d="M680 130A130 130 0 0 1 810 0V130Z"/>
-            <path class="pn thin" style="fill:url(#e-hr)" d="M810 130 875 4 940 130Z"/>
-            <circle class="pn thin" style="fill:url(#e-hk)" cx="1005" cy="65" r="42"/>
-            <rect class="pn thin" style="fill:url(#e-ha)" x="1102" y="32" width="66" height="66"/>
-            <path class="pn stripes" d="M694 162H796M694 195H796M694 228H796"/>
-            <path class="pn thin" style="fill:url(#e-hg)" d="M812 258A63 63 0 0 1 938 258Z"/>
-            <path class="pn thin" style="fill:url(#e-ha)" d="M940 258V130H1070Z"/>
-            <path class="pn thin" style="fill:url(#e-hs)" d="M1198 132A128 128 0 0 0 1070 258H1198Z"/>
           </g>
         </svg>
+      <div class="fl-cap fl-title" data-z="99 4">
         <h1>Brophy FPV Club</h1>
         <div class="sub">Flight Simulator Lab &middot; Club Room</div>
         <div class="stamp">open to anyone</div>
+        <p class="fl-hint">Scroll to fly the course &middot; <a href="#lab">skip to the lab &darr;</a></p>
       </div>
+      <div class="fl-cap" data-z="-2 -28"><div class="k">01 &middot; The IC</div><h2>Start on the sims</h2><p>Two sim computers in the IC, five simulators.</p></div>
+      <div class="fl-cap" data-z="-34 -70"><div class="k">02 &middot; Pilot Path</div><h2>Earn badges</h2><p>Most badges start with a short club video and a quiz.</p><a class="btn" href="pilot-path/">Pilot Path &rarr;</a></div>
+      <div class="fl-cap" data-z="-86 -128"><div class="k">03 &middot; Flight Clearance</div><h2>Get cleared</h2><p>Certification, then permission for each flight at Brophy.</p><a class="btn" href="clearance/">Flight Clearance &rarr;</a></div>
+      <div class="fl-cap" data-z="-150 -999"><div class="k">04 &middot; The front lawn</div><h2>Fly the gates</h2><p>Club drones and Crystal Gates on the front lawn.</p></div>
+      <div class="fl-count" aria-hidden="true">Gate <b>0 / 5</b></div>
+    </div>
+  </section>
+  <script type="module" src="home/flight.js"></script>
+
+  <header class="title" id="lab">
+    <div>
       <!-- 2026-11-26: "Who we are" (GS_VIDEOS['home-intro'], media/home-intro.mp4), only
            while no pilot is picked on this device and only once its src is set -->
       <div class="intro" id="intro" hidden></div>
