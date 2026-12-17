@@ -118,7 +118,14 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   concept D of five: paper and pencil, geometric, "no unnecessary fluff". `sheet.css` is linked last on every page
   (selectors start with `:root` to outrank the pages' own styles): one hand lettering in capitals at weight 400
   (the hand font has no bold), square flat one-line boxes, a ruled site bar with the club mark (`site.js`).
-  Home opens with `#flight` (`home/flight.js`, three.js in `vendor/`): scrolling flies a whoop through five Crystal
-  Gates (the real ring mesh, `home/gate.bin` from the Crystal Gates site, CC BY-NC-SA) from the IC through the
-  cloister and the chapel bell tower to the front lawn; captions are the `[data-z]` blocks. Without WebGL it is a
+  Home opens with `#flight` (`home/flight.js`, three.js in `vendor/`), rebuilt the same day on the real campus
+  (Micah: "more realistic ... remake Brophy's campus ... more colorful ... focus on getting clearance ... unlocking
+  club drones ... flying your own ... I don't like being locked into a frame"): building outlines, paths, roads, the
+  field and pool come from OpenStreetMap (`home/campus.json`, made by `home/tools/make_campus.py`; the footer credits
+  it, keep that line). A full-window canvas sits behind the page while the section scrolls; the camera is above and
+  ahead of a two-drone squad looking back, so the ground moves up the screen like the page. Story: dive off the chapel
+  tower, sims, five Crystal Gates down the front lawn = the five clearance parts (the board's checklist ticks),
+  the club-drone case opens and three join, "your own" drones join over Opus Field. Billboards are HTML
+  (`.fl-board[data-b]`) laid over boards in the scene, `.fl-prog` is the progress rail, other drones fly on timers.
+  The gate is the real ring (`home/gate.bin`, CC BY-NC-SA). `--rust` is now the logo red. Without WebGL it is a
   plain header. The old header is now `header.title#lab` (intro video, status, the two buttons).

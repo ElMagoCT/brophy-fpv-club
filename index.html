@@ -494,17 +494,25 @@ header.title .side .btn{text-align:center;justify-content:center}
             <rect class="pn fp" x="907" y="100" width="46" height="60" rx="8"/><rect class="pn fp" x="918" y="87" width="24" height="15" rx="3"/>
           </g>
         </svg>
-      <div class="fl-cap fl-title" data-z="99 4">
+      <div class="fl-boards">
+        <div class="fl-board" data-b="sims"><div class="k">01 &middot; Train</div><h2>Start on the sims</h2><p>Two sim computers in the IC, five simulators.</p><a class="btn" href="join/">Join the sims &rarr;</a></div>
+        <div class="fl-board" data-b="clear"><div class="k">02 &middot; Flight Clearance</div><h2>Get cleared</h2>
+          <ul class="fl-parts"><li>FAA TRUST</li><li>Safe Flight</li><li>Spotter</li><li>Pilot Agreement</li><li>Drone Portfolio</li></ul>
+          <a class="btn primary" href="clearance/">Flight Clearance &rarr;</a></div>
+        <div class="fl-board" data-b="unlock"><div class="k">03 &middot; Club drones <span class="fl-lock">Locked</span></div><h2>Unlock the club drones</h2><p>Three club drones, yours to fly once you&rsquo;re cleared.</p></div>
+        <div class="fl-board" data-b="own"><div class="k">04 &middot; Your drones</div><h2>Fly your own</h2><p>Cleared pilots can fly their own drones at Brophy, with permission for each flight.</p><a class="btn" href="clearance/">How permission works &rarr;</a></div>
+        <div class="fl-board" data-b="path"><div class="k">05 &middot; Pilot Path</div><h2>Keep going</h2><p>Badges for building, tuning and freestyle, each with a short video.</p><a class="btn primary" href="pilot-path/">Pilot Path &rarr;</a></div>
+      </div>
+      <nav class="fl-prog" aria-label="Where you are in the flight"></nav>
+    </div>
+    <div class="fl-title">
+      <img class="fl-logo" src="media/brophy-fpv-logo.svg" alt="" width="96" height="96">
+      <div>
         <h1>Brophy FPV Club</h1>
         <div class="sub">Flight Simulator Lab &middot; Club Room</div>
         <div class="stamp">open to anyone</div>
-        <p class="fl-hint">Scroll to fly the course &middot; <a href="#lab">skip to the lab &darr;</a></p>
+        <p class="fl-hint">Scroll to fly the campus &middot; <a href="#lab">skip to the lab &darr;</a></p>
       </div>
-      <div class="fl-cap" data-z="-2 -28"><div class="k">01 &middot; The IC</div><h2>Start on the sims</h2><p>Two sim computers in the IC, five simulators.</p></div>
-      <div class="fl-cap" data-z="-34 -70"><div class="k">02 &middot; Pilot Path</div><h2>Earn badges</h2><p>Most badges start with a short club video and a quiz.</p><a class="btn" href="pilot-path/">Pilot Path &rarr;</a></div>
-      <div class="fl-cap" data-z="-86 -128"><div class="k">03 &middot; Flight Clearance</div><h2>Get cleared</h2><p>Certification, then permission for each flight at Brophy.</p><a class="btn" href="clearance/">Flight Clearance &rarr;</a></div>
-      <div class="fl-cap" data-z="-150 -999"><div class="k">04 &middot; The front lawn</div><h2>Fly the gates</h2><p>Club drones and Crystal Gates on the front lawn.</p></div>
-      <div class="fl-count" aria-hidden="true">Gate <b>0 / 5</b></div>
     </div>
   </section>
   <script type="module" src="home/flight.js"></script>
@@ -590,7 +598,7 @@ header.title .side .btn{text-align:center;justify-content:center}
 
   <footer>
     <span id="stampLine">&nbsp;</span>
-    <span>Opening hours and flight time come from the club kiosk. Videos are other people&rsquo;s work, embedded from YouTube.</span>
+    <span>Opening hours and flight time come from the club kiosk. Videos are other people&rsquo;s work, embedded from YouTube. Campus map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span>
     <span><a href="posters/">Posters</a> &middot; <a href="admin/" rel="nofollow">Instructor console</a></span>
   </footer>
 
