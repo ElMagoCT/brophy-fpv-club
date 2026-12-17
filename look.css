@@ -211,3 +211,4 @@
   [data-look=a] .hero::after{display:none}
 }
 [data-look] header.title:not(:has(.hero))::before{grid-column:1/-1}
+[data-look=b] header.title:not(:has(.hero)) h1{font-size:clamp(30px,4.4vw,42px);line-height:1}
