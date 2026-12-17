@@ -33,8 +33,7 @@
 .sitenav .mark{display:inline-flex;align-items:center;gap:9px;margin-right:14px;text-decoration:none;color:var(--ink);
   font-family:var(--font-hand);font-size:19px;letter-spacing:.04em;text-transform:uppercase}
 :root .sitenav .mark{padding:0;border:0;background:none;box-shadow:none}
-.sitenav .mark svg{width:28px;height:28px;display:block}
-.sitenav .mark .mk{fill:var(--accent)}
+.sitenav .mark img{width:40px;height:40px;display:block}
 :root .sitenav a:not(.mark){position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:6px 10px;color:var(--ink)}
 :root .sitenav a:not(.mark):hover{color:var(--accent)}
 :root .sitenav a:not(.mark)[aria-current]{background:none;color:var(--ink)}
