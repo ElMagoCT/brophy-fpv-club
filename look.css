@@ -12,7 +12,7 @@
 
 /* ---- always: things only a look uses stay out of the current site ---- */
 .hero .art,.sitenav .mark{display:none}
-.lookpick{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:400;display:flex;gap:0;
+.lookpick{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:400;display:flex;gap:0;max-width:calc(100vw - 16px);overflow-x:auto;
   background:#10161f;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .lookpick button{font:500 13px/1 'Archivo','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:#cfd6e2;background:none;border:0;
   border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
@@ -64,9 +64,9 @@
 /* ===========================================================================
    SHARED BONES (both looks): flat page, ruled site bar, hero header
    =========================================================================== */
-[data-look] body{background-color:var(--paper)}
-[data-look] #paper-bg .grid-fine,[data-look] #paper-bg .vignette{display:none}
-[data-look] #paper-bg .grid{display:block;opacity:1;background-size:40px 40px;
+:is([data-look=a],[data-look=b]) body{background-color:var(--paper)}
+:is([data-look=a],[data-look=b]) #paper-bg .grid-fine,:is([data-look=a],[data-look=b]) #paper-bg .vignette{display:none}
+:is([data-look=a],[data-look=b]) #paper-bg .grid{display:block;opacity:1;background-size:40px 40px;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,rgba(0,0,0,.25) 100%)}
 
@@ -91,8 +91,9 @@
 [data-look] .fa-go,[data-look] .fa-f input{border-radius:var(--r)}
 
 /* type */
-[data-look] h1,[data-look] .title h1{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em}
-[data-look] .stamp{transform:none;font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-width:1.5px;border-radius:0;padding:4px 10px;opacity:1}
+[data-look] h1,[data-look] .title h1{font-family:var(--font-display)}
+:is([data-look=a],[data-look=b],[data-look=d]) h1,:is([data-look=a],[data-look=b],[data-look=d]) .title h1{text-transform:uppercase;letter-spacing:.01em}
+:is([data-look=a],[data-look=b]) .stamp{transform:none;font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-width:1.5px;border-radius:0;padding:4px 10px;opacity:1}
 [data-look] .btn{border-radius:var(--r);box-shadow:none;border-color:var(--ink)}
 [data-look] .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 [data-look] .btn.primary:hover{background:var(--accent);filter:brightness(1.08)}
@@ -191,7 +192,8 @@
 @media (max-width:720px){[data-look=b] .hero{padding-top:120px}[data-look=b] .hero .art-b{height:110px;top:0;bottom:auto}}
 
 /* ---- Pilot Path / Clearance: tiers and badge cards ---- */
-[data-look] .tier .nm,[data-look] .group .nm{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+[data-look] .tier .nm,[data-look] .group .nm{font-family:var(--font-display)}
+:is([data-look=a],[data-look=b],[data-look=d]) .tier .nm,:is([data-look=a],[data-look=b],[data-look=d]) .group .nm{text-transform:uppercase;letter-spacing:.01em}
 [data-look] .tier .prog,[data-look] .group .prog{border-radius:0}
 [data-look=a] .tier{border-left:0;padding-left:0}
 [data-look=a] .tier .th{border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:14px}
@@ -206,9 +208,79 @@
 
 /* phone: the drawing sits above the words instead of under them */
 @media (max-width:720px){
-  [data-look=a] .hero{padding-top:142px}
-  [data-look=a] .hero .art-a{height:136px;bottom:auto}
+  :is([data-look=a],[data-look=c],[data-look=d],[data-look=e]) .hero{padding-top:142px}
+  :is([data-look=a],[data-look=c],[data-look=d],[data-look=e]) .hero .art{height:136px;bottom:auto}
   [data-look=a] .hero::after{display:none}
 }
 [data-look] header.title:not(:has(.hero))::before{grid-column:1/-1}
 [data-look=b] header.title:not(:has(.hero)) h1{font-size:clamp(30px,4.4vw,42px);line-height:1}
+
+/* ===========================================================================
+   PAPER + PENCIL LOOKS (2026-12-17, Micah: "the current design is supposed to be
+   paper and pencil ... make another version that follows that"). These keep the
+   site's own paper, grid, colours and fonts (so the dark scheme is untouched) and
+   only change the drawing: ruler-and-compass shapes in pencil line and hatching.
+     c "Drafting" - construction lines, race gates, hatched sun and hills
+     d "Sheet"    - an engineering drawing sheet: plan view of the club whoop
+     e "Hatch"    - the Blocks idea, but every block is pencil-hatched
+   =========================================================================== */
+:is([data-look=c],[data-look=d],[data-look=e]){--accent:var(--rust);--hero:var(--glass);--hero-ink:var(--ink);--font-display:var(--font-sketch)}
+:root[data-look=d]{--font-display:var(--font-hand);--r:2px}
+:is([data-look=c],[data-look=d],[data-look=e]) .hero .sub{opacity:1;color:var(--ink-soft)}
+:is([data-look=c],[data-look=d],[data-look=e]) .hero{border-bottom:1.5px solid var(--line-hard)}
+:is([data-look=c],[data-look=d],[data-look=e]) .sitenav .mark{letter-spacing:.02em;font-size:21px;text-transform:none}
+:is([data-look=c],[data-look=d],[data-look=e]) .sitenav a:not(.mark){font-family:var(--font-mono);font-size:14px;letter-spacing:.14em;font-weight:400}
+:is([data-look=c],[data-look=d],[data-look=e]) .tier{border-left:0;padding-left:0}
+:is([data-look=c],[data-look=d],[data-look=e]) header.title:not(:has(.hero))::before{height:28px;background:var(--ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='24' height='24'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3Cpath d='M86 26 98 3l12 23z'/%3E%3C/g%3E%3C/svg%3E") 0 0/112px 28px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='24' height='24'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3Cpath d='M86 26 98 3l12 23z'/%3E%3C/g%3E%3C/svg%3E") 0 0/112px 28px no-repeat}
+.art-c .pn,.art-d .pn,.art-e .pn{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .pn.thin{stroke-width:2}
+.art .cl{fill:none;stroke:var(--ink-soft);stroke-width:1;opacity:.55}
+.art .ctr{fill:none;stroke:var(--rust);stroke-width:1.600;stroke-dasharray:16 5 3 5}
+.art .hk{stroke:var(--ink-soft);stroke-width:1.300}.art .hr{stroke:var(--rust);stroke-width:1.500}.art .hs{stroke:var(--sky);stroke-width:1.500}
+.art .hg{stroke:var(--green);stroke-width:1.500}.art .ha{stroke:var(--amber);stroke-width:1.500}
+.art .lb{font:15px var(--font-mono);letter-spacing:.1em;fill:var(--ink)}.art .lb.s{fill:var(--ink-soft);font-size:13px}
+
+/* C · DRAFTING */
+[data-look=c] .hero .art-c{display:block}
+[data-look=c] .tier .th{border-bottom:3px double var(--ink);padding-bottom:8px;margin-bottom:14px}
+[data-look=c] .tier .th .nm::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.4em;border:2px solid var(--c);vertical-align:.06em}
+[data-look=c] .card.badge{border-top:3px double var(--t,var(--ink))}
+[data-look=c] .stat{border-top:3px double var(--ink)}
+[data-look=c] .eyebrow .rule{height:3px;background:none;border-top:1px solid var(--line-hard);border-bottom:1px solid var(--line-hard)}
+
+/* D · SHEET */
+[data-look=d] .hero .art-d{display:block}
+[data-look=d] .art-d .pn.arm{stroke-width:6}
+[data-look=d] .art-d .fp{fill:var(--hero)}
+[data-look=d] .hero{outline:1.5px solid var(--ink);outline-offset:-9px}
+[data-look=d] .hero::before{content:"SHEET 01 \00b7 HOME";position:absolute;left:20px;top:17px;font:12px var(--font-mono);letter-spacing:.16em;color:var(--ink-soft)}
+[data-look=d] .hero h1{letter-spacing:.03em;font-weight:400}
+[data-look=d] h1,[data-look=d] .title h1,[data-look=d] .tier .nm{font-weight:400;letter-spacing:.03em}
+[data-look=d] header.title:has(.hero){border-color:var(--ink)}
+[data-look=d] .card,[data-look=d] .status{border-color:var(--ink);border-width:1px}
+[data-look=d] .tier .th{border:1px solid var(--ink);background:var(--glass);padding:8px 12px;margin-bottom:14px;align-items:center}
+[data-look=d] .tier .th .tn{border-right:1px solid var(--ink);padding-right:14px;margin-right:2px;align-self:stretch;display:flex;align-items:center}
+[data-look=d] .card.badge{border-top:4px solid var(--t,var(--ink))}
+[data-look=d] .stat{border-left:4px solid var(--ink)}
+[data-look=d] header.title:not(:has(.hero))::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M2 2v24M110 2v24M5 14h102M5 14l10-5M5 14l10 5M107 14l-10-5M107 14l-10 5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M2 2v24M110 2v24M5 14h102M5 14l10-5M5 14l10 5M107 14l-10-5M107 14l-10 5'/%3E%3C/svg%3E")}
+
+/* E · HATCH */
+[data-look=e] .hero .art-e{display:block}
+[data-look=e] .art-e .stripes{stroke-width:9;stroke-linecap:butt}
+[data-look=e] #paper-bg .grid-fine{display:none}
+[data-look=e] #paper-bg .grid{opacity:.5;background-size:22px 22px;background-image:radial-gradient(circle,var(--line-hard) 0 1.100px,transparent 1.600px)}
+[data-look=e] .tier{border-top:12px solid var(--c);border-image:repeating-linear-gradient(115deg,var(--c) 0 2px,transparent 2px 5px) 12;padding-top:12px}
+[data-look=e] .tier .th{border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+[data-look=e] .card.badge{border-top-width:1.5px}
+[data-look=e] .card.badge::before{content:"";display:block;height:10px;margin:0 0 6px;background:repeating-linear-gradient(115deg,var(--t,var(--ink)) 0 2px,transparent 2px 5px)}
+[data-look=e] .stats .stat{position:relative;padding-top:26px}
+[data-look=e] .stats .stat::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(115deg,var(--hc,var(--ink)) 0 2px,transparent 2px 5px)}
+[data-look=e] .stats .stat:nth-child(4n+1){--hc:var(--sky)}[data-look=e] .stats .stat:nth-child(4n+2){--hc:var(--amber)}
+[data-look=e] .stats .stat:nth-child(4n+3){--hc:var(--rust)}[data-look=e] .stats .stat:nth-child(4n+4){--hc:var(--green)}
+[data-look=e] header.title:not(:has(.hero))::before{
+  background:repeating-linear-gradient(115deg,transparent 0 2px,var(--paper) 2px 4.500px),linear-gradient(90deg,var(--sky) 0 38px,var(--rust) 38px 76px,var(--amber) 76px 112px);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cg fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='24' height='24'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3Cpath d='M86 26 98 3l12 23z'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Cg fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='24' height='24'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3Cpath d='M86 26 98 3l12 23z'/%3E%3C/g%3E%3C/svg%3E")}
+:is([data-look=c],[data-look=e]) .hero h1{font-size:clamp(36px,5.6vw,54px)}
+[data-look=d] .hero h1{font-size:clamp(34px,5.4vw,52px)}
+@media (max-width:720px){[data-look=d] .hero::before{display:none}}
