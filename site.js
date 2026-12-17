@@ -82,6 +82,8 @@
   bar.className = 'sitebar';
   bar.innerHTML =
     '<nav class="sitenav" aria-label="Site">' +
+      /* look concepts (2026-12-17): the club mark; hidden unless a look is on (look.css) */
+      '<a class="mark" href="' + BASE + '"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="24" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="24" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect class="mk" x="12" y="12" width="8" height="8"/></svg><span>Brophy FPV</span></a>' +
       '<a href="' + BASE + '"' + (page === 'home' ? ' aria-current="page"' : '') + '>Home</a>' +
       '<a href="' + BASE + 'pilot-path/"' + (page === 'prog' ? ' aria-current="page"' : '') + '>Pilot Path</a>' +
       '<a href="' + BASE + 'clearance/"' + (page === 'fly' ? ' aria-current="page"' : '') + '>Flight Clearance</a>' +

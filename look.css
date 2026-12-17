@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap");
+/* ===========================================================================
+   LOOK CONCEPTS (2026-12-17, review only). Loaded last on every page.
+   Nothing here applies until look.js sets <html data-look="a|b">.
+     a  "Gates"  - sibling of the RC Club site: same Oswald + Archivo type and
+                   page bones, but cool paper, navy, international orange and
+                   drawn-with-a-ruler shapes instead of watercolour.
+     b  "Blocks" - flat colour blocks (square, circle, triangle), wide Archivo
+                   headings, black rules, one blue.
+   Each look = a token block (light + dark) and a few shape rules.
+   =========================================================================== */
+
+/* ---- always: things only a look uses stay out of the current site ---- */
+.hero .art,.sitenav .mark{display:none}
+.lookpick{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:400;display:flex;gap:0;
+  background:#10161f;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.lookpick button{font:500 13px/1 'Archivo','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:#cfd6e2;background:none;border:0;
+  border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.lookpick button[aria-pressed=true]{background:#fff;color:#10161f}
+@media print{.lookpick{display:none}}
+
+/* ===========================================================================
+   TOKENS
+   =========================================================================== */
+:root[data-look=a]{
+  --paper:#edf0f3;--paper-2:#dfe5eb;--ink:#14233b;--ink-soft:#56667d;--graphite:#3b4350;
+  --rust:#e2572b;--amber:#a8770f;--green:#23764a;--green-soft:#3f8f63;--sky:#2c6aa6;--violet:#5a4fb0;
+  --line:rgba(20,35,59,.14);--line-hard:rgba(20,35,59,.30);
+  --glass:#f6f8fa;--glass-2:#ffffff;
+  --font-display:'Oswald','Arial Narrow',sans-serif;
+  --font-sketch:var(--font-display);--font-hand:'Archivo','Segoe UI',system-ui,sans-serif;
+  --font-mono:var(--font-display);--font-body:'Archivo','Segoe UI',system-ui,sans-serif;
+  --r:4px;--shadow:none;
+  --hero:#14233b;--hero-ink:#ffffff;--hero-2:#1f3a63;--hero-3:#2b5290;--accent:var(--rust);
+}
+:root[data-look=a][data-theme=dark]{
+  --paper:#0c121c;--paper-2:#1c2636;--ink:#e9eef6;--ink-soft:#9eadc2;--graphite:#2b313b;
+  --rust:#ff7d4d;--amber:#e0b04a;--green:#5fbd7d;--green-soft:#78c892;--sky:#6fb3e3;--violet:#ab9ae8;
+  --line:rgba(200,214,232,.13);--line-hard:rgba(200,214,232,.30);
+  --glass:#121a27;--glass-2:#162031;--shadow:none;
+  --hero:#162031;--hero-2:#213556;--hero-3:#2e4f86;
+}
+:root[data-look=b]{
+  --paper:#f3f1ea;--paper-2:#e6e3d8;--ink:#121418;--ink-soft:#5c5f66;--graphite:#33363c;
+  --rust:#2449d8;--amber:#9a6c00;--green:#1f7a4c;--green-soft:#3f8f63;--sky:#2449d8;--violet:#6a3fc4;
+  --line:rgba(18,20,24,.16);--line-hard:rgba(18,20,24,.85);
+  --glass:#f3f1ea;--glass-2:#fbfaf6;
+  --font-display:'Archivo','Arial Black',sans-serif;
+  --font-sketch:var(--font-display);--font-hand:'Archivo','Segoe UI',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Consolas',monospace;--font-body:'Archivo','Segoe UI',system-ui,sans-serif;
+  --r:0px;--shadow:none;
+  --hero:#fbfaf6;--hero-ink:#121418;--accent:#2449d8;
+  --b0:#121418;--b1:#2449d8;--b2:#f1b52e;--b3:#e4532b;--b4:#fbfaf6;
+}
+:root[data-look=b][data-theme=dark]{
+  --paper:#0f1013;--paper-2:#24262c;--ink:#f1efe8;--ink-soft:#a5a59f;--graphite:#2b2d33;
+  --rust:#7f9bff;--amber:#f1b52e;--green:#5fbd7d;--green-soft:#78c892;--sky:#7f9bff;--violet:#b79cf5;
+  --line:rgba(241,239,232,.16);--line-hard:rgba(241,239,232,.7);
+  --glass:#0f1013;--glass-2:#17181c;
+  --hero:#17181c;--hero-ink:#f1efe8;--accent:#7f9bff;
+  --b0:#f1efe8;--b1:#3d5fe6;--b2:#f1b52e;--b3:#e4532b;--b4:#17181c;
+}
+
+/* ===========================================================================
+   SHARED BONES (both looks): flat page, ruled site bar, hero header
+   =========================================================================== */
+[data-look] body{background-color:var(--paper)}
+[data-look] #paper-bg .grid-fine,[data-look] #paper-bg .vignette{display:none}
+[data-look] #paper-bg .grid{display:block;opacity:1;background-size:40px 40px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,rgba(0,0,0,.25) 100%)}
+
+/* site bar: mark + plain links on one rule (the RC site's bones) */
+[data-look] .sitebar{padding:4px 0 10px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+[data-look] .sitenav{gap:2px 4px;align-items:center}
+[data-look] .sitenav .mark{display:inline-flex;align-items:center;gap:9px;margin-right:12px;padding:0;border:0;background:none;box-shadow:none;
+  color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+[data-look] .sitenav .mark svg{width:30px;height:30px;display:block}
+[data-look] .sitenav .mark .mk{fill:var(--accent)}
+[data-look] .sitenav a:not(.mark){background:none;border:0;border-radius:0;box-shadow:none;padding:6px 10px;position:relative;
+  font-family:var(--font-display);font-weight:500;font-size:16px;letter-spacing:.08em;color:var(--ink)}
+[data-look] .sitenav a:not(.mark):hover{color:var(--accent)}
+[data-look] .sitenav a:not(.mark)[aria-current]{background:none;color:var(--ink)}
+[data-look] .sitenav a:not(.mark)[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:5px;background:var(--accent)}
+[data-look] .mebtn{border-radius:var(--r);border:1.5px solid var(--ink);box-shadow:none;background:var(--glass-2);padding:5px 14px 5px 5px}
+[data-look] .mebtn .av{border-radius:var(--r);background:var(--accent)}
+[data-look] .mebtn .av.none{border-radius:var(--r);border-color:var(--accent);color:var(--accent);background:none}
+[data-look] .mebtn b{color:var(--ink)}
+[data-look] .mepanel,[data-look] .fa-card{box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+[data-look] .fa-card{border-radius:var(--r)}
+[data-look] .fa-go,[data-look] .fa-f input{border-radius:var(--r)}
+
+/* type */
+[data-look] h1,[data-look] .title h1{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+[data-look] .stamp{transform:none;font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-width:1.5px;border-radius:0;padding:4px 10px;opacity:1}
+[data-look] .btn{border-radius:var(--r);box-shadow:none;border-color:var(--ink)}
+[data-look] .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-look] .btn.primary:hover{background:var(--accent);filter:brightness(1.08)}
+[data-look] .card{box-shadow:none}
+[data-look] footer{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:14px 0}
+[data-look] .eyebrow h2{font-weight:500}
+[data-look] .eyebrow .rule{opacity:1;background:var(--line-hard)}
+
+/* home header: a drawn band, then the lab status and buttons under it */
+[data-look] header.title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0;overflow:hidden;align-items:start;
+  background:var(--glass-2);border:1.5px solid var(--line-hard);border-radius:var(--r);box-shadow:none}
+[data-look] header.title>div:first-child:has(.hero){display:contents}
+[data-look] .hero{grid-column:1/-1;position:relative;overflow:hidden;min-height:250px;padding:26px 28px 24px;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:var(--hero);color:var(--hero-ink)}
+[data-look] .hero .art{position:absolute;inset:0;width:100%;height:100%}
+[data-look] .hero>:not(.art){position:relative}
+[data-look] .hero h1{font-size:clamp(38px,6.2vw,60px);line-height:.92;margin:0;color:inherit}
+[data-look] .hero .sub{color:inherit;opacity:.72;margin-top:10px}
+[data-look] header.title:has(.hero) .intro{grid-column:1;margin:0;padding:20px 24px;max-width:560px}
+[data-look] header.title:has(.hero) .side{grid-column:2;padding:20px 24px;min-width:300px}
+[data-look] header.title:has(#intro[hidden]) .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:stretch}
+[data-look] header.title:has(#intro[hidden]) .side .status{flex:1 1 280px}
+[data-look] header.title:has(#intro[hidden]) .side .btn{flex:0 1 auto}
+[data-look] .status{box-shadow:none;border-radius:var(--r)}
+@media (max-width:720px){
+  [data-look] header.title{grid-template-columns:1fr}
+  [data-look] header.title:has(.hero) .intro,[data-look] header.title:has(.hero) .side{grid-column:1;padding:16px;min-width:0}
+  [data-look] header.title:has(.hero) .intro{padding-bottom:0}
+  [data-look] .hero{min-height:230px;padding:18px 16px}
+}
+
+/* inner pages: the plain title gets a ruler-drawn tick row */
+[data-look] header.title:not(:has(.hero)){background:none;border:0;padding:8px 0 4px;overflow:visible}
+[data-look] header.title:not(:has(.hero)) h1{font-size:clamp(38px,6.4vw,64px);line-height:.95}
+[data-look] header.title:not(:has(.hero))::before{content:"";display:block;height:14px;flex:0 0 100%;margin-bottom:-4px}
+
+/* ===========================================================================
+   A · GATES
+   =========================================================================== */
+[data-look=a] .hero .art-a{display:block}
+[data-look=a] .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hero) 0,var(--hero) 30%,transparent 62%);pointer-events:none}
+[data-look=a] .hero>:not(.art){z-index:1}
+.art-a .gl{stroke:rgba(255,255,255,.07);stroke-width:1}
+.art-a .sun{fill:var(--rust)}
+.art-a .m1{fill:var(--hero-2)}.art-a .m2{fill:var(--hero-3)}
+.art-a .fl{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 9;opacity:.8}
+.art-a .g{fill:none;stroke:#fff}
+.art-a .g1{stroke-width:11}.art-a .g2{stroke-width:7;stroke:#9cc4ee}.art-a .g3{stroke-width:4.500}
+.art-a .dr path{stroke:#fff;stroke-width:3;fill:none}.art-a .dr circle{fill:none;stroke:#fff;stroke-width:2.500}
+[data-look=a] .hero .stamp{color:#fff;border-color:var(--rust);background:var(--rust);margin-top:14px}
+[data-look=a] .title h1 .a{color:var(--rust)}
+[data-look=a] header.title:not(:has(.hero))::before{
+  background:linear-gradient(90deg,var(--rust) 0 14px,transparent 14px 22px,var(--ink) 22px 36px,transparent 36px 44px,var(--ink) 44px 112px);
+  -webkit-clip-path:polygon(0 0,14px 0,14px 100%,0 100%,0 0,22px 0,36px 0,36px 100%,22px 100%,22px 0,44px 5px,112px 5px,112px 9px,44px 9px,44px 5px);
+          clip-path:polygon(0 0,14px 0,14px 100%,0 100%,0 0,22px 0,36px 0,36px 100%,22px 100%,22px 0,44px 5px,112px 5px,112px 9px,44px 9px,44px 5px)}
+[data-look=a] .card{border-color:var(--line-hard)}
+[data-look=a] .stat{border-top:4px solid var(--ink)}
+[data-look=a] .stat .n{font-family:var(--font-display);font-weight:600}
+[data-look=a] .eyebrow h2::before{content:"";display:inline-block;width:9px;height:9px;background:var(--rust);margin-right:10px;vertical-align:1px}
+@media (max-width:720px){[data-look=a] .hero::after{background:linear-gradient(0deg,var(--hero) 0,var(--hero) 34%,transparent 78%)}}
+
+/* ===========================================================================
+   B · BLOCKS
+   =========================================================================== */
+[data-look=b] #paper-bg .grid{display:none}
+[data-look=b] h1,[data-look=b] .title h1{font-stretch:125%;font-weight:800;letter-spacing:-.02em}
+[data-look=b] .hero .art-b{display:block}
+[data-look=b] .hero{border-bottom:2px solid var(--ink)}
+[data-look=b] .hero h1{font-size:clamp(32px,5.4vw,56px);max-width:8.6em;line-height:.95}
+.art-b .b0{fill:var(--b0)}.art-b .b1{fill:var(--b1)}.art-b .b2{fill:var(--b2)}.art-b .b3{fill:var(--b3)}.art-b .b4{fill:var(--b4)}
+.art-b .bl{stroke:var(--b0);stroke-width:14;fill:none}
+[data-look=b] .hero .stamp{color:var(--b0);border-color:var(--b0);background:var(--b2);color:#121418;margin-top:14px}
+[data-look=b] header.title{border:2px solid var(--ink)}
+[data-look=b] .sitenav .mark{font-stretch:125%;font-weight:800;font-size:16px;letter-spacing:0}
+[data-look=b] .sitenav a:not(.mark){font-family:var(--font-body);font-weight:600;font-size:14.5px;letter-spacing:.04em}
+[data-look=b] .card{border:2px solid var(--ink)}
+[data-look=b] .btn{border-width:2px;font-weight:500}
+[data-look=b] .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+[data-look=b] .status{border:2px solid var(--ink)}
+[data-look=b] .status.is-shut .dot{background:var(--b3);box-shadow:none}
+[data-look=b] .status.is-shut .word{color:var(--b3)}
+[data-look=b] .stat .n{font-family:var(--font-display);font-stretch:125%;font-weight:800;letter-spacing:-.02em}
+[data-look=b] .stats .stat:nth-child(4n+1){border-top:10px solid var(--b1)}
+[data-look=b] .stats .stat:nth-child(4n+2){border-top:10px solid var(--b2)}
+[data-look=b] .stats .stat:nth-child(4n+3){border-top:10px solid var(--b3)}
+[data-look=b] .stats .stat:nth-child(4n+4){border-top:10px solid var(--b0)}
+[data-look=b] .eyebrow h2{font-family:var(--font-display);font-stretch:125%;font-weight:800;font-size:17px;letter-spacing:0}
+[data-look=b] .eyebrow .rule{height:2px;background:var(--ink)}
+[data-look=b] .title h1 .a{color:var(--b1)}
+[data-look=b] header.title:not(:has(.hero)){border:0}
+[data-look=b] header.title:not(:has(.hero))::before{height:28px;
+  background:
+    radial-gradient(circle at 50% 50%,var(--b3) 0 13.500px,transparent 14px) 42px 0/28px 28px no-repeat,
+    linear-gradient(var(--b1),var(--b1)) 0 0/28px 28px no-repeat,
+    conic-gradient(from 135deg at 50% 0,var(--b2) 0 90deg,transparent 90deg) 84px 0/28px 28px no-repeat}
+@media (max-width:720px){[data-look=b] .hero{padding-top:120px}[data-look=b] .hero .art-b{height:110px;top:0;bottom:auto}}
+
+/* ---- Pilot Path / Clearance: tiers and badge cards ---- */
+[data-look] .tier .nm,[data-look] .group .nm{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+[data-look] .tier .prog,[data-look] .group .prog{border-radius:0}
+[data-look=a] .tier{border-left:0;padding-left:0}
+[data-look=a] .tier .th{border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:14px}
+[data-look=a] .tier .th .nm::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.36em;background:var(--c);
+  -webkit-clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,22% 22%,22% 78%,78% 78%,78% 22%,22% 22%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,22% 22%,22% 78%,78% 78%,78% 22%,22% 22%)}
+[data-look=a] .card.badge{border-top:4px solid var(--t,var(--ink))}
+[data-look=b] .tier{border-left:0;padding-left:0;border-top:12px solid var(--c);padding-top:12px}
+[data-look=b] .tier .th{border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:14px}
+[data-look=b] .tier .nm,[data-look=b] .group .nm{font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-size:26px}
+[data-look=b] .card.badge{border-top:10px solid var(--t,var(--ink))}
+:root[data-look]{background-color:var(--paper)}
+
+/* phone: the drawing sits above the words instead of under them */
+@media (max-width:720px){
+  [data-look=a] .hero{padding-top:142px}
+  [data-look=a] .hero .art-a{height:136px;bottom:auto}
+  [data-look=a] .hero::after{display:none}
+}
+[data-look] header.title:not(:has(.hero))>div:first-child{flex:0 0 100%}

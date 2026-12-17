@@ -461,6 +461,8 @@ header.title .side .btn{text-align:center;justify-content:center}
 }
 </style>
 <link rel="stylesheet" href="site.css">
+<script src="look.js"></script>
+<link rel="stylesheet" href="look.css">
 </head>
 <body>
 
@@ -480,9 +482,34 @@ header.title .side .btn{text-align:center;justify-content:center}
 
   <header class="title">
     <div>
-      <h1>Brophy FPV Club</h1>
-      <div class="sub">Flight Simulator Lab &middot; Club Room</div>
-      <div class="stamp">open to anyone</div>
+      <!-- look concepts (2026-12-17): .hero + its two drawings only show when <html data-look> is set (look.css) -->
+      <div class="hero">
+        <svg class="art art-a" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs><pattern id="ga" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="gl"/></pattern></defs>
+          <rect width="1200" height="260" fill="url(#ga)"/>
+          <circle class="sun" cx="1092" cy="80" r="52"/>
+          <path class="m1" d="M650 260 772 158 826 200 922 116 1034 204 1106 162 1200 228V260Z"/>
+          <path class="m2" d="M760 260 884 196 962 238 1082 184 1200 244V260Z"/>
+          <path class="fl" d="M640 206 735 113 868 124 963 127 1040 100"/>
+          <rect class="g g1" x="680" y="58" width="110" height="110"/>
+          <rect class="g g2" x="830" y="86" width="76" height="76"/>
+          <rect class="g g3" x="940" y="104" width="46" height="46"/>
+          <g class="dr" transform="translate(640 206)"><path d="M-13-13 13 13M13-13-13 13"/><circle cx="-14" cy="-14" r="7"/><circle cx="14" cy="-14" r="7"/><circle cx="-14" cy="14" r="7"/><circle cx="14" cy="14" r="7"/></g>
+        </svg>
+        <svg class="art art-b" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <rect class="b2" x="680" y="0" width="130" height="130"/><path class="b1" d="M680 130A130 130 0 0 1 810 0V130Z"/>
+          <path class="b3" d="M810 130 875 0 940 130Z"/>
+          <rect class="b1" x="940" y="0" width="130" height="130"/><circle class="b0" cx="1005" cy="65" r="42"/>
+          <rect class="b4" x="1070" y="0" width="130" height="130"/><rect class="b0" x="1102" y="32" width="66" height="66"/>
+          <rect class="b4" x="680" y="130" width="130" height="130"/><path class="bl" d="M680 162.500h130M680 195h130M680 227.500h130"/>
+          <rect class="b3" x="810" y="130" width="130" height="130"/><path class="b0" d="M810 260A65 65 0 0 1 940 260Z"/>
+          <path class="b2" d="M940 260V130H1070Z"/>
+          <rect class="b1" x="1070" y="130" width="130" height="130"/><path class="b2" d="M1200 130A130 130 0 0 0 1070 260H1200Z"/>
+        </svg>
+        <h1>Brophy FPV Club</h1>
+        <div class="sub">Flight Simulator Lab &middot; Club Room</div>
+        <div class="stamp">open to anyone</div>
+      </div>
       <!-- 2026-11-26: "Who we are" (GS_VIDEOS['home-intro'], media/home-intro.mp4), only
            while no pilot is picked on this device and only once its src is set -->
       <div class="intro" id="intro" hidden></div>
