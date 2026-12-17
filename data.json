@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797525911768,
-    "generatedIso":  "2026-12-17T09:45:11-07:00",
+    "generated":  1797525972299,
+    "generatedIso":  "2026-12-17T09:46:12-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -9,14 +9,14 @@
                  "playlistUrl":  "https://www.youtube.com/playlist?list=PLSMZuEPVkmR_Z2GjwgFvcgPaWJXxR4xRF"
              },
     "totals":  {
-                   "clubMs":  713050612,
+                   "clubMs":  713110763,
                    "pilots":  48,
                    "activePilots7":  11,
-                   "clubWeekMs":  9706218,
+                   "clubWeekMs":  9766369,
                    "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
-                                    "liftoff":  499765261.4990989,
+                                    "liftoff":  499825412.4990989,
                                     "microdrones":  207482734.7223005,
                                     "skydive":  2553800.4359999876,
                                     "fpvlabs":  2176912.4463999653,
@@ -175,10 +175,10 @@
                    {
                        "name":  "Henry M.",
                        "slug":  "henry-m",
-                       "totalMs":  52163244,
-                       "weekMs":  5071897,
+                       "totalMs":  52223395,
+                       "weekMs":  5132048,
                        "perSimMs":  {
-                                        "liftoff":  29803572,
+                                        "liftoff":  29863723,
                                         "microdrones":  22359672,
                                         "skydive":  0,
                                         "fpvlabs":  0,
@@ -187,7 +187,7 @@
                                     },
                        "gsPct":  6,
                        "gsLessons":  4,
-                       "lastSeen":  1797525785166,
+                       "lastSeen":  1797525845320,
                        "badges":  [
                                       "proficient-flight",
                                       "battery-care",
