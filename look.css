@@ -210,4 +210,4 @@
   [data-look=a] .hero .art-a{height:136px;bottom:auto}
   [data-look=a] .hero::after{display:none}
 }
-[data-look] header.title:not(:has(.hero))>div:first-child{flex:0 0 100%}
+[data-look] header.title:not(:has(.hero))::before{grid-column:1/-1}
