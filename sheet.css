@@ -19,7 +19,12 @@
 
 /* ---- lettering ---- */
 :root h1,:root .title h1{font-family:var(--font-hand);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
-:root .tier .nm,:root .group .nm{font-family:var(--font-hand);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+/* every other hand-lettered heading on the site, so none is left in mixed case or fake bold
+   (the hand font has one weight; the pages asked for 700 from the old sketch font) */
+:root :is(.rung-h .nm,.pilot .nm,.tier .nm,.group .nm,.badge .nm,#lpDone .big,#cam .ttl,.stat .nm,.gate h3,
+  .drone .dn,.dlg .ttl,.done .who,.mepanel .mname,.fa-card h2,.sheet .sh h3){font-family:var(--font-hand);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+:root .upnext .un{font-weight:400}
+:root{font-synthesis:none}
 :root .stamp{border-radius:2px}
 
 /* ---- site bar ---- */
@@ -55,10 +60,10 @@
 :root header.title h1{font-size:clamp(34px,5.4vw,52px);line-height:1}
 
 /* ---- Pilot Path / Flight Clearance ---- */
-:root .tier{border-left:0;padding-left:0}
-:root .tier .th{border:1px solid var(--ink);background:var(--glass);padding:8px 12px;margin-bottom:14px;align-items:center}
-:root .tier .th .tn{align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--ink);padding-right:14px;margin-right:2px}
+:root .tier,:root .group{border-left:0;padding-left:0}
+:root .tier .th,:root .group .th{border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
 :root .tier .prog,:root .group .prog{border-radius:2px}
+:root #ovwBtn,:root .ovw button{border-radius:2px}
 :root .card.badge{border-top:4px solid var(--t,var(--ink))}
 
 /* ===========================================================================
@@ -96,7 +101,8 @@
 .fl-hint a{color:var(--ink)}
 .is-3d .fl-count{display:block;position:absolute;right:20px;top:16px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
 .fl-count b{font-weight:400;color:var(--ink)}
-@media (max-width:720px){ .is-3d .fl-cap{left:14px;bottom:14px;width:calc(100% - 28px)} .is-3d .fl-count{right:14px;top:12px} }
+@media (max-width:720px){ .is-3d .fl-stage{height:calc(100vh - 176px);height:calc(100svh - 176px);min-height:400px}
+  .is-3d .fl-cap{left:14px;bottom:14px;width:calc(100% - 28px)} .is-3d .fl-count{right:14px;top:12px} .fl-cap h2{font-size:24px} }
 @media (prefers-reduced-motion:reduce){ .is-3d .fl-cap{transition:none} }
 
 /* the lab block under the flight: intro video (signed out) + status and the two ways in */

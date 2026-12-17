@@ -114,3 +114,11 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   memory only (never localStorage: the elmagoct.github.io origin is shared); "Close console" drops it. Console cleanup: a static site bar (its CSP blocks site.js), views Review / Pilots & badges /
   Sim kiosks, long explanations folded into `<details class="how">`, kiosk buttons grouped
   (`GROUPS`/`ACTIONS` in admin.js; the minutes/log inputs sit next to their buttons via `#actHold`).
+- Drawing-sheet look + home flight (2026-12-17, branch `geometric-look`, NOT live until Micah says so). Micah picked
+  concept D of five: paper and pencil, geometric, "no unnecessary fluff". `sheet.css` is linked last on every page
+  (selectors start with `:root` to outrank the pages' own styles): one hand lettering in capitals at weight 400
+  (the hand font has no bold), square flat one-line boxes, a ruled site bar with the club mark (`site.js`).
+  Home opens with `#flight` (`home/flight.js`, three.js in `vendor/`): scrolling flies a whoop through five Crystal
+  Gates (the real ring mesh, `home/gate.bin` from the Crystal Gates site, CC BY-NC-SA) from the IC through the
+  cloister and the chapel bell tower to the front lawn; captions are the `[data-z]` blocks. Without WebGL it is a
+  plain header. The old header is now `header.title#lab` (intro video, status, the two buttons).
