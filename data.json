@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797526032885,
-    "generatedIso":  "2026-12-17T09:47:13-07:00",
+    "generated":  1797542366376,
+    "generatedIso":  "2026-12-17T14:19:26-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -219,6 +219,7 @@
                                       "building",
                                       "betaflight-intro",
                                       "line-of-sight",
+                                      "tiny-whoop",
                                       "soldering",
                                       "electrical-components",
                                       "radio-protocol",
@@ -228,7 +229,7 @@
                                       "pilot-agreement",
                                       "drone-portfolio"
                                   ],
-                       "tier":  0
+                       "tier":  1
                    },
                    {
                        "name":  "Aeson T.",
@@ -320,6 +321,7 @@
                                       "building",
                                       "betaflight-intro",
                                       "line-of-sight",
+                                      "tiny-whoop",
                                       "electrical-components",
                                       "radio-protocol",
                                       "field-repair",
@@ -328,7 +330,7 @@
                                       "pilot-agreement",
                                       "drone-portfolio"
                                   ],
-                       "tier":  0
+                       "tier":  1
                    },
                    {
                        "name":  "Zane R.",
