@@ -3,7 +3,8 @@
 
    site.js adds this file. It puts one fixed layer behind the page (#fpv-sky, styled in sheet.css):
    a sky gradient for the hour on this device (sunrise and sunset colours are stretched over about five
-   hours each), drifting clouds, the mountains of the home flight's last frame (media/sheet-bg.svg) and rain.
+   hours each), drifting clouds, the mountains of the home flight's last frame in four moving layers
+   (media/sky-far|mid|near|fg.svg, from home/tools/make_ridges.py), rain, and a soft fog behind the page column.
    Cloud cover and rain are today's weather at Brophy from open-meteo.com (no key, nothing about the visitor
    is sent except the request itself; cached 20 minutes; if it fails the sky is simply clear).
    The light scheme gets pale colours so ink still reads on it; the dark scheme gets the deep ones.
@@ -13,8 +14,8 @@
   if (window.FPVSky) return;
   var root = document.documentElement, el = document.createElement('div');
   el.id = 'fpv-sky'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<div class="sky-grad"></div><div class="sky-clouds"></div><div class="sky-ridge"></div><div class="sky-rain"></div>';
-  var grad = el.firstChild, cloudBox = el.children[1], rainEl = el.children[3];
+  el.innerHTML = '<div class="sky-grad"></div><div class="sky-clouds"></div><div class="sky-l" data-l="far"><i></i></div><div class="sky-l" data-l="mid"><i></i></div><div class="sky-l" data-l="near"><i></i></div><div class="sky-l" data-l="fg"><i></i></div><div class="sky-rain"></div><div class="sky-fog"></div>';
+  var grad = el.firstChild, cloudBox = el.children[1], rainEl = el.querySelector('.sky-rain');
   var PAL = {
     light: { day: ['#9fcdf4', '#c9e3f7', '#eaf1ee', '#f8f0df'], dawn: ['#b3bff2', '#f2bdd3', '#fbcfa8', '#fde6bd'], set: ['#b09fe6', '#f2a3bd', '#fbb283', '#fdd9a0'], night: ['#a3afdc', '#c0c4e6', '#d9d6ea', '#ebe5ee'], grey: '#b4bcc4', glow: { dawn: '255,214,150', set: '255,170,110' } },
     dark: { day: ['#143059', '#1e4877', '#2b5d88', '#3b6f8e'], dawn: ['#1a1e49', '#5a2f6a', '#b8506a', '#e88a5a'], set: ['#191540', '#5b2a6e', '#c2476a', '#f08a4a'], night: ['#060a1a', '#0c132e', '#141e40', '#1e294e'], grey: '#2a303a', glow: { dawn: '255,170,110', set: '255,140,80' } }
@@ -53,8 +54,22 @@
   }
   var q = /[?&]sky=([^&]*)/.exec(location.search);
   if (q) { var p = decodeURIComponent(q[1]).split(','); forced = true; if (p[0] !== '' && !isNaN(+p[0])) st.hour = +p[0]; st.rain = p[1] === 'rain' ? 1 : 0; st.clouds = p[2] ? Math.min(1, +p[2] / 100) : st.rain ? 1 : 0.25; }
-  window.FPVSky = { get: get, set: function (o) { forced = true; for (var k in o) st[k] = o[k]; apply(); } };
-  function mount() { document.body.insertBefore(el, document.body.firstChild); root.classList.add('has-sky'); apply(); weather(); }
+  /* Motion (Micah: "a little less static ... a slight scroll to the side ... some vertical scroll as you move from
+     the top to the bottom of the page"): four layers (far ridge, mid hills, near forest, foreground pines). Each
+     sways sideways very slowly and slides up as the page scrolls, nearer layers more. `anchor` is the scroll
+     position where the layers sit exactly as drawn; the home flight sets it to its own end and holds the sway
+     (`hold`) so its last frame lines up. */
+  var layers = [].slice.call(el.querySelectorAll('.sky-l')).map(function (d, i) { return { d: d, sway: [5, 11, 20, 34][i], rate: [0.012, 0.03, 0.06, 0.11][i], cap: [0.03, 0.07, 0.13, 0.22][i] }; });
+  var T = 0, last = 0, ease = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, api;
+  function frame(ms) {
+    var dt = Math.min(0.1, (ms - last) / 1000 || 0); last = ms; ease += ((api.hold ? 0 : 1) - ease) * Math.min(1, dt * 1.5); T += dt * ease;
+    var vh = window.innerHeight, px = Math.max(0, (window.pageYOffset || 0) - (api.anchor || 0));
+    layers.forEach(function (L, i) { var x = still ? 0 : Math.sin(T * 0.11 + i * 0.5) * L.sway * ease, y = -Math.min(px * L.rate, vh * L.cap); L.d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; });
+    if (!document.hidden) requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(frame); });
+  window.FPVSky = api = { anchor: 0, hold: false, get: get, set: function (o) { forced = true; for (var k in o) st[k] = o[k]; apply(); } };
+  function mount() { document.body.insertBefore(el, document.body.firstChild); root.classList.add('has-sky'); apply(); weather(); requestAnimationFrame(frame); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   setInterval(function () { apply(); weather(); }, 5 * 60000);
   new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

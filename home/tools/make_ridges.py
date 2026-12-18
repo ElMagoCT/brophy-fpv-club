@@ -33,14 +33,25 @@ def skyline(r0, r1, extra=0.0):
     return pts
 def poly(pts, fill, op): return '<path d="M0,%d %s L%d,%d Z" fill="%s" opacity="%s"/>' % (H, ' '.join('L%.0f,%.0f' % p for p in pts), W, H, fill, op)
 far, mid, near = skyline(650, 2790), skyline(230, 650, 8), skyline(25, 230, 11)
-random.seed(5); pines = []
-for i in range(0, len(near) - 1, 1):
-    x, y = near[i]
-    for _ in range(2):
-        px = x + random.random() * 10; h = 16 + random.random() * 30; w = h * 0.3
-        pines.append('M%.0f,%.0f l%.0f,%.0f l%.0f,0Z' % (px, y - h * 0.7, w, h, -2 * w))
-out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice">' % (W, H),
-       poly(far, '#8a8fb8', '.5'), poly(mid, '#5c8a72', '.55'), poly(near, '#3d6e4c', '.62'),
-       '<path d="%s" fill="#3d6e4c" opacity=".62"/>' % ' '.join(pines), '</svg>']
-open('media/sheet-bg.svg', 'w', newline='\n').write('\n'.join(out))
-print('far top y', min(p[1] for p in far), 'mid', min(p[1] for p in mid), 'near', min(p[1] for p in near))
+random.seed(5)
+def pine(x, y, h, w=0.3): return 'M%.0f,%.0f l%.0f,%.0f l%.0f,0Z' % (x, y - h, h * w, h, -2 * h * w)
+def yat(pts, x):
+    for a, b in zip(pts, pts[1:]):
+        if a[0] <= x <= b[0]: return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])
+    return H
+# far: the ridge, snow on what stands high, a few facet lines so it reads as rock
+top = min(p[1] for p in far if 900 < p[0] < 2700)
+snow = ' '.join('M%.0f,%.0f L%.0f,%.0f L%.0f,%.0f L%.0f,%.0f Z' % (a[0], a[1], b[0], b[1], b[0], max(b[1], min(b[1] + 70, 300)), a[0], max(a[1], min(a[1] + 70, 300))) for a, b in zip(far, far[1:]) if min(a[1], b[1]) < 300)
+facets = ' '.join('M%.0f,%.0f l%.0f,%.0f' % (p[0], p[1], random.choice((-1, 1)) * (30 + random.random() * 50), 90 + random.random() * 160) for p in far[::7])
+L = {
+ 'far': [poly(far, '#8a8fb8', '1'), '<path d="%s" fill="#ffffff" opacity=".55"/>' % snow, '<path d="%s" stroke="#5f648f" stroke-width="3" fill="none" opacity=".35"/>' % facets],
+ 'mid': [poly(mid, '#5c8a72', '1'), '<path d="%s" fill="#3f6b55" opacity=".8"/>' % ' '.join(pine(x, yat(mid, x) + 4 + random.random() * 160, 9 + random.random() * 12) for x in [random.random() * W for _ in range(900)])],
+ 'near': [poly(near, '#3d6e4c', '1'), '<path d="%s" fill="#3d6e4c"/>' % ' '.join(pine(p[0] + random.random() * 10, p[1] + 12, 16 + random.random() * 30) for p in near for _ in range(2)),
+          '<path d="%s" fill="#2c5539" opacity=".85"/>' % ' '.join(pine(x, yat(near, x) + 30 + random.random() * 330, 22 + random.random() * 40) for x in [random.random() * W for _ in range(520)])],
+ 'fg': ['<path d="%s" fill="#234a31"/>' % ' '.join(pine(x, H + 30, 110 + random.random() * 190, 0.26) for x in [k * 52 + random.random() * 40 for k in range(-1, 71)] if random.random() < 0.62)],
+}
+head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice">' % (W, H)
+for k, body in L.items(): open('media/sky-%s.svg' % k, 'w', newline='\n').write('\n'.join([head] + body + ['</svg>']))
+OP = {'far': '.5', 'mid': '.55', 'near': '.62', 'fg': '.7'}          # the still picture for pages without sky.js
+open('media/sheet-bg.svg', 'w', newline='\n').write('\n'.join([head] + ['<g opacity="%s">%s</g>' % (OP[k], ''.join(L[k])) for k in L] + ['</svg>']))
+print('ok', top)

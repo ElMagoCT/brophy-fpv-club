@@ -158,8 +158,21 @@
 .has-sky body::before{display:none}
 #fpv-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #fpv-sky>div{position:absolute;inset:0}
-.sky-ridge{background:url(media/sheet-bg.svg) center/auto 100% no-repeat;opacity:.5}
-[data-theme=dark] .sky-ridge{opacity:.85;filter:brightness(.5) saturate(.9)}
+.sky-l{will-change:transform}
+.sky-l i{position:absolute;left:-60px;right:-60px;top:0;bottom:0;background:center/auto 100% no-repeat}
+.sky-l i::after{content:"";position:absolute;left:0;right:0;top:100%;height:30vh;background:var(--below,transparent)}
+.sky-l[data-l=far]{opacity:.5} .sky-l[data-l=far] i{background-image:url(media/sky-far.svg);--below:#8a8fb8}
+.sky-l[data-l=mid]{opacity:.55} .sky-l[data-l=mid] i{background-image:url(media/sky-mid.svg);--below:#5c8a72}
+.sky-l[data-l=near]{opacity:.62} .sky-l[data-l=near] i{background-image:url(media/sky-near.svg);--below:#3d6e4c}
+.sky-l[data-l=fg]{opacity:.6} .sky-l[data-l=fg] i{background-image:url(media/sky-fg.svg)}
+[data-theme=dark] .sky-l{filter:brightness(.5) saturate(.9)}
+[data-theme=dark] .sky-l[data-l=far]{opacity:.8} [data-theme=dark] .sky-l[data-l=mid]{opacity:.85} [data-theme=dark] .sky-l[data-l=near],[data-theme=dark] .sky-l[data-l=fg]{opacity:.9}
+/* fog: a soft veil of paper behind the page column, and a halo of it round bare text, so both stay readable */
+:root{--fogc:248,245,238} [data-theme=dark]{--fogc:17,24,39}
+.sky-fog{background:radial-gradient(ellipse 62% 80% at 50% 50%,rgba(var(--fogc),.5),rgba(var(--fogc),.28) 55%,rgba(var(--fogc),0) 100%)}
+.has-sky body{text-shadow:0 0 6px rgba(var(--fogc),.95),0 0 16px rgba(var(--fogc),.9),0 0 34px rgba(var(--fogc),.7)}
+.has-sky .card,.has-sky .btn,.has-sky button,.has-sky dialog,.has-sky .fl-board,.has-sky .fl-title,.has-sky input,.has-sky select,.has-sky textarea,.has-sky .stat,.has-sky .tier,.has-sky .badge{text-shadow:none}
+.has-sky .card{box-shadow:0 0 46px 14px rgba(var(--fogc),.45)}
 .sky-clouds i{position:absolute;left:-12em;width:6em;height:1.5em;border-radius:1em;background:#fff;opacity:.8;
   box-shadow:1.6em -.8em 0 .35em #fff,3.6em -.3em 0 .15em #fff,-.4em .1em 0 -.1em #fff;animation:sky-drift 200s linear infinite}
 [data-theme=dark] .sky-clouds i{opacity:.14}

@@ -159,4 +159,9 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   flight paints its sky from `FPVSky.get()`, holds still for the last 7% of the scroll (`END`) and fades the
   canvas out over the matching picture; this supersedes the "tilt up to sky / `--bg-rise` / flat `pathEl` card"
   endings described above. The Pilot Path sign is a tall 3D sign in the forest (`BD.path`, `keep`: its HTML stays
-  on after the fade).
+  on after the fade). Later (Micah: "less static ... trees ... a slight scroll to the side ... some vertical scroll
+  ... a little fog around the text and cards"): the picture is four layers (`media/sky-far|mid|near|fg.svg`, same
+  script; `sheet-bg.svg` is now only the no-script fallback) that sway slowly and slide up with page scroll
+  (`layers` in sky.js). `FPVSky.anchor` / `.hold` (set by the flight) keep them exactly as drawn until the flight
+  ends. Fog = `.sky-fog` veil + a paper-coloured `text-shadow` on `body` (switched off inside cards, buttons,
+  dialogs: add new boxed components to that list in sheet.css).

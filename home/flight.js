@@ -393,6 +393,7 @@ function start(MAP) {
     cam.position.copy(cP); cam.up.copy(UP); cam.lookAt(camL);
     ccurve.getPointAt(Math.min(1, u + 0.04), t1); sun.target.position.set(t1.x, 0, t1.z); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
     canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45;
+    if (window.FPVSky) { window.FPVSky.hold = p < 0.999; window.FPVSky.anchor = sec.offsetTop + sec.offsetHeight - stage.offsetHeight; }   // the page's layers sit still, as drawn, until the flight is over
 
     let n = 0; while (n < 5 && u > CG[n] + 0.002) n++;
     if (n !== nextGate) { nextGate = n; paintGates(n); }
