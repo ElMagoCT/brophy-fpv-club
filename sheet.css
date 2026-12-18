@@ -149,6 +149,7 @@
 /* ---- the page behind the cards (2026-12-17, Micah: "a little more detail in the background. Kind of like the
    poster background"): flat ridges, pines and a dotted flight line, drawn once in media/sheet-bg.svg in one
    grey-blue that reads on both papers. The home flight fades out into exactly this. ---- */
-:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(media/sheet-bg.svg) center bottom/cover no-repeat}
+:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(media/sheet-bg.svg) center bottom/cover no-repeat;transform:translateY(var(--bg-rise,0))}
 @media print{ :root body::before{display:none} }
 .is-3d .fl-stage canvas{transition:none}
+.fl-board[data-b="path"]{background:#fbf8f0;border:1.5px solid #1d2433;box-shadow:6px 6px 0 rgba(29,36,51,.12)}

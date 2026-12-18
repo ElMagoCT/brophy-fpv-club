@@ -23,6 +23,15 @@
    The camera turns toward each sign as it comes up. Signs are fixed; their words and links are real HTML
    mapped onto each sign with a matrix3d.
 
+   Later the same day (Micah: "I still want to fly through the chapel, just make it smoother ... the landscape
+   should disappear entirely and turn into the background"): the camera rail now goes through the tower's
+   belfry arch, dead centre so nothing clips, and the ending is: pan round to Brophy, tilt up until only sky is
+   left, fade the sky into the paper while the page background rises from below (--bg-rise in sheet.css).
+
+   And last (Micah: "instead of flipping around, just make it transition when you fly over that second to last
+   sign, and then put the last sign on flat"): no pan back. Climbing over the Fly-your-own sign on Central the
+   camera tilts up to sky and fades; the Pilot Path sign is then a flat card on the page background.
+
    No WebGL / no modules: #flight never gets .is-3d and stays a plain header (sheet.css). */
 import * as THREE from '../vendor/three.module.min.js';
 
@@ -234,14 +243,14 @@ function start(MAP) {
     .concat(GX.map(x => [x, 3.63, -13]), [[-93, 3.4, -13], [-99.5, 3.4, -13], [-108, 4.2, -13], [-120, 9.5, -14], [-134, 17, -15], [-158, 27, -20], [-186, 42, -26], [-220, 62, -34], [-262, 86, -44], [-330, 115, -60], [-430, 155, -90]]);
   const curve = new THREE.CatmullRomCurve3(pts.map(p => P(p[0], p[1], p[2])), false, 'catmullrom', 0.5), LEN = curve.getLength();
   // ---- the camera's rail (moved by scroll) ----
-  const cpts = [[46, 135, 14], [34, 92, 10], [22, 57, 4], [11, 37, -4], [-3, 26, -8], [-16, 15, -11.5], [-27.5, 9.4, -12.5], [-38, 6.2, -13], [-49, 5.3, -13], [-58, 5.3, -13], [-67, 5.3, -13], [-76, 5.3, -13], [-85, 5.3, -13], [-93, 5.2, -13], [-99.5, 5.1, -13], [-110, 6, -13],
-    [-124, 11.5, -13.5], [-140, 19, -14], [-160, 28, -15], [-185, 43, -16], [-215, 60, -17], [-245, 76, -18]];
+  const cpts = [[46, 135, 14], [34, 92, 10], [23, 57, 8], [13, 35, 7.5], [6.5, 24.2, 7.5], [TX, 22.2, TN], [-4.5, 21.6, 7.5], [-12, 18, 4.5], [-20, 12.6, -4], [-28, 8.6, -10.5], [-38, 6.2, -13], [-49, 5.3, -13], [-58, 5.3, -13], [-67, 5.3, -13], [-76, 5.3, -13], [-85, 5.3, -13], [-93, 5.2, -13], [-99.5, 5.1, -13], [-110, 6, -13],
+    [-124, 11.5, -13.5], [-140, 19, -14], [-160, 28, -15], [-185, 43, -16]];
   const ccurve = new THREE.CatmullRomCurve3(cpts.map(p => P(p[0], p[1], p[2])), false, 'catmullrom', 0.5), LENC = ccurve.getLength();
   const t1 = V(0, 0, 0), t2 = V(0, 0, 0), t3 = V(0, 0, 0);
   function nearU(cv, x, n, y) { let best = 0, bd = 1e9; for (let i = 0; i <= 900; i++) { cv.getPointAt(i / 900, t1); const d = (t1.x - x) * (t1.x - x) + (t1.z + n) * (t1.z + n) + (y == null ? 0 : (t1.y - y) * (t1.y - y)); if (d < bd) { bd = d; best = i / 900; } } return best; }
   const cu = x => nearU(ccurve, x, -13);
   const UG = GX.map(x => nearU(curve, x, -13)), U_ARCH = nearU(curve, TX, TN, ARCH_Y), U_GATEWAY = nearU(curve, -99.5, -13), UD_CASE = nearU(curve, -91, -13);
-  const CG = GX.map(cu), C_LID0 = cu(-66), C_OPEN = cu(-82), C_T0 = cu(-145), C_T1 = cu(-170), C_DOWN = cu(-216), C_IN = nearU(ccurve, 11, -4, 37);
+  const CG = GX.map(cu), C_LID0 = cu(-66), C_OPEN = cu(-82), C_DOWN = cu(-128), C_IN = nearU(ccurve, 23, -8, 57);
   const bump = (u, a, b, f) => smooth(clamp((u - (a - f)) / f)) * smooth(clamp(((b + f) - u) / f));
   const tight = u => Math.max(bump(u, U_ARCH - 0.006, U_ARCH + 0.006, 0.015), bump(u, UG[0], U_GATEWAY + 0.003, 0.015));
 
@@ -309,8 +318,9 @@ function start(MAP) {
   const lawnLogo = add(new THREE.PlaneGeometry(18, 18), logoM, 0, 0, 0, scene, true); lawnLogo.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); lawnLogo.position.copy(P(-70, 0.12, 22));   // reads right way up from the street
 
   // ---- billboards: fixed signs, on roofs and on the street gate. [centre, facing, width, post length] ----
-  const BD = { sims: [P(4, 17.4, -10), V(0.72, 0.62, 0.12), 15, 4.2], clear: [P(-27.5, 10.6, -23), V(1, 0.3, -0.7), 12, 2.2], unlock: [P(-98.6, 12.6, -13), V(1, 0, 0), 10.5, 1], own: [P(-140, 9.8, -13), V(1, 0, 0), 13, 5.8], path: [P(-140.5, 9.8, -13), V(-1, 0, 0), 13, 0.1] };
-  const boards = [].slice.call(sec.querySelectorAll('.fl-board')).map(el => {
+  const BD = { sims: [P(3, 17.2, -3), V(0.8, 0.6, 0.05), 12, 2.2], clear: [P(-27.5, 10.6, -23), V(1, 0.3, -0.7), 12, 2.2], unlock: [P(-98.6, 12.6, -13), V(1, 0, 0), 10.5, 1], own: [P(-140, 9.8, -13), V(1, 0, 0), 13, 5.8] };
+  const pathEl = sec.querySelector('.fl-board[data-b="path"]');
+  const boards = [].slice.call(sec.querySelectorAll('.fl-board')).filter(el => BD[el.getAttribute('data-b')]).map(el => {
     const d = BD[el.getAttribute('data-b')], W = d[2], H = W * 0.6, g = new THREE.Group(); g.position.copy(d[0]); g.lookAt(t1.copy(d[0]).add(d[1])); scene.add(g);
     box(W, H, 0.3, 0, 0, 0, M.sign, g); box(W + 0.5, H + 0.5, 0.2, 0, 0, -0.12, M.post, g); [-W * 0.32, W * 0.32].forEach(x => box(0.35, d[3], 0.35, x, -H / 2 - d[3] / 2, -0.3, M.post, g));
     g.updateMatrixWorld(true); return { el, g, W, H, n: d[1].clone().normalize(), c: d[0] };
@@ -318,10 +328,10 @@ function start(MAP) {
   const ray = new THREE.Raycaster();
 
   // ---- progress rail ----
-  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', C_IN], ['Clearance', cu(-42)], ['Club drones', cu(-80)], ['Your drones', cu(-116)], ['Pilot Path', cu(-185)]];
+  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', C_IN], ['Clearance', cu(-42)], ['Club drones', cu(-80)], ['Your drones', cu(-116)], ['Pilot Path', 0.97]];
   const pOf = u => u;
   boards.forEach(b => { const k = b.el.getAttribute('data-b'), un = nearU(ccurve, b.c.x, -b.c.z, b.c.y);
-    if (k === 'path') { b.a = cu(-162); b.b = cu(-186); b.f = 0.02; b.pull = 0.6; } else { b.a = un - 30 / LENC; b.b = un - 9 / LENC; b.f = 13 / LENC; b.pull = 0.72; } });
+    if (k === 'path') { b.a = cu(-162); b.b = cu(-186); b.f = 0.02; b.pull = 0.6; } else { b.a = un - 30 / LENC; b.b = un - 9 / LENC; b.f = 13 / LENC; b.pull = 0.72; } if (k === 'sims') { b.pull = 0.4; b.a = un - 44 / LENC; b.b = un - 16 / LENC; } });
   let mark = null; const stopEls = [];
   if (rail) {
     rail.innerHTML = '<i class="line"></i>';
@@ -332,10 +342,10 @@ function start(MAP) {
   const checks = [].slice.call(sec.querySelectorAll('.fl-parts li')), lockEl = sec.querySelector('.fl-lock');
 
   // ---- camera ----
-  const LOOK_0 = P(4, 14, -9), LOOK_Z = P(-12, 14, 0), DOWN = V(0.3, -1, 0).normalize();
+  const LOOK_0 = P(4, 14, -9), LOOK_Z = P(-12, 14, 0), SKY = V(-0.36, 0.93, 0).normalize();
   const cP = V(0, 0, 0), camL = V(0, 0, 0), pos = V(0, 0, 0), dir = V(0, 0, 0), side = V(0, 0, 0), from = V(0, 0, 0), look = V(0, 0, 0);
   const at = (u, out) => curve.getPointAt(clamp(u), out);
-  let target = 0, cur = -1, raf = 0, visible = true, wide = true, gone = false;
+  let target = 0, cur = -1, raf = 0, visible = true, wide = true, gone = false, lastFade = -1;
   function progress() { const r = sec.getBoundingClientRect(), span = r.height - stage.offsetHeight; return span > 0 ? clamp(-r.top / span) : 0; }
   function setDrone(d, p, ahead, roll, t, i, pitch) { d.position.copy(p); look.copy(p).add(ahead); d.lookAt(look); d.userData.body.rotation.set(pitch == null ? 0.24 : pitch, 0, roll + Math.sin(t * 1.3 + i) * 0.06); }
   // one drone at `us` along the course; `ease` 0..1 fades its sideways wander in
@@ -366,14 +376,15 @@ function start(MAP) {
     ccurve.getPointAt(u, cP); const ua = Math.min(1, u + 14 / LENC);
     if (ua - u > 0.002) ccurve.getPointAt(ua, dir).sub(cP).normalize(); else ccurve.getTangentAt(1, dir);
     side.crossVectors(UP, dir).normalize();
-    const kt = sstep(C_T0, C_T1, u), kd = sstep(C_DOWN, 1, u), fade = sstep(0.5, 1, kd);
+    const kt = 0, kd = sstep(C_DOWN, 1, u), fade = sstep(0.4, 0.8, kd);
     t3.copy(LOOK_Z).sub(cP).normalize(); look.copy(dir).multiplyScalar(1 - kt).addScaledVector(t3, kt).addScaledVector(side, Math.sin(kt * Math.PI) * 0.9).normalize();
     camL.copy(cP).addScaledVector(look, 40); camL.lerp(LOOK_0, 1 - sstep(0, C_IN, u));
     boards.forEach(b => { const w = bump(u, b.a, b.b, b.f) * b.pull; if (w > 0) camL.lerp(b.c, w); });
-    if (kd > 0) { look.copy(camL).sub(cP).normalize().lerp(DOWN, kd * 0.85).normalize(); camL.copy(cP).addScaledVector(look, 40); }
+    if (kd > 0) { look.copy(camL).sub(cP).normalize().lerp(SKY, sstep(0, 0.55, kd)).normalize(); camL.copy(cP).addScaledVector(look, 40); }
     cam.position.copy(cP); cam.up.copy(UP); cam.lookAt(camL);
     ccurve.getPointAt(Math.min(1, u + 0.04), t1); sun.target.position.set(t1.x, 0, t1.z); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
-    canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45;
+    canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45; if (fade !== lastFade) { lastFade = fade; document.body.style.setProperty('--bg-rise', ((1 - sstep(0.4, 0.9, kd)) * 46).toFixed(2) + 'vh');
+      if (pathEl) { const w = stage.clientWidth, h = stage.clientHeight, sc = Math.min(1.25, (w - 36) / 400); pathEl.classList.toggle('on', fade > 0.7); pathEl.style.transform = 'translate(' + ((w - 400 * sc) / 2).toFixed(1) + 'px,' + ((h - 240 * sc) / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')'; } }
 
     let n = 0; while (n < 5 && u > CG[n] + 0.002) n++;
     if (n !== nextGate) { nextGate = n; paintGates(n); }

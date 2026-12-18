@@ -142,4 +142,9 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   gate, over a two-sided sign on Central (Fly your own / Pilot Path), pan round to Brophy, tip down and fade the
   canvas into the page background. The camera turns toward each sign as it nears (`b.pull`). Club drones leave the
   case on the clock once the camera passes it. `media/sheet-bg.svg` (flat ridges, pines, dotted flight line) is
-  the fixed background behind every page's cards (`body::before` in sheet.css).
+  the fixed background behind every page's cards (`body::before` in sheet.css). Later still (Micah: "I still want
+  to fly through the chapel, just smoother"): the camera rail goes through the belfry arch too, dead centre, and
+  the ending tilts up to bare sky, fades it into the paper and slides the page background up (`--bg-rise`). Last (Micah: "instead of flipping around,
+  just make it transition when you fly over that second to last sign, and then put the last sign on flat"): no pan
+  back to Brophy; the fade happens climbing over the Fly-your-own sign, and the Pilot Path sign is a flat card on
+  the page background (`pathEl`), not a 3D sign.
