@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797605030273,
-    "generatedIso":  "2026-12-18T07:43:50-07:00",
+    "generated":  1797611109160,
+    "generatedIso":  "2026-12-18T09:25:09-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -11,7 +11,7 @@
     "totals":  {
                    "clubMs":  713338960,
                    "pilots":  48,
-                   "activePilots7":  9,
+                   "activePilots7":  8,
                    "clubWeekMs":  9994566,
                    "weekBasis":  "calendar",
                    "sims":  6,
@@ -373,6 +373,7 @@
                                       "event-pilot",
                                       "pilot-agreement",
                                       "drone-portfolio",
+                                      "editing",
                                       "mentor"
                                   ],
                        "tier":  3
