@@ -32,6 +32,12 @@
    sign, and then put the last sign on flat"): no pan back. Climbing over the Fly-your-own sign on Central the
    camera tilts up to sky and fades; the Pilot Path sign is then a flat card on the page background.
 
+   And then (Micah: "put the keep going sign still in the environment ... match the mountains in the scene for
+   the last frame to the mountains when you scroll"): the Pilot Path sign is a tall 3D sign in the forest again.
+   The rail ends level, due west, at 58 degrees; media/sheet-bg.svg is that exact view drawn flat
+   (home/tools/make_ridges.py - rerun it if landH, KEEP or the last rail point change) and the sky is the page's
+   own (sky.js), so over the last 7% of the scroll the canvas just fades out over a matching picture.
+
    No WebGL / no modules: #flight never gets .is-3d and stays a plain header (sheet.css). */
 import * as THREE from '../vendor/three.module.min.js';
 
@@ -60,14 +66,17 @@ function start(MAP) {
   const sun = new THREE.DirectionalLight(0xfff1d6, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   const shc = sun.shadow.camera; shc.left = -130; shc.right = 130; shc.top = 130; shc.bottom = -130; shc.near = 10; shc.far = 700; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.5;
   scene.add(sun); scene.add(sun.target);
-  const skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256; const skyT = new THREE.CanvasTexture(skyC); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
+  const skyC = document.createElement('canvas'); skyC.width = 256; skyC.height = 256; const skyT = new THREE.CanvasTexture(skyC); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
   const sunDir = V(0, 1, 0), lit = [];
   function mood() {
     const dusk = document.documentElement.getAttribute('data-theme') === 'dark';
     const g = skyC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-    (dusk ? [[0, '#141f3d'], [0.5, '#4a4a78'], [0.72, '#d98a5e'], [1, '#f2c27a']] : [[0, '#2f78cf'], [0.5, '#86b9ea'], [0.75, '#cfe2f2'], [1, '#e6eef4']]).forEach(s => gr.addColorStop(s[0], s[1]));
-    g.fillStyle = gr; g.fillRect(0, 0, 4, 256); skyT.needsUpdate = true;
-    scene.fog.color.set(dusk ? '#8d7286' : '#cfe0ee');
+    const S = window.FPVSky && window.FPVSky.get();                                         // the page's own sky (sky.js), so the last frame can fade into it
+    (S ? S.stops.map((c, i) => [S.at[i], c]) : dusk ? [[0, '#141f3d'], [0.5, '#4a4a78'], [0.72, '#d98a5e'], [1, '#f2c27a']] : [[0, '#2f78cf'], [0.5, '#86b9ea'], [0.75, '#cfe2f2'], [1, '#e6eef4']]).forEach(s => gr.addColorStop(s[0], s[1]));
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    if (S && S.glowA > 0) { g.save(); g.translate(128, 256 * 0.54); g.scale(0.46 * 256, 0.26 * 256); const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, 'rgba(' + S.glow + ',' + S.glowA + ')'); rg.addColorStop(1, 'rgba(' + S.glow + ',0)'); g.fillStyle = rg; g.fillRect(-3, -3, 6, 6); g.restore(); }
+    skyT.needsUpdate = true;
+    scene.fog.color.set(S ? S.stops[3] : dusk ? '#8d7286' : '#cfe0ee');
     hemi.color.set(dusk ? '#9aa4d8' : '#cfe6ff'); hemi.groundColor.set(dusk ? '#7a6258' : '#8a7a5c'); hemi.intensity = dusk ? 1.5 : 1.1;
     sun.color.set(dusk ? '#ffb070' : '#fff1d6'); sun.intensity = dusk ? 2.4 : 2.6; renderer.toneMappingExposure = dusk ? 1.15 : 1.0;
     sunDir.set(dusk ? -0.86 : -0.45, dusk ? 0.3 : 0.78, dusk ? 0.25 : 0.42).normalize();
@@ -318,8 +327,7 @@ function start(MAP) {
   const lawnLogo = add(new THREE.PlaneGeometry(18, 18), logoM, 0, 0, 0, scene, true); lawnLogo.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); lawnLogo.position.copy(P(-70, 0.12, 22));   // reads right way up from the street
 
   // ---- billboards: fixed signs, on roofs and on the street gate. [centre, facing, width, post length] ----
-  const BD = { sims: [P(3, 17.2, -3), V(0.8, 0.6, 0.05), 12, 2.2], clear: [P(-27.5, 10.6, -23), V(1, 0.3, -0.7), 12, 2.2], unlock: [P(-98.6, 12.6, -13), V(1, 0, 0), 10.5, 1], own: [P(-140, 9.8, -13), V(1, 0, 0), 13, 5.8] };
-  const pathEl = sec.querySelector('.fl-board[data-b="path"]');
+  const BD = { sims: [P(3, 17.2, -3), V(0.8, 0.6, 0.05), 12, 2.2], clear: [P(-27.5, 10.6, -23), V(1, 0.3, -0.7), 12, 2.2], unlock: [P(-98.6, 12.6, -13), V(1, 0, 0), 10.5, 1], own: [P(-140, 9.8, -13), V(1, 0, 0), 13, 5.8], path: [P(-211, 36, -16), V(1, 0.2, 0), 11, 27] };
   const boards = [].slice.call(sec.querySelectorAll('.fl-board')).filter(el => BD[el.getAttribute('data-b')]).map(el => {
     const d = BD[el.getAttribute('data-b')], W = d[2], H = W * 0.6, g = new THREE.Group(); g.position.copy(d[0]); g.lookAt(t1.copy(d[0]).add(d[1])); scene.add(g);
     box(W, H, 0.3, 0, 0, 0, M.sign, g); box(W + 0.5, H + 0.5, 0.2, 0, 0, -0.12, M.post, g); [-W * 0.32, W * 0.32].forEach(x => box(0.35, d[3], 0.35, x, -H / 2 - d[3] / 2, -0.3, M.post, g));
@@ -328,10 +336,10 @@ function start(MAP) {
   const ray = new THREE.Raycaster();
 
   // ---- progress rail ----
-  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', C_IN], ['Clearance', cu(-42)], ['Club drones', cu(-80)], ['Your drones', cu(-116)], ['Pilot Path', 0.97]];
-  const pOf = u => u;
+  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', C_IN], ['Clearance', cu(-42)], ['Club drones', cu(-80)], ['Your drones', cu(-116)], ['Pilot Path', cu(-172)]];
+  const END = 0.93, pOf = u => u * END;                                                     // the last 7% of the scroll the camera holds still while the canvas fades
   boards.forEach(b => { const k = b.el.getAttribute('data-b'), un = nearU(ccurve, b.c.x, -b.c.z, b.c.y);
-    if (k === 'path') { b.a = cu(-162); b.b = cu(-186); b.f = 0.02; b.pull = 0.6; } else { b.a = un - 30 / LENC; b.b = un - 9 / LENC; b.f = 13 / LENC; b.pull = 0.72; } if (k === 'sims') { b.pull = 0.4; b.a = un - 44 / LENC; b.b = un - 16 / LENC; } });
+    if (k === 'path') { b.a = cu(-150); b.b = 2; b.f = 0.03; b.pull = 0.5; b.keep = true; } else { b.a = un - 30 / LENC; b.b = un - 9 / LENC; b.f = 13 / LENC; b.pull = 0.72; } if (k === 'sims') { b.pull = 0.4; b.a = un - 44 / LENC; b.b = un - 16 / LENC; } });
   let mark = null; const stopEls = [];
   if (rail) {
     rail.innerHTML = '<i class="line"></i>';
@@ -342,7 +350,7 @@ function start(MAP) {
   const checks = [].slice.call(sec.querySelectorAll('.fl-parts li')), lockEl = sec.querySelector('.fl-lock');
 
   // ---- camera ----
-  const LOOK_0 = P(4, 14, -9), LOOK_Z = P(-12, 14, 0), SKY = V(-0.36, 0.93, 0).normalize();
+  const LOOK_0 = P(4, 14, -9), LOOK_Z = P(-12, 14, 0), WEST = V(-1, 0, 0);
   const cP = V(0, 0, 0), camL = V(0, 0, 0), pos = V(0, 0, 0), dir = V(0, 0, 0), side = V(0, 0, 0), from = V(0, 0, 0), look = V(0, 0, 0);
   const at = (u, out) => curve.getPointAt(clamp(u), out);
   let target = 0, cur = -1, raf = 0, visible = true, wide = true, gone = false, lastFade = -1;
@@ -357,7 +365,7 @@ function start(MAP) {
     setDrone(s.d, pos, dir, turn + Math.PI * 2 * sstep(s.roll, s.roll + 0.03, us), t, i);
   }
   function draw(t) {
-    const u = clamp(cur);
+    const p = clamp(cur), u = clamp(p / END);
     stream.forEach((s, i) => place(s, frac(t * s.v / LEN + s.ph), t, i));
     const open = u > C_OPEN; if (!open) unlockT = null; else if (unlockT == null) unlockT = t;
     club.forEach((s, k) => {
@@ -376,15 +384,15 @@ function start(MAP) {
     ccurve.getPointAt(u, cP); const ua = Math.min(1, u + 14 / LENC);
     if (ua - u > 0.002) ccurve.getPointAt(ua, dir).sub(cP).normalize(); else ccurve.getTangentAt(1, dir);
     side.crossVectors(UP, dir).normalize();
-    const kt = 0, kd = sstep(C_DOWN, 1, u), fade = sstep(0.4, 0.8, kd);
+    const kt = 0, kd = sstep(C_DOWN, 1, u), fade = sstep(END + 0.005, 0.995, p);
     t3.copy(LOOK_Z).sub(cP).normalize(); look.copy(dir).multiplyScalar(1 - kt).addScaledVector(t3, kt).addScaledVector(side, Math.sin(kt * Math.PI) * 0.9).normalize();
     camL.copy(cP).addScaledVector(look, 40); camL.lerp(LOOK_0, 1 - sstep(0, C_IN, u));
     boards.forEach(b => { const w = bump(u, b.a, b.b, b.f) * b.pull; if (w > 0) camL.lerp(b.c, w); });
-    if (kd > 0) { look.copy(camL).sub(cP).normalize().lerp(SKY, sstep(0, 0.55, kd)).normalize(); camL.copy(cP).addScaledVector(look, 40); }
+    if (kd > 0) { look.copy(camL).sub(cP).normalize().lerp(WEST, sstep(0.3, 1, kd)).normalize(); if (kd === 1) look.copy(WEST); camL.copy(cP).addScaledVector(look, 40); }
+    if (!wide) { const fv = 76 - 18 * sstep(0.4, 1, kd); if (fv !== cam.fov) { cam.fov = fv; cam.updateProjectionMatrix(); } }   // the still background is drawn for 58 degrees
     cam.position.copy(cP); cam.up.copy(UP); cam.lookAt(camL);
     ccurve.getPointAt(Math.min(1, u + 0.04), t1); sun.target.position.set(t1.x, 0, t1.z); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
-    canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45; if (fade !== lastFade) { lastFade = fade; document.body.style.setProperty('--bg-rise', ((1 - sstep(0.4, 0.9, kd)) * 46).toFixed(2) + 'vh');
-      if (pathEl) { const w = stage.clientWidth, h = stage.clientHeight, sc = Math.min(1.25, (w - 36) / 400); pathEl.classList.toggle('on', fade > 0.7); pathEl.style.transform = 'translate(' + ((w - 400 * sc) / 2).toFixed(1) + 'px,' + ((h - 240 * sc) / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')'; } }
+    canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45;
 
     let n = 0; while (n < 5 && u > CG[n] + 0.002) n++;
     if (n !== nextGate) { nextGate = n; paintGates(n); }
@@ -398,7 +406,7 @@ function start(MAP) {
     // map each sign's HTML (a 400 x 240 px box) onto its board's four corners on screen
     const w = stage.clientWidth, h = stage.clientHeight;
     boards.forEach(b => {
-      let on = !gone && t1.copy(cam.position).sub(b.c).normalize().dot(b.n) > 0.2; const q = [];
+      let on = (!gone || b.keep) && t1.copy(cam.position).sub(b.c).normalize().dot(b.n) > 0.2; const q = [];
       if (on) for (let i = 0; i < 4; i++) { t2.set((i % 2 ? 0.5 : -0.5) * b.W, (i < 2 ? 0.5 : -0.5) * b.H, 0.17).applyMatrix4(b.g.matrixWorld).project(cam); if (t2.z > 1 || Math.abs(t2.x) > 4 || Math.abs(t2.y) > 4) on = false; q.push((t2.x + 1) / 2 * w, (1 - t2.y) / 2 * h); }
       if (on && Math.hypot(q[2] - q[0], q[3] - q[1]) < 60) on = false;
       if (on) { const dist = cam.position.distanceTo(b.c); ray.set(cam.position, t1.copy(b.c).sub(cam.position).normalize()); ray.far = dist - 2; if (ray.intersectObjects(occ, false).length) on = false; }
@@ -423,6 +431,7 @@ function start(MAP) {
   mood(); sec.classList.add('is-3d'); size(); cur = target = progress(); kick();
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', size);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(sec);
+  window.addEventListener('fpv:sky', () => { mood(); kick(); });
   new MutationObserver(() => { mood(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); sec.classList.remove('is-3d'); visible = false; });
 }

@@ -148,3 +148,15 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   just make it transition when you fly over that second to last sign, and then put the last sign on flat"): no pan
   back to Brophy; the fade happens climbing over the Fly-your-own sign, and the Pilot Path sign is a flat card on
   the page background (`pathEl`), not a 3D sign.
+- Live sky (2026-12-17, same branch; Micah: "make the background more colourful ... match the time of day, except
+  exaggerated ... clouds ... rain when it was raining"). `sky.js` (added by `site.js`, so not on the admin console)
+  puts `#fpv-sky` behind every page: a gradient for the device's hour (sunrise/sunset colours stretched over ~5 h
+  each; pale set for the light scheme, deep set for dark), CSS clouds, rain streaks, and `media/sheet-bg.svg`.
+  Cloud cover and rain come from open-meteo.com for Brophy's coordinates (an outside request, no key, cached 20 min
+  in `fpv.wx.v1`; failure = clear sky). Test with `?sky=18`, `?sky=6.5,rain`, `?sky=13,,80`. That svg is the home
+  flight's LAST FRAME drawn flat by `home/tools/make_ridges.py` (camera at the end of `cpts`, level, due west,
+  58 degrees; shown `auto 100%` so it lines up): rerun it if `landH`, `KEEP` or the last rail point change. The
+  flight paints its sky from `FPVSky.get()`, holds still for the last 7% of the scroll (`END`) and fades the
+  canvas out over the matching picture; this supersedes the "tilt up to sky / `--bg-rise` / flat `pathEl` card"
+  endings described above. The Pilot Path sign is a tall 3D sign in the forest (`BD.path`, `keep`: its HTML stays
+  on after the fade).

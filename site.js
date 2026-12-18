@@ -41,6 +41,7 @@
   }
   need('config.js', function () { return !!window.FPV; });
   need('roster.js', function () { return !!window.Roster; });
+  need('sky.js', function () { return !!window.FPVSky; });      /* the live sky behind the page */
 
   function slug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
