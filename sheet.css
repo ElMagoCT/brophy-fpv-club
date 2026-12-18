@@ -183,3 +183,7 @@
 @keyframes sky-rain{to{background-position:-42px 200px}}
 @media (prefers-reduced-motion:reduce){ .sky-clouds i,.sky-rain{animation:none} .sky-clouds i{left:auto;right:calc(8% + var(--i,0)*1%)} }
 @media print{ #fpv-sky{display:none} }
+
+/* Micah, 2026-12-17: "remove the checkered pattern from the background, the grid". The sky replaces the paper grid. */
+.has-sky #paper-bg{display:none}
+:root #paper-bg .grid,:root #paper-bg .grid-fine{display:none}
