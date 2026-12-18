@@ -145,3 +145,10 @@
 :root header.title#lab:has(#intro[hidden]) .side{flex-direction:row;flex-wrap:wrap}
 :root header.title#lab:has(#intro[hidden]) .side .status{flex:1 1 280px}
 @media (max-width:720px){ :root header.title#lab{grid-template-columns:1fr} }
+
+/* ---- the page behind the cards (2026-12-17, Micah: "a little more detail in the background. Kind of like the
+   poster background"): flat ridges, pines and a dotted flight line, drawn once in media/sheet-bg.svg in one
+   grey-blue that reads on both papers. The home flight fades out into exactly this. ---- */
+:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(media/sheet-bg.svg) center bottom/cover no-repeat}
+@media print{ :root body::before{display:none} }
+.is-3d .fl-stage canvas{transition:none}

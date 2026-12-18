@@ -133,3 +133,13 @@ Kiosk: `../brophy-fpv-club-kiosk/` (has its own CLAUDE.md); API: `../brophy-fpv-
   the HTML `.fl-board[data-b]` boxes (400 x 240) mapped on with a matrix3d. `.fl-prog` is the progress rail.
   The gate is the real ring (`home/gate.bin`, CC BY-NC-SA). `--rust` is the logo red; tab icon
   `media/brophy-fpv-icon.svg`. Without WebGL it is a plain header. The old header is `header.title#lab`.
+  Fourth cut, same day (Micah: "everything that's not Brophy, mountains ... the drones shouldn't fly in sync, our
+  motion shouldn't control the drones ... go closer to the signs ... background like the poster background") -
+  this replaces the route and scenery described above: only the campus and Central are modelled (`KEEP`), pine
+  forest and mountains start right outside; no off-campus buildings, no church. Drones fly their course (`pts`,
+  still through the belfry arch) on the clock; scroll moves only the camera, on its own rail (`cpts`): down from
+  over the chapel while tilting up, past the tower (never through it), no pause, through the gates and street
+  gate, over a two-sided sign on Central (Fly your own / Pilot Path), pan round to Brophy, tip down and fade the
+  canvas into the page background. The camera turns toward each sign as it nears (`b.pull`). Club drones leave the
+  case on the clock once the camera passes it. `media/sheet-bg.svg` (flat ridges, pines, dotted flight line) is
+  the fixed background behind every page's cards (`body::before` in sheet.css).

@@ -1,20 +1,27 @@
-/* Home page flight, third cut (2026-12-17, Micah: "way more realistic ... textures ... look like outdoors ...
-   a cross on the chapel ... start from above the chapel, pan down and down the chapel through an arch and
-   then out through the row of palm trees and out the gate at the road, looking at Brophy, and then up and
-   away ... billboards permanent, on the roofs ... rings, drone gates and a few drones everywhere ... a
-   mountain / forest landscape in the distance ... not too demanding").
+/* Home page flight, fourth cut (2026-12-17). Micah, third round: "make everything that's not Brophy mountains ...
+   every building that's not on campus, get rid of it ... the chapel animation phases through it. It should
+   just drop after slowly tilting up and dropping at the same time. It shouldn't pause ... go closer to the
+   signs ... the drones shouldn't fly in sync. Our motion shouldn't control the drones' motion as we scroll.
+   There should just be drones flying along the path ... in front of Brophy for the first shot a forest, and
+   when you pan around it looks down and it's a simpler pattern that becomes the background for the rest of
+   the site."
 
    Reference: his Google Earth fly-around (Videos\Screen Recordings\Screen Recording 2026-12-07 235018.mp4)
    plus OpenStreetMap outlines (home/campus.json, built by home/tools/make_campus.py). Google's own 3D model
    may not be downloaded, so this is modelled by hand from that recording.
-   Units are metres: x = east, z = south, origin near the chapel tower. Sun, sky, shadows and painted
-   textures make it read as outdoors; the dark scheme is the same campus at dusk. Drones and gates are
-   bigger than life so they read on screen.
+   Units are metres: x = east, z = south, origin near the chapel tower. Only the campus and Central Avenue are
+   real; outside the KEEP rectangle it is invented pine forest and mountains. Dark scheme = dusk.
 
-   One course: beside the tower's cross, down and through the belfry arch, over the colonnade, along the
-   palm walk through five gates (the five clearance parts), past the club-drone case, out the arched street
-   gate; then the camera overtakes, turns to look back at Brophy and climbs away toward the hills.
-   Billboards are fixed signs; their words and links are real HTML mapped onto each sign with a matrix3d.
+   Two separate things:
+   - the drones' course (`pts`): in from the east, through the belfry arch, along the palm walk through five
+     gates, out the street gate, up and away west. Drones fly it on the clock, each at its own speed. Scrolling
+     never moves a drone.
+   - the camera's rail (`cpts`), driven by scroll alone: high over the chapel looking down, dropping and
+     tilting up past the tower (outside it, never through it), over the colonnade, along the walk through the
+     gates and the street gate, up over Central, then it pans round to Brophy, tips down and the canvas fades
+     into the page background (media/sheet-bg.svg, the same ridges and pines drawn flat).
+   The camera turns toward each sign as it comes up. Signs are fixed; their words and links are real HTML
+   mapped onto each sign with a matrix3d.
 
    No WebGL / no modules: #flight never gets .is-3d and stays a plain header (sheet.css). */
 import * as THREE from '../vendor/three.module.min.js';
@@ -77,13 +84,12 @@ function start(MAP) {
       for (let x = 0; x < s; x += 32) { const gr = g.createLinearGradient(x, 0, x + 32, 0); gr.addColorStop(0, '#96452c'); gr.addColorStop(0.5, '#d87a52'); gr.addColorStop(1, '#96452c'); g.fillStyle = gr; g.fillRect(x, 0, 32, s); }
       for (let y = 0; y < s; y += 42) { g.fillStyle = 'rgba(60,20,10,.4)'; g.fillRect(0, y, s, 4); for (let x = 0; x < s; x += 32) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '255,200,150,' : '80,30,15,') + (rnd() * 0.16).toFixed(2) + ')'; g.fillRect(x, y + 4, 32, 38); } } }),
     solar: tex(128, 3.2, (g, s) => { g.fillStyle = '#1b2c4c'; g.fillRect(0, 0, s, s); g.strokeStyle = '#4a6ea8'; g.lineWidth = 3; g.strokeRect(2, 2, s - 4, s / 2 - 4); g.strokeRect(2, s / 2 + 2, s - 4, s / 2 - 4); }),
-    city: tex(256, 60, (g, s) => { g.fillStyle = '#b7b09f'; g.fillRect(0, 0, s, s); for (let i = 0; i < 60; i++) { g.fillStyle = ['#a9a393', '#c4bdab', '#8f9a7c', '#9c958a'][i % 4]; g.fillRect(rnd() * s, rnd() * s, 12 + rnd() * 30, 12 + rnd() * 30); } speck(g, s, 900, 0.02, 0.06); })
   };
   const mat = o => new THREE.MeshLambertMaterial(o);
   const M = {
-    grass: mat({ map: T.grass }), asphalt: mat({ map: T.asphalt }), concrete: mat({ map: T.concrete }), brick: mat({ map: T.brick }),
+    grass: mat({ map: T.grass }), meadow: mat({ map: T.grass, color: '#a9bb8c' }), asphalt: mat({ map: T.asphalt }), concrete: mat({ map: T.concrete }), brick: mat({ map: T.brick }),
     stucco: mat({ map: T.stucco }), plain: mat({ map: T.plain }), roof: mat({ map: T.roof }), white: mat({ map: T.white }), tile: mat({ map: T.tile, side: THREE.DoubleSide }),
-    solar: mat({ map: T.solar }), city: mat({ map: T.city }), cream: mat({ color: '#eee2c9', side: THREE.DoubleSide }), bright: mat({ color: '#f6f2e8' }), dark: mat({ color: '#2a2f3a' }),
+    solar: mat({ map: T.solar }), cream: mat({ color: '#eee2c9', side: THREE.DoubleSide }), bright: mat({ color: '#f6f2e8' }), dark: mat({ color: '#2a2f3a' }),
     trunk: mat({ color: '#8a6f52' }), palm: mat({ color: '#4f8a3c', side: THREE.DoubleSide }), leaf: [mat({ color: '#3f7f38', flatShading: true }), mat({ color: '#4f9143', flatShading: true }), mat({ color: '#5fa04a', flatShading: true })],
     water: mat({ color: '#6fb6d8' }), gold: mat({ color: '#e8c15a' }), rail: mat({ color: '#8d8f93' }), paint: mat({ color: '#f4f1e8' }),
     glass: mat({ color: '#27384f', emissive: '#ffd27a', emissiveIntensity: 0 }), sign: new THREE.MeshBasicMaterial({ color: '#fbf8f0' }), post: mat({ color: '#5a5f68' }),
@@ -117,39 +123,37 @@ function start(MAP) {
   function cross(x, y, z, s, parent, turn) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = turn || 0; (parent || scene).add(g); box(0.24 * s, 2.7 * s, 0.24 * s, 0, 1.35 * s, 0, M.gold, g); box(1.5 * s, 0.24 * s, 0.24 * s, 0, 1.9 * s, 0, M.gold, g); }
   function finial(x, y, z, s, parent) { const f = add(new THREE.ConeGeometry(0.42 * s, 1.4 * s, 4), M.bright, x, y, z, parent); f.rotation.y = Math.PI / 4; }
 
-  // ---- the land far off: mountains all round, forested hills to the west ----
+  // ---- the land: flat inside KEEP (the campus and Central), pine hills right outside it, then mountains ----
+  const KEEP = [-140, -162, 275, 145];                                                     // x0, n0, x1, n1
+  function outD(x, z) { return Math.hypot(Math.max(KEEP[0] - x, 0, x - KEEP[2]), Math.max(KEEP[1] + z, 0, -z - KEEP[3])); }
   function landH(x, z) {
-    const r = Math.hypot(x, z), w = sstep(250, 620, -x) * sstep(900, 300, Math.abs(z));
+    const d = outD(x, z); if (!d) return 0;
     const m = 110 + 120 * Math.sin(x * 0.004 + 1.3) * Math.cos(z * 0.0035) + 80 * Math.sin(x * 0.011 + z * 0.007) + 45 * Math.sin(z * 0.019 - x * 0.013) + 24 * Math.sin(x * 0.04) * Math.sin(z * 0.037);
-    return Math.max(0, sstep(520, 1500, r) * m * 1.7) + w * (16 + 12 * Math.sin(x * 0.021) * Math.cos(z * 0.026) + 7 * Math.sin(x * 0.05 + z * 0.04));
+    return sstep(0, 170, d) * (16 + 10 * Math.sin(x * 0.021) * Math.cos(z * 0.026) + 5 * Math.sin(x * 0.05 + z * 0.04)) + sstep(140, 1000, d) * Math.max(0, m) * 1.7;
   }
   (function land() {
-    const g = new THREE.PlaneGeometry(5600, 5600, 110, 110); g.rotateX(-Math.PI / 2); const p = g.attributes.position, col = [], c = new THREE.Color(), a = new THREE.Color('#4c7a40'), b = new THREE.Color('#8b7c6c'), s = new THREE.Color('#ecebe6'), d = new THREE.Color('#b7ae98');
+    const g = new THREE.PlaneGeometry(5600, 5600, 140, 140); g.rotateX(-Math.PI / 2); const p = g.attributes.position, col = [], c = new THREE.Color(), a = new THREE.Color('#4c7a40'), b = new THREE.Color('#8b7c6c'), s = new THREE.Color('#ecebe6');
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = landH(x, z); p.setY(i, h - 0.6);
-      if (h < 1) c.copy(x < -240 ? a : d); else if (h < 150) c.copy(a).lerp(b, clamp((h - 40) / 110)); else c.copy(b).lerp(s, clamp((h - 230) / 90)); col.push(c.r, c.g, c.b); }
+      if (h < 150) c.copy(a).lerp(b, clamp((h - 60) / 90)); else c.copy(b).lerp(s, clamp((h - 230) / 90)); col.push(c.r, c.g, c.b); }
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); add(g, mat({ vertexColors: true, flatShading: true }), 0, 0, 0, scene, true);
-    // pines on the western hills
-    const N = 1500, tg = new THREE.ConeGeometry(1, 1, 6), im = new THREE.InstancedMesh(tg, mat({ color: '#ffffff', flatShading: true }), N), o = new THREE.Object3D(), cols = ['#2f5f35', '#3a6e3c', '#28542f', '#467a42'];
-    for (let i = 0; i < N; i++) { const x = -250 - rnd() * rnd() * 700, z = (rnd() - 0.5) * 1500, hh = 9 + rnd() * 12; o.position.set(x, landH(x, z) + hh / 2 - 1, z); o.scale.set(hh * 0.26, hh, hh * 0.26); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, new THREE.Color(cols[i % 4])); }
+    // pines: all round, thickest to the west, in front of Brophy
+    const N = 2600, tg = new THREE.ConeGeometry(1, 1, 6), im = new THREE.InstancedMesh(tg, mat({ color: '#ffffff', flatShading: true }), N), o = new THREE.Object3D(), cols = ['#2f5f35', '#3a6e3c', '#28542f', '#467a42'];
+    for (let i = 0; i < N; i++) { let x, z, d, tries = 0; do { x = i % 5 < 3 ? -140 - rnd() * rnd() * 620 : -900 + rnd() * 2000; z = (rnd() - 0.5) * (i % 5 < 3 ? 1300 : 1900); d = outD(x, z); } while ((d < 9 || d > 600 || (x > -215 && x < -140 && Math.abs(z - 15) < 13)) && ++tries < 40);
+      const hh = 9 + rnd() * 12; o.position.set(x, landH(x, z) + hh / 2 - 1, z); o.scale.set(hh * 0.26, hh, hh * 0.26); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, new THREE.Color(cols[i % 4])); }
     scene.add(im);
-    const far = add(new THREE.PlaneGeometry(1500, 1500), M.city, 380, -0.08, 0, scene, true); far.rotation.x = -Math.PI / 2; const uv = far.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1500, uv.getY(i) * 1500);
-    const NB = 300, bm = new THREE.InstancedMesh(boxG, mat({ color: '#ffffff' }), NB), bc = ['#d9d2c2', '#c9c2b0', '#e2dccd', '#b9a48e', '#c8b9a6'];
-    for (let i = 0; i < NB; i++) { let x, z; do { x = -200 + rnd() * 1250; z = (rnd() - 0.5) * 1400; } while (x > -200 && x < 350 && z > -175 && z < 195); const hh = 4 + rnd() * rnd() * 26; o.position.set(x, hh / 2, z); o.scale.set(14 + rnd() * 30, hh, 14 + rnd() * 30); o.updateMatrix(); bm.setMatrixAt(i, o.matrix); bm.setColorAt(i, new THREE.Color(bc[i % 5])); }
-    scene.add(bm);
   })();
 
   // ---- ground ----
-  rect(-240, -175, 400, 150, M.concrete, 0);
+  rect(-142, -164, 277, 147, M.meadow, 0); rect(-46, -62, 170, 56, M.concrete, 0.01);   // meadow out to the trees, paving round the buildings
   MAP.areas.filter(a => a.k === 'parking').forEach(a => patch(a.p, M.asphalt, 0.02));
   (function roads() {
     const pos = [], uv = [];
-    MAP.roads.forEach(r => { for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i], an = r.p[i + 1], bx = r.p[i + 2], bn = r.p[i + 3], dx = bx - ax, dn = bn - an, len = Math.hypot(dx, dn) || 1, w = r.w * 0.62, nx = -dn / len * w, nn = dx / len * w;
+    MAP.roads.forEach(r => { for (let i = 0; i + 3 < r.p.length; i += 2) { if (outD(r.p[i], -r.p[i + 1]) || outD(r.p[i + 2], -r.p[i + 3])) continue; const ax = r.p[i], an = r.p[i + 1], bx = r.p[i + 2], bn = r.p[i + 3], dx = bx - ax, dn = bn - an, len = Math.hypot(dx, dn) || 1, w = r.w * 0.62, nx = -dn / len * w, nn = dx / len * w;
       [[ax + nx, an + nn], [bx + nx, bn + nn], [bx - nx, bn - nn], [ax + nx, an + nn], [bx - nx, bn - nn], [ax - nx, an - nn]].forEach(q => { pos.push(q[0], 0.03, -q[1]); uv.push(q[0], q[1]); }); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); const m = M.asphalt.clone(); m.side = THREE.DoubleSide; add(g, m, 0, 0, 0, scene, true);
   })();
-  rect(-138, -175, -106, 150, M.asphalt, 0.035);                                          // Central Avenue
-  rect(-124, -175, -118, 150, M.concrete, 0.05); [-122.2, -119.8].forEach(x => box(0.14, 0.12, 325, x, 0.11, 12.5, M.rail));   // light rail
-  [-112, -130].forEach(x => { for (let n = -170; n < 150; n += 12) rect(x - 0.1, n, x + 0.1, n + 5, M.paint, 0.06); });
+  rect(-138, -164, -106, 147, M.asphalt, 0.035);                                          // Central Avenue
+  [-116.5, -127.5].forEach(x => { for (let n = -158; n < 140; n += 12) rect(x - 0.1, n, x + 0.1, n + 5, M.paint, 0.06); }); rect(-122.3, -164, -121.7, 147, mat({ color: '#e0b84a' }), 0.06);
   rect(-106, -66, -99, 50, M.brick, 0.05);                                                // the brick walk along Central
   rect(-99, -62, -42, 45, M.grass, 0.06);                                                 // the front lawn
   rect(-99, -15, -42, -11, M.concrete, 0.08);                                             // the walk through its middle
@@ -157,27 +161,23 @@ function start(MAP) {
   rect(-27, -31, -4.5, 4.5, M.grass, 0.06); rect(-27, -14.5, -4.5, -11.5, M.concrete, 0.08);   // the chapel courtyard
   rect(-106, 45, -30, 60, M.asphalt, 0.04);
   [[36, -3, 46, 6], [20, -62, 36, -56], [95, -45, 125, -5], [-26, 28, 40, 36]].forEach(q => rect(q[0], q[1], q[2], q[3], M.grass, 0.06));
-  rect(-250, -46, -142, 150, M.grass, 0.03); rect(-250, -16, -142, -11, M.concrete, 0.05);                      // a park across Central, running out to the hills
   MAP.areas.forEach(a => { if (a.k === 'field') patch(a.p, M.grass, 0.07); if (a.k === 'pool') patch(a.p, M.water, 0.08); });
   (function cars() {
     const spots = []; MAP.areas.filter(a => a.k === 'parking').forEach(a => { const xs = a.p.filter((v, i) => !(i % 2)), ns = a.p.filter((v, i) => i % 2);
       for (let n = Math.min.apply(0, ns) + 4; n < Math.max.apply(0, ns) - 3; n += 8.5) for (let x = Math.min.apply(0, xs) + 3; x < Math.max.apply(0, xs) - 3; x += 2.9) if (inside(a.p, x, n) && rnd() < 0.42) spots.push([x, n]); });
-    for (let n = -160; n < 140; n += 26) { if (rnd() < 0.7 && Math.abs(n + 13) > 14) spots.push([-111, n]); if (rnd() < 0.7) spots.push([-131, n + 9]); }
     const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 1.4, 4.4), mat({ color: '#ffffff' }), spots.length), o = new THREE.Object3D(), cols = ['#e3e3e0', '#3a3d43', '#8d949c', '#a9aeb4', '#6f7c8f', '#d9d4c4', '#5a6068', '#8a4a44'];
     spots.forEach((s, i) => { o.position.copy(P(s[0], 0.75, s[1])); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, new THREE.Color(cols[Math.floor(rnd() * cols.length)])); });
     im.castShadow = true; im.receiveShadow = true; scene.add(im);
-    box(2.8, 3.4, 54, -122.2, 1.9, -95, M.bright); box(2.82, 1, 54.1, -122.2, 2.4, -95, M.dark);        // a light rail train
   })();
 
   // ---- buildings: real outlines; clay tile where the recording shows it ----
   const occ = [], TILE = { 'Brophy Hall': 1, 'Loyola Hall': 1, 'Romley Hall': 1 }, SOLAR = { 'Keating Hall': 1, 'Eller Building': 1, 'Virginia G Piper Building': 1 }, winSpots = [];
-  MAP.buildings.forEach(b => {
+  MAP.buildings.filter(b => b.k !== 'town' && !/Xavier/.test(b.name || '')).forEach(b => {
     const brophy = b.k !== 'town', chapel = b.name === 'Brophy Chapel', h = chapel ? 12 : b.h;
     const g = new THREE.ExtrudeGeometry(shapeOf(b.p), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
     const m = new THREE.Mesh(g, [chapel ? M.white : M.roof, brophy ? M.stucco : M.plain]); m.castShadow = m.receiveShadow = true; scene.add(m); occ.push(m);
     const xs = b.p.filter((v, i) => !(i % 2)), ns = b.p.filter((v, i) => i % 2), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), n0 = Math.min.apply(0, ns), n1 = Math.max.apply(0, ns), ew = (x1 - x0) > (n1 - n0);
     if (TILE[b.name]) { const top = b.name === 'Brophy Hall' ? 10.4 : n0, span = (n1 - top) / 2 + 0.8; gable((x0 + x1) / 2, -(top + n1) / 2, x1 - x0 + 1.4, span, h, span * 0.42, true); }
-    if (b.name === 'Saint Francis Xavier Catholic Church') { gable((x0 + x1) / 2, -(n0 + n1) / 2, n1 - n0, (x1 - x0) / 2 * 0.6, h, 5, false); add(new THREE.SphereGeometry(9, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.cream, (x0 + x1) / 2, h, -(n1 - 9)); }
     if (SOLAR[b.name]) for (let x = x0 + 5; x < x1 - 8; x += 13) for (let n = n0 + 5; n < n1 - 7; n += 10) if (inside(b.p, x, n) && inside(b.p, x + 9, n + 6)) rect(x, n, x + 9, n + 6, M.solar, h + 0.5).castShadow = true;
     if (brophy && !chapel) { const rows = h > 8 ? [2.6, 6.2] : [2.8]; for (let s = 2.5; s < (ew ? x1 - x0 : n1 - n0) - 2.5; s += 3.6) rows.forEach(y => [0, 1].forEach(side => { const x = ew ? x0 + s : (side ? x1 : x0), n = ew ? (side ? n1 : n0) : n0 + s; if (inside(b.p, x + (ew ? 0 : side ? -0.6 : 0.6), n + (ew ? (side ? -0.6 : 0.6) : 0))) winSpots.push([x, y, n, ew ? 0 : 1]); })); }
   });
@@ -226,26 +226,31 @@ function start(MAP) {
   [[-52, -30, 6], [-58, 2, 6], [-50, 8, 5.5], [-62, -32, 5.5], [-49, -42, 5], [-70, -30, 5], [-55, 20, 5], [-47, -1, 4.2], [-20, -22, 4], [-12, -4, 4], [-22, 0, 3.6], [-10, -26, 3.8], [-90, 36, 4.5], [-92, -54, 4.5], [38, -60, 4.5], [34, 30, 4], [60, 0, 4.5], [120, 40, 5], [160, -10, 4.5], [98, -60, 4], [172, -44, 5], [-20, 62, 4.5], [10, 58, 4], [140, -112, 4.5], [60, -104, 4.5], [110, -20, 4], [105, -36, 4.5]].forEach(q => tree(q[0], q[1], q[2]));
   for (let x = -94; x <= -46; x += 8) { palm(x, -7.6, 13); palm(x, -18.4, 13); }          // the row of palms along the walk
   [[-84, 22], [-74, 28], [-90, 8], [-70, 10], [-62, 30], [-86, -34], [-74, -44], [-64, -52], [-80, -54], [-46, 38], [-46, -56], [-33, 30], [-33, -44], [-22, -28]].forEach((q, i) => palm(q[0], q[1], 11 + (i % 3) * 1.5));
-  for (let i = 0; i < 26; i++) { const x = -150 - rnd() * 95, n = -40 + rnd() * 185; if (Math.abs(n + 13) > 9 && !(x > -182 && n > 62 && n < 134)) tree(x, n, 3.5 + rnd() * 2.5); }
-  for (let n = -165; n <= 140; n += 21) { if (Math.abs(n + 13) > 9) palm(-103, n, 14); palm(-141, n + 10, 13); }
+  for (let n = -150; n <= 135; n += 21) if (Math.abs(n + 13) > 9) palm(-103, n, 14);
 
-  // ---- the course ----
+  // ---- the drones' course (flown on the clock) ----
   const GX = [-49, -58, -67, -76, -85];                                                   // five gates on the walk = the five clearance parts
-  const pts = [[20, 43, 8], [12, 36, 7.5], [8, 26, 7.5], [TX, ARCH_Y, TN], [-7, 21.4, 7.5], [-16, 16, 3], [-24, 10.5, -5], [-32, 6.6, -11], [-40, 4.4, -13]]
-    .concat(GX.map(x => [x, 3.63, -13]), [[-93, 3.4, -13], [-99.5, 3.4, -13], [-108, 4, -13], [-120, 7, -14], [-136, 13, -16], [-158, 24, -20], [-186, 40, -26], [-220, 60, -34], [-262, 84, -44]]);
+  const pts = [[420, 150, 60], [260, 110, 30], [120, 72, 14], [50, 50, 9], [20, 43, 8], [12, 36, 7.5], [8, 26, 7.5], [TX, ARCH_Y, TN], [-7, 21.4, 7.5], [-16, 16, 3], [-24, 10.5, -5], [-32, 6.6, -11], [-40, 4.4, -13]]
+    .concat(GX.map(x => [x, 3.63, -13]), [[-93, 3.4, -13], [-99.5, 3.4, -13], [-108, 4.2, -13], [-120, 9.5, -14], [-134, 17, -15], [-158, 27, -20], [-186, 42, -26], [-220, 62, -34], [-262, 86, -44], [-330, 115, -60], [-430, 155, -90]]);
   const curve = new THREE.CatmullRomCurve3(pts.map(p => P(p[0], p[1], p[2])), false, 'catmullrom', 0.5), LEN = curve.getLength();
+  // ---- the camera's rail (moved by scroll) ----
+  const cpts = [[46, 135, 14], [34, 92, 10], [22, 57, 4], [11, 37, -4], [-3, 26, -8], [-16, 15, -11.5], [-27.5, 9.4, -12.5], [-38, 6.2, -13], [-49, 5.3, -13], [-58, 5.3, -13], [-67, 5.3, -13], [-76, 5.3, -13], [-85, 5.3, -13], [-93, 5.2, -13], [-99.5, 5.1, -13], [-110, 6, -13],
+    [-124, 11.5, -13.5], [-140, 19, -14], [-160, 28, -15], [-185, 43, -16], [-215, 60, -17], [-245, 76, -18]];
+  const ccurve = new THREE.CatmullRomCurve3(cpts.map(p => P(p[0], p[1], p[2])), false, 'catmullrom', 0.5), LENC = ccurve.getLength();
   const t1 = V(0, 0, 0), t2 = V(0, 0, 0), t3 = V(0, 0, 0);
-  function nearestU(x, n) { let best = 0, bd = 1e9; for (let i = 0; i <= 800; i++) { curve.getPointAt(i / 800, t1); const d = (t1.x - x) * (t1.x - x) + (t1.z + n) * (t1.z + n); if (d < bd) { bd = d; best = i / 800; } } return best; }
-  const UG = GX.map(x => nearestU(x, -13)), U_ARCH = nearestU(TX, TN), U_CASE = nearestU(-91, -13), U_GATEWAY = nearestU(-99.5, -13), U_OWN = nearestU(-118, -14), U_TURN = nearestU(-132, -15), U_BACK = nearestU(-170, -22);
+  function nearU(cv, x, n, y) { let best = 0, bd = 1e9; for (let i = 0; i <= 900; i++) { cv.getPointAt(i / 900, t1); const d = (t1.x - x) * (t1.x - x) + (t1.z + n) * (t1.z + n) + (y == null ? 0 : (t1.y - y) * (t1.y - y)); if (d < bd) { bd = d; best = i / 900; } } return best; }
+  const cu = x => nearU(ccurve, x, -13);
+  const UG = GX.map(x => nearU(curve, x, -13)), U_ARCH = nearU(curve, TX, TN, ARCH_Y), U_GATEWAY = nearU(curve, -99.5, -13), UD_CASE = nearU(curve, -91, -13);
+  const CG = GX.map(cu), C_LID0 = cu(-66), C_OPEN = cu(-82), C_T0 = cu(-145), C_T1 = cu(-170), C_DOWN = cu(-216), C_IN = nearU(ccurve, 11, -4, 37);
   const bump = (u, a, b, f) => smooth(clamp((u - (a - f)) / f)) * smooth(clamp(((b + f) - u) / f));
-  const tight = u => Math.max(bump(u, U_ARCH - 0.012, U_ARCH + 0.012, 0.03), bump(u, UG[0], U_GATEWAY + 0.005, 0.03));
+  const tight = u => Math.max(bump(u, U_ARCH - 0.006, U_ARCH + 0.006, 0.015), bump(u, UG[0], U_GATEWAY + 0.003, 0.015));
 
   // ---- crystal gates: the real ring, lit from inside; five on the course, more around the map ----
   const gateM = c => new THREE.MeshStandardMaterial({ color: '#f4f8ff', emissive: c, emissiveIntensity: 0.7, roughness: 0.25, transparent: true, opacity: 0.85 });
   const gates = GX.map((x, i) => { const o = new THREE.Group(); o.position.copy(P(x, 3.63, -13)); o.rotation.y = Math.PI / 2; scene.add(o); return { o, m: gateM('#58a8ff') }; });
   const spare = [[-70, 6, 20, 0.4, '#ff5ca8'], [-82, 9, 30, 1.2, '#ffb02e'], [-64, 7, -38, 2, '#58a8ff'], [-80, 12, -46, 0.3, '#ff5ca8'], [200, 6, -90, 0, '#58a8ff'], [222, 9, -110, 0.5, '#ffb02e'], [244, 6, -128, 1, '#ff5ca8'], [60, 16, -28, 0.8, '#58a8ff'], [8, 20, 44, 1.57, '#ffb02e'], [110, 22, 12, 0.3, '#ff5ca8'],
-    [-170, 22, 40, 1.2, '#58a8ff'], [-205, 30, -70, 0.6, '#ffb02e'], [-300, 0, 60, 1.3, '#ff5ca8'], [-340, 0, -40, 1.8, '#58a8ff'], [-400, 0, -150, 1.1, '#ffb02e'], [-430, 0, 120, 1.5, '#ff5ca8'], [-290, 0, -180, 0.9, '#58a8ff']]
-    .map(s => { const o = new THREE.Group(), big = s[0] < -250; o.position.copy(P(s[0], s[1] || landH(s[0], -s[2]) + 9, s[2])); o.rotation.y = s[3]; o.scale.setScalar(big ? 2 : 1.1); scene.add(o); return { o, m: gateM(s[4]) }; });
+    [-170, 0, 40, 1.2, '#58a8ff'], [-205, 0, -70, 0.6, '#ffb02e'], [-300, 0, 60, 1.3, '#ff5ca8'], [-340, 0, -40, 1.8, '#58a8ff'], [-400, 0, -150, 1.1, '#ffb02e'], [-430, 0, 120, 1.5, '#ff5ca8'], [-290, 0, -180, 0.9, '#58a8ff']]
+    .map(s => { const o = new THREE.Group(), big = s[0] < -250; o.position.copy(P(s[0], s[1] || landH(s[0], -s[2]) + 26, s[2])); o.rotation.y = s[3]; o.scale.setScalar(big ? 2 : 1.1); scene.add(o); return { o, m: gateM(s[4]) }; });
   fetch(new URL('./gate.bin', import.meta.url)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
     const dv = new DataView(buf), td = new TextDecoder(); if (td.decode(new Uint8Array(buf, 0, 4)) !== 'RLM1') throw 0;
     const n = dv.getUint32(4, true), radius = dv.getFloat32(8, true), padTo = k => (4 - (k % 4)) % 4; let o = 12; const geos = [];
@@ -271,12 +276,12 @@ function start(MAP) {
     add(canG, col, 0, 0.1, 0, body); add(camG, M.dark, 0, 0.12, 0.18, body); add(ledG, new THREE.MeshBasicMaterial({ color: col.color }), 0, 0.1, -0.18, body, true);
     g.scale.setScalar(size); scene.add(g); return g;
   }
-  // the squad: two leaders all the way, three club drones out of the case, three of "your own" after the street gate
-  const squad = [
-    { d: drone(M.red, false, 2), lat: -1.5, up: 0, back: 0 }, { d: drone(M.blue, false, 2), lat: 1.7, up: 0.7, back: 3.4 },
-    { d: drone(M.green, false, 2), lat: -3.4, up: 1.5, back: 1.6, from: U_CASE - 0.004, club: 0 }, { d: drone(M.green, false, 2), lat: 0.2, up: 2.4, back: 4.6, from: U_CASE + 0.002, club: 1 }, { d: drone(M.green, false, 2), lat: 3.6, up: 1.4, back: 2.4, from: U_CASE + 0.008, club: 2 },
-    { d: drone(M.amber, true, 2.8), lat: -6, up: 3, back: 2, from: U_OWN - 0.02, own: P(-150, 40, -100) }, { d: drone(M.violet, true, 2.5), lat: 6, up: 3.6, back: 4.5, from: U_OWN - 0.008, own: P(-170, 50, 70) }, { d: drone(M.amber, false, 1.8), lat: 0, up: 4.6, back: -3, from: U_OWN + 0.004, own: P(-200, 44, -10) }
-  ];
+  // the stream: drones flying the course on the clock, each at its own speed. Three club drones wait in the case.
+  const frac = x => x - Math.floor(x);
+  const stream = [M.red, M.blue, M.amber, M.violet, M.red, M.blue, M.violet, M.amber, M.red, M.blue, M.amber, M.violet].map((c, i) => { const open = i % 4 === 3, size = open ? 2.6 : 2;
+    return { d: drone(c, open, size), size, v: 15 + rnd() * 10, ph: i / 12 + rnd() * 0.05, lat: (rnd() - 0.5) * 4.6, up: rnd() * 1.7, roll: 0.25 + rnd() * 0.6 }; });
+  const club = [0, 1, 2].map(k => ({ d: drone(M.green, false, 2), size: 2, v: 17 + k * 2.5, lat: (k - 1) * 1.8, up: 0.5 + k * 0.5, roll: 0.72 + k * 0.05 }));
+  let unlockT = null;
   // everyone else out flying, each in its own way
   const others = [
     { d: drone(M.violet, false, 2.2), k: 'orbit', c: P(TX, 31, TN), r: 14, w: 0.5 }, { d: drone(M.amber, false, 2.2), k: 'orbit', c: P(TX, 44, TN), r: 9, w: -0.6, ph: 2 },
@@ -284,7 +289,7 @@ function start(MAP) {
     { d: drone(M.green, true, 2.8), k: 'eight', c: P(-64, 9, -38), r: 9, w: -0.55 }, { d: drone(M.amber, true, 2.8), k: 'line', a: P(-114, 9, -150), b: P(-114, 16, 130), w: 0.09 },
     { d: drone(M.violet, false, 2.2), k: 'hover', c: P(-15.5, 5, -13), w: 0.9 }, { d: drone(M.blue, false, 2.2), k: 'orbit', c: P(8, 22, 44), r: 18, w: 0.4, ph: 4 },
     { d: drone(M.red, false, 2.2), k: 'loop', c: P(60, 22, -28), r: 10, w: 0.8, yaw: 1.2 }, { d: drone(M.green, false, 2.4), k: 'eight', c: P(222, 12, -110), r: 34, w: 0.35 },
-    { d: drone(M.amber, true, 4), k: 'eight', c: P(-320, 40, 10), r: 70, w: 0.25 }, { d: drone(M.blue, true, 4), k: 'orbit', c: P(-380, 46, -100), r: 60, w: 0.3 }, { d: drone(M.red, true, 3.4), k: 'loop', c: P(-205, 34, -70), r: 12, w: 0.9, yaw: 0.6 }, { d: drone(M.violet, true, 3.4), k: 'orbit', c: P(-170, 26, 40), r: 22, w: -0.45 }
+    { d: drone(M.amber, true, 4), k: 'eight', c: P(-320, 66, 10), r: 70, w: 0.25 }, { d: drone(M.blue, true, 4), k: 'orbit', c: P(-380, 82, -100), r: 60, w: 0.3 }, { d: drone(M.red, true, 3.4), k: 'loop', c: P(-205, 48, -70), r: 12, w: 0.9, yaw: 0.6 }, { d: drone(M.violet, true, 3.4), k: 'orbit', c: P(-170, 40, 40), r: 22, w: -0.45 }
   ];
   function fly(o, t, out) {
     const a = t * o.w + (o.ph || 0);
@@ -304,7 +309,7 @@ function start(MAP) {
   const lawnLogo = add(new THREE.PlaneGeometry(18, 18), logoM, 0, 0, 0, scene, true); lawnLogo.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); lawnLogo.position.copy(P(-70, 0.12, 22));   // reads right way up from the street
 
   // ---- billboards: fixed signs, on roofs and on the street gate. [centre, facing, width, post length] ----
-  const BD = { sims: [P(6, 17.6, -14), V(0.8, 0.55, 0.1), 14, 4.4], clear: [P(-27.5, 10.6, -27), V(1, 0.22, -0.5), 11, 2.4], unlock: [P(-98.6, 12.4, -13), V(1, 0, 0), 9.6, 1], own: [P(-140.5, 12.6, -60), V(1, 0.1, -0.45), 13, 3.6], path: [P(-100.4, 12.4, -13), V(-1, 0, 0), 9.6, 1] };
+  const BD = { sims: [P(4, 17.4, -10), V(0.72, 0.62, 0.12), 15, 4.2], clear: [P(-27.5, 10.6, -23), V(1, 0.3, -0.7), 12, 2.2], unlock: [P(-98.6, 12.6, -13), V(1, 0, 0), 10.5, 1], own: [P(-140, 9.8, -13), V(1, 0, 0), 13, 5.8], path: [P(-140.5, 9.8, -13), V(-1, 0, 0), 13, 0.1] };
   const boards = [].slice.call(sec.querySelectorAll('.fl-board')).map(el => {
     const d = BD[el.getAttribute('data-b')], W = d[2], H = W * 0.6, g = new THREE.Group(); g.position.copy(d[0]); g.lookAt(t1.copy(d[0]).add(d[1])); scene.add(g);
     box(W, H, 0.3, 0, 0, 0, M.sign, g); box(W + 0.5, H + 0.5, 0.2, 0, 0, -0.12, M.post, g); [-W * 0.32, W * 0.32].forEach(x => box(0.35, d[3], 0.35, x, -H / 2 - d[3] / 2, -0.3, M.post, g));
@@ -313,8 +318,10 @@ function start(MAP) {
   const ray = new THREE.Raycaster();
 
   // ---- progress rail ----
-  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', 0.005], ['Clearance', UG[0] - 0.03], ['Club drones', U_CASE - 0.02], ['Your drones', U_OWN - 0.02], ['Pilot Path', U_TURN + 0.05]];
-  const P0 = 0.16, uOf = p => clamp((p - P0) / (1 - P0)), pOf = u => P0 + u * (1 - P0);
+  const rail = sec.querySelector('.fl-prog'), STOPS = [['Sims', C_IN], ['Clearance', cu(-42)], ['Club drones', cu(-80)], ['Your drones', cu(-116)], ['Pilot Path', cu(-185)]];
+  const pOf = u => u;
+  boards.forEach(b => { const k = b.el.getAttribute('data-b'), un = nearU(ccurve, b.c.x, -b.c.z, b.c.y);
+    if (k === 'path') { b.a = cu(-162); b.b = cu(-186); b.f = 0.02; b.pull = 0.6; } else { b.a = un - 30 / LENC; b.b = un - 9 / LENC; b.f = 13 / LENC; b.pull = 0.72; } });
   let mark = null; const stopEls = [];
   if (rail) {
     rail.innerHTML = '<i class="line"></i>';
@@ -325,48 +332,53 @@ function start(MAP) {
   const checks = [].slice.call(sec.querySelectorAll('.fl-parts li')), lockEl = sec.querySelector('.fl-lock');
 
   // ---- camera ----
-  const POSE_A = P(70, 215, -70), LOOK_A = P(-12, 0, 0), POSE_B = P(31, 49, 9.5), LOOK_B = CROSS.clone(), LOOK_Z = P(-12, 14, 0);
-  const camP = V(0, 0, 0), camL = V(0, 0, 0), cP = V(0, 0, 0), cL = V(0, 0, 0), pos = V(0, 0, 0), dir = V(0, 0, 0), side = V(0, 0, 0), from = V(0, 0, 0), look = V(0, 0, 0), lead = V(0, 0, 0);
+  const LOOK_0 = P(4, 14, -9), LOOK_Z = P(-12, 14, 0), DOWN = V(0.3, -1, 0).normalize();
+  const cP = V(0, 0, 0), camL = V(0, 0, 0), pos = V(0, 0, 0), dir = V(0, 0, 0), side = V(0, 0, 0), from = V(0, 0, 0), look = V(0, 0, 0);
   const at = (u, out) => curve.getPointAt(clamp(u), out);
-  let target = 0, cur = -1, raf = 0, visible = true, wide = true;
+  let target = 0, cur = -1, raf = 0, visible = true, wide = true, gone = false;
   function progress() { const r = sec.getBoundingClientRect(), span = r.height - stage.offsetHeight; return span > 0 ? clamp(-r.top / span) : 0; }
   function setDrone(d, p, ahead, roll, t, i, pitch) { d.position.copy(p); look.copy(p).add(ahead); d.lookAt(look); d.userData.body.rotation.set(pitch == null ? 0.24 : pitch, 0, roll + Math.sin(t * 1.3 + i) * 0.06); }
+  // one drone at `us` along the course; `ease` 0..1 fades its sideways wander in
+  function place(s, us, t, i, ease) {
+    at(us, pos); curve.getTangentAt(us, dir); side.crossVectors(UP, dir).normalize(); curve.getTangentAt(clamp(us + 0.004), t3);
+    const turn = Math.max(-0.9, Math.min(0.9, (dir.x * t3.z - dir.z * t3.x) * 14)), sp = 1 - tight(us) * 0.9, e = ease == null ? 1 : ease;
+    pos.addScaledVector(side, (s.lat + Math.sin(t * 0.7 + i * 2.1) * 1.1) * sp * e); pos.y += s.up * (0.3 + 0.7 * sp) + Math.sin(t * 1.1 + i * 1.7) * 0.45 * sp * e;
+    s.d.scale.setScalar(Math.max(0.001, s.size * sstep(0, 0.02, us) * sstep(1, 0.98, us)));
+    setDrone(s.d, pos, dir, turn + Math.PI * 2 * sstep(s.roll, s.roll + 0.03, us), t, i);
+  }
   function draw(t) {
-    const p = Math.max(0, cur), u = uOf(p), k1 = smooth(clamp(p / P0)), tg = tight(u), spread = 1 - tg * 0.88;
-    squad.forEach((s, i) => {
-      const us = clamp(u - s.back * (0.5 + 0.5 * spread) / LEN - Math.sin(t * 0.5 + i * 1.3) * 0.5 * spread / LEN); at(us, pos); curve.getTangentAt(us, dir); side.crossVectors(UP, dir).normalize();
-      curve.getTangentAt(clamp(us + 0.008), t3); const turn = Math.max(-0.9, Math.min(0.9, (dir.x * t3.z - dir.z * t3.x) * 14));
-      pos.addScaledVector(side, (s.lat + Math.sin(t * 0.7 + i * 2.1) * 1.1) * spread); pos.y += s.up * (0.35 + 0.65 * spread) + Math.sin(t * 1.1 + i * 1.7) * 0.45 * spread;
-      if (i < 2) { const w = 1 - sstep(0, 0.012, u); pos.x += Math.cos(t * 0.6 + i * 3.14) * 3 * w; pos.z += Math.sin(t * 0.6 + i * 3.14) * 3 * w; }       // waiting by the cross
-      let j = 1, roll = turn;
-      if (i === 0) roll += Math.PI * 2 * sstep(U_GATEWAY + 0.006, U_GATEWAY + 0.04, u);                                        // a roll once you are out the gate
-      if (i === 1) roll += Math.PI * 2 * sstep(U_ARCH + 0.02, U_ARCH + 0.06, u);
-      if (s.from != null) {
-        j = sstep(s.from, s.from + 0.035, u); s.d.visible = s.club != null || j > 0;
-        from.set((1 - s.club) * 2.2, 2.4, 0).applyAxisAngle(UP, kase.rotation.y).add(kase.position);
-        if (s.club != null) { pos.lerpVectors(from, pos, j); pos.y += Math.sin(j * Math.PI) * 4; roll += Math.PI * 2 * j; } else { pos.lerpVectors(s.own, pos, j); roll += (1 - j) * 1.2; }
-      }
-      if (s.club != null && j === 0) { s.d.position.copy(from); s.d.rotation.set(0, Math.PI / 2, 0); s.d.userData.body.rotation.set(0, 0, 0); } else setDrone(s.d, pos, dir, roll, t, i);
-      if (i === 0) lead.copy(pos);
+    const u = clamp(cur);
+    stream.forEach((s, i) => place(s, frac(t * s.v / LEN + s.ph), t, i));
+    const open = u > C_OPEN; if (!open) unlockT = null; else if (unlockT == null) unlockT = t;
+    club.forEach((s, k) => {
+      const tau = unlockT == null ? -1 : t - unlockT - 0.5 - k * 0.9;
+      from.set((1 - k) * 2.2, 2.4, 0).applyAxisAngle(UP, kase.rotation.y).add(kase.position);
+      if (tau < 0) { s.d.scale.setScalar(2); s.d.position.copy(from); s.d.rotation.set(0, Math.PI / 2, 0); s.d.userData.body.rotation.set(0, 0, 0); return; }
+      if (tau < 1.8) { const j = smooth(tau / 1.8); at(UD_CASE, pos); curve.getTangentAt(UD_CASE, dir); pos.y += s.up * 0.3; pos.lerpVectors(from, pos, j); pos.y += Math.sin(j * Math.PI) * 4; s.d.scale.setScalar(2); setDrone(s.d, pos, dir, Math.PI * 2 * j, t, k + 20); return; }
+      place(s, frac(UD_CASE + (tau - 1.8) * s.v / LEN), t, k + 20, clamp((tau - 1.8) / 1.5));
     });
-    lid.rotation.x = -1.95 * sstep(U_CASE - 0.05, U_CASE - 0.015, u);
+    lid.rotation.x = -1.95 * sstep(C_LID0, C_OPEN, u);
     others.forEach((o, i) => { fly(o, t, pos); fly(o, t + 0.06 * Math.sign(o.w), t3).sub(pos).normalize(); setDrone(o.d, pos, t3, o.k === 'hover' ? 0 : 0.4 * Math.sign(o.w), t, i + 9, o.k === 'hover' ? 0 : 0.24); if (o.k === 'hover') o.d.rotation.y = t * o.w; });
     props.forEach((b, i) => { b.rotation.y = t * 40 * (i % 2 ? 1 : -1); });
 
-    // camera: high above the chapel -> close on the cross -> chasing the squad -> overtakes, looks back, climbs away
-    const kt = sstep(U_TURN - 0.03, U_BACK, u), kb = sstep(0.3, 1, kt), lift = sstep(0, 0.3, kt) * (1 - sstep(0.8, 1, kt)), back = (wide ? 13 : 15) * (1 - tg * 0.1) * (1 - kb) - 26 * kb, high = (3 - tg * 1.9) * (1 - kt) + 5 * kt, cu = u - back / LEN;
-    if (cu >= 0 && cu <= 1) at(cu, cP); else { const e = cu < 0 ? 0 : 1; at(e, cP); curve.getTangentAt(e, dir); cP.addScaledVector(dir, (cu - e) * LEN); }
-    curve.getTangentAt(clamp(cu), dir); side.crossVectors(UP, dir).normalize(); cP.addScaledVector(side, lift * 13); cP.y += high + lift * 8;       // swing wide and up first, then pass the squad
-    at(u + 6 / LEN, cL); cL.lerp(lead, 0.35 + 0.65 * sstep(0, 0.5, kt)); cL.lerp(LOOK_Z, sstep(0.55, 1, kt) * 0.8);
-    camP.lerpVectors(POSE_A, POSE_B, k1); camL.lerpVectors(LOOK_A, LOOK_B, k1);
-    const k2 = sstep(0, 0.05, u); camP.lerp(cP, k2); camL.lerp(cL, k2);
-    cam.position.copy(camP); cam.up.copy(UP); cam.lookAt(camL);
-    sun.target.position.copy(k1 < 0.5 ? LOOK_A : lead); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
+    // camera: on its own rail. Looks where it is going; looks at the chapel at the start, turns to each sign as
+    // it comes up, pans round to Brophy after the street gate, then tips down as the canvas fades out.
+    ccurve.getPointAt(u, cP); const ua = Math.min(1, u + 14 / LENC);
+    if (ua - u > 0.002) ccurve.getPointAt(ua, dir).sub(cP).normalize(); else ccurve.getTangentAt(1, dir);
+    side.crossVectors(UP, dir).normalize();
+    const kt = sstep(C_T0, C_T1, u), kd = sstep(C_DOWN, 1, u), fade = sstep(0.5, 1, kd);
+    t3.copy(LOOK_Z).sub(cP).normalize(); look.copy(dir).multiplyScalar(1 - kt).addScaledVector(t3, kt).addScaledVector(side, Math.sin(kt * Math.PI) * 0.9).normalize();
+    camL.copy(cP).addScaledVector(look, 40); camL.lerp(LOOK_0, 1 - sstep(0, C_IN, u));
+    boards.forEach(b => { const w = bump(u, b.a, b.b, b.f) * b.pull; if (w > 0) camL.lerp(b.c, w); });
+    if (kd > 0) { look.copy(camL).sub(cP).normalize().lerp(DOWN, kd * 0.85).normalize(); camL.copy(cP).addScaledVector(look, 40); }
+    cam.position.copy(cP); cam.up.copy(UP); cam.lookAt(camL);
+    ccurve.getPointAt(Math.min(1, u + 0.04), t1); sun.target.position.set(t1.x, 0, t1.z); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
+    canvas.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : ''; gone = fade > 0.45;
 
-    let n = 0; while (n < 5 && u > UG[n] + 0.002) n++;
+    let n = 0; while (n < 5 && u > CG[n] + 0.002) n++;
     if (n !== nextGate) { nextGate = n; paintGates(n); }
     checks.forEach((li, i) => li.classList.toggle('ok', i < n));
-    if (lockEl) { const open = u > U_CASE - 0.03; lockEl.classList.toggle('open', open); lockEl.textContent = open ? 'Unlocked' : 'Locked'; }
+    if (lockEl) { lockEl.classList.toggle('open', open); lockEl.textContent = open ? 'Unlocked' : 'Locked'; }
     if (mark) mark.style.top = (u * 100) + '%';
     stopEls.forEach((el, i) => el.classList.toggle('past', u >= STOPS[i][1] - 0.004));
 
@@ -375,7 +387,7 @@ function start(MAP) {
     // map each sign's HTML (a 400 x 240 px box) onto its board's four corners on screen
     const w = stage.clientWidth, h = stage.clientHeight;
     boards.forEach(b => {
-      let on = t1.copy(cam.position).sub(b.c).normalize().dot(b.n) > 0.2; const q = [];
+      let on = !gone && t1.copy(cam.position).sub(b.c).normalize().dot(b.n) > 0.2; const q = [];
       if (on) for (let i = 0; i < 4; i++) { t2.set((i % 2 ? 0.5 : -0.5) * b.W, (i < 2 ? 0.5 : -0.5) * b.H, 0.17).applyMatrix4(b.g.matrixWorld).project(cam); if (t2.z > 1 || Math.abs(t2.x) > 4 || Math.abs(t2.y) > 4) on = false; q.push((t2.x + 1) / 2 * w, (1 - t2.y) / 2 * h); }
       if (on && Math.hypot(q[2] - q[0], q[3] - q[1]) < 60) on = false;
       if (on) { const dist = cam.position.distanceTo(b.c); ray.set(cam.position, t1.copy(b.c).sub(cam.position).normalize()); ray.far = dist - 2; if (ray.intersectObjects(occ, false).length) on = false; }
