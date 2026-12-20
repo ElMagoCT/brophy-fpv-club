@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797800729064,
-    "generatedIso":  "2026-12-20T14:05:29-07:00",
+    "generated":  1797800789708,
+    "generatedIso":  "2026-12-20T14:06:29-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -12,8 +12,8 @@
                    "clubMs":  714833440,
                    "pilots":  48,
                    "activePilots7":  6,
-                   "clubWeekMs":  11544367,
-                   "weekBasis":  "rolling7",
+                   "clubWeekMs":  0,
+                   "weekBasis":  "calendar",
                    "sims":  6,
                    "perSimMs":  {
                                     "liftoff":  499908964.4990989,
@@ -109,7 +109,7 @@
                        "name":  "Micah T.",
                        "slug":  "micah-t",
                        "totalMs":  63468314,
-                       "weekMs":  1046889,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  52245629,
                                         "microdrones":  9834990,
@@ -176,7 +176,7 @@
                        "name":  "Henry M.",
                        "slug":  "henry-m",
                        "totalMs":  52673802,
-                       "weekMs":  5582455,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  29947275,
                                         "microdrones":  22726527,
@@ -200,7 +200,7 @@
                        "name":  "Bruno A.",
                        "slug":  "bruno-a",
                        "totalMs":  48651914,
-                       "weekMs":  1592700,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  34031932,
                                         "microdrones":  14619982,
@@ -235,7 +235,7 @@
                        "name":  "Aeson T.",
                        "slug":  "aeson-t",
                        "totalMs":  44467953,
-                       "weekMs":  2620252,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  21709521,
                                         "microdrones":  22022891,
@@ -271,7 +271,7 @@
                        "name":  "Jameson S.",
                        "slug":  "jameson-s",
                        "totalMs":  41740472,
-                       "weekMs":  635215,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  31597640,
                                         "microdrones":  10133039,
@@ -720,7 +720,7 @@
                        "name":  "Miles H.",
                        "slug":  "miles-h",
                        "totalMs":  5514397,
-                       "weekMs":  66856,
+                       "weekMs":  0,
                        "perSimMs":  {
                                         "liftoff":  5202088,
                                         "microdrones":  307223,
