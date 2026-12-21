@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797800789708,
-    "generatedIso":  "2026-12-20T14:06:29-07:00",
+    "generated":  1797836437490,
+    "generatedIso":  "2026-12-21T00:00:37-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -1316,17 +1316,6 @@
                      "source":  "imported 2026-08-31 09:01",
                      "days":  [
                                   {
-                                      "date":  "2026-12-20",
-                                      "dow":  "Sun",
-                                      "dowFull":  "Sunday",
-                                      "label":  "Dec 20",
-                                      "open":  false,
-                                      "note":  "",
-                                      "windows":  [
-
-                                                  ]
-                                  },
-                                  {
                                       "date":  "2026-12-21",
                                       "dow":  "Mon",
                                       "dowFull":  "Monday",
@@ -1854,6 +1843,17 @@
                                       "dow":  "Sat",
                                       "dowFull":  "Saturday",
                                       "label":  "Jan 16",
+                                      "open":  false,
+                                      "note":  "",
+                                      "windows":  [
+
+                                                  ]
+                                  },
+                                  {
+                                      "date":  "2027-01-17",
+                                      "dow":  "Sun",
+                                      "dowFull":  "Sunday",
+                                      "label":  "Jan 17",
                                       "open":  false,
                                       "note":  "",
                                       "windows":  [
