@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "generated":  1797892731510,
-    "generatedIso":  "2026-12-21T15:38:51-07:00",
+    "generated":  1797922824955,
+    "generatedIso":  "2026-12-22T00:00:25-07:00",
     "club":  {
                  "name":  "Brophy FPV Club",
                  "subtitle":  "Flight Simulator Lab",
@@ -1316,17 +1316,6 @@
                      "source":  "imported 2026-08-31 09:01",
                      "days":  [
                                   {
-                                      "date":  "2026-12-21",
-                                      "dow":  "Mon",
-                                      "dowFull":  "Monday",
-                                      "label":  "Dec 21",
-                                      "open":  false,
-                                      "note":  "Winter break",
-                                      "windows":  [
-
-                                                  ]
-                                  },
-                                  {
                                       "date":  "2026-12-22",
                                       "dow":  "Tue",
                                       "dowFull":  "Tuesday",
@@ -1856,6 +1845,17 @@
                                       "label":  "Jan 17",
                                       "open":  false,
                                       "note":  "",
+                                      "windows":  [
+
+                                                  ]
+                                  },
+                                  {
+                                      "date":  "2027-01-18",
+                                      "dow":  "Mon",
+                                      "dowFull":  "Monday",
+                                      "label":  "Jan 18",
+                                      "open":  false,
+                                      "note":  "Martin Luther King Jr. Day",
                                       "windows":  [
 
                                                   ]
